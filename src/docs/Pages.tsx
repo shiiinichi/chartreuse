@@ -202,6 +202,18 @@ function GettingStarted({ navigate }: { navigate: Navigate }) {
 
 const releases = [
   {
+    version: '1.28.0',
+    date: '2026-12-02',
+    title: 'Mermaid diagrams, fixed-width sidebars and full-size button icons',
+    summary: 'MarkdownRenderer draws Mermaid blocks as themed diagrams, Sidebar takes minWidth, and a narrowed Button keeps its icons at full size.',
+    changes: [
+      'A ```mermaid block in MarkdownRenderer draws its diagram in place of the code, themed from the Chartreuse color tokens in light and dark. The bar keeps the language label and copy action and adds a toggle to the code. Wide diagrams keep their size and scroll sideways.',
+      'Mermaid loads only when a page first shows a Mermaid block and draws with its strict security level. A placeholder holds the block until the diagram is drawn; source that does not parse stays a code block.',
+      'Sidebar and the Navbar workspace sidebars take minWidth: the sidebar keeps that width, up to its parent’s width, instead of narrowing to leave the content room.',
+      'A Button squeezed in a narrow row narrows its label and keeps its icons at full size.',
+    ],
+  },
+  {
     version: '1.27.0',
     date: '2026-11-27',
     title: 'Dashed empty-state tiles and even Disclosure insets',
