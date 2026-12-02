@@ -112,6 +112,7 @@ export const navbarReferences: ComponentReference[] = [{
     { name: 'leftSidebar.footer', type: 'ReactNode', description: 'Footer content below the scrolling body.' },
     { name: 'leftSidebar.width', type: 'number', defaultValue: '280', description: 'Sidebar width in pixels.' },
     { name: 'leftSidebar.maxWidth', type: 'number', description: 'Maximum sidebar width in pixels.' },
+    { name: 'leftSidebar.minWidth', type: 'number', description: 'Width in pixels the sidebar keeps instead of narrowing to leave the center room, up to the workspace width. Set it to width to keep the sidebar at a fixed width.' },
     { name: 'leftSidebar.variant', type: "'flush' | 'floating'", defaultValue: "'flush'", description: 'Sidebar surface style.' },
     { name: 'leftSidebar.contentLabel', type: 'string', defaultValue: "'Sidebar content'", description: 'Accessible name for the scrolling body.' },
     { name: 'workspaceContent', type: 'ReactNode', description: 'Content below the bar in the center column. The bar and content expand into the space freed by closed sidebars.' },

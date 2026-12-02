@@ -27,7 +27,6 @@
   .cr-callout-banner-description > :last-child { margin-block-end: 0; }
   .cr-callout-banner-action { --cr-color-text: var(--cr-chartreuse); display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-block-start: 20px; }
   .cr-callout-banner-action > .cr-button { max-inline-size: 100%; white-space: normal; text-align: start; }
-  .cr-callout-banner-action > .cr-button > svg { flex-shrink: 0; }
   .cr-callout-banner-action > a { color: var(--cr-chartreuse); text-underline-offset: 4px; }
   .cr-callout-banner-action > .cr-button[data-variant='ghost'] { margin-inline-start: -12px; padding-inline: 12px; }
   .cr-callout-banner-artwork { display: grid; place-items: center; flex: 0 0 auto; min-inline-size: 0; max-inline-size: 25%; color: var(--cr-chartreuse); }

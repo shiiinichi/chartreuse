@@ -59,6 +59,7 @@ export function WorkspaceExample({ children }: { children: ReactNode }) {
     { name: 'variant', type: "'floating' | 'flush'", defaultValue: "'flush'", description: 'Floating uses a rounded border and shadow; flush uses an edge divider without radius or shadow.' },
     { name: 'width', type: 'number', defaultValue: '280', description: 'Preferred inline width in pixels. The surface also fits its parent’s available width.' },
     { name: 'maxWidth', type: 'number', description: 'Optional positive maximum width in pixels; it does not expand the preferred width.' },
+    { name: 'minWidth', type: 'number', description: 'Optional positive width in pixels the sidebar keeps instead of narrowing, up to its parent’s width. Set it to width to keep the sidebar at its preferred width.' },
     { name: 'contentLabel', type: 'string', defaultValue: "'Sidebar content'", description: 'Accessible label for the keyboard-focusable scroll region.' },
     { name: 'className', type: 'string', description: 'Additional classes on the native aside.' },
     { name: 'style', type: 'CSSProperties', description: 'Native layout/theming styles on the aside. Allocate height in the host layout rather than relying on fixed positioning.' },
@@ -67,7 +68,8 @@ export function WorkspaceExample({ children }: { children: ReactNode }) {
   notes: [
     'Allocate a definite height in the parent to get an independently scrolling body. Without a bounded host, content can determine the surface height normally.',
     'Header and footer remain outside the scroll region. The body has min-block-size: 0 and a stable scrollbar gutter.',
-    'Width is capped by the preferred width, optional maxWidth, and available parent width. Invalid or nonpositive width values fall back to 280px; an invalid maxWidth is ignored.',
+    'Width is capped by the preferred width, optional maxWidth, and available parent width. Invalid or nonpositive width values fall back to 280px; an invalid maxWidth or minWidth is ignored.',
+    'minWidth outweighs those caps up to the parent’s width, including the Navbar workspace limit that otherwise narrows a sidebar to leave the center room.',
     'Use NavbarItem inside a nav for routes. Use Button with aria-pressed when selecting an item for an adjacent inspector.',
     'A ghost Button in the body uses an evergreen highlight when aria-pressed is true.',
     'Place Sidebar and WorkspaceContent inside WorkspaceLayout, with Navbar above them for application-wide links.',

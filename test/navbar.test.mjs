@@ -165,3 +165,15 @@ test('segmented NavbarItemGroup CSS nests its radii, styles both surfaces, and s
   assert.match(block(`${item}[aria-current='page']`), /background: var\(--cr-navbar-segment-current-bg\);/);
   assert.match(block(`${item}:focus-visible`), /outline: 2px solid var\(--cr-color-focus\);/);
 });
+
+test('a workspace sidebar with minWidth keeps that width instead of narrowing for the content', () => {
+  const markup = renderToStaticMarkup(h(Navbar, {
+    variant: 'workspace',
+    workspaceContent: h('main', null, 'Board'),
+    rightSidebar: { label: 'Chat', defaultOpen: true, width: 410, minWidth: 410, children: 'Messages' },
+  }));
+  assert.match(markup, /<aside\b[^>]*style="[^"]*--cr-sidebar-min-width:410px/);
+  const css = readFileSync(fileURLToPath(new URL('../dist/lib/chartreuse.css', import.meta.url)), 'utf8');
+  assert.match(css, /\.cr-navbar-workspace>\.cr-sidebar\{[^}]*min-inline-size:max\(min\(3\.5rem,\s*30%\),\s*min\(var\(--cr-sidebar-min-width,\s*0px\),\s*100%\)\)/);
+  assert.doesNotMatch(renderToStaticMarkup(h(Navbar, { variant: 'workspace', workspaceContent: 'Board', rightSidebar: { label: 'Chat', defaultOpen: true, children: 'Messages' } })), /--cr-sidebar-min-width/);
+});

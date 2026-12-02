@@ -11,6 +11,6 @@ export default defineConfig({
       fileName: (_format, name) => `${name}.js`,
       cssFileName: 'chartreuse',
     },
-    rollupOptions: { external: ['react', 'react-dom', 'react/jsx-runtime', 'lucide-react', 'react-markdown', 'remark-gfm'] },
+    rollupOptions: { external: ['react', 'react-dom', 'react/jsx-runtime', 'lucide-react', 'react-markdown', 'remark-gfm', 'mermaid'] },
   },
 });

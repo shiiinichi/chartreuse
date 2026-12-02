@@ -104,6 +104,8 @@
   :where(.cr-button, .cr-input, .cr-tab-list > button, .cr-card, .cr-agent-card) { box-sizing: border-box; }
   .cr-button, .cr-input, .cr-tab-list > button { min-block-size: 40px; line-height: 1.4; }
   .cr-button { --button-bg: var(--cr-color-primary); --button-fg: var(--cr-color-on-primary); display: inline-flex; justify-content: center; align-items: center; gap: .5rem; min-inline-size: 40px; padding: .5625rem 1rem; border: 1px solid transparent; border-radius: var(--cr-radius-md); background: var(--button-bg); color: var(--button-fg); font-weight: 550; text-decoration: none; white-space: nowrap; transition: background var(--cr-duration-fast), border-color var(--cr-duration-fast), box-shadow var(--cr-duration-fast); }
+  /* A squeezed Button narrows its label, never its icons. */
+  .cr-button > svg { flex-shrink: 0; }
   .cr-button[data-variant='secondary'] { --button-bg: var(--cr-color-surface); --button-fg: var(--cr-color-text); border-color: var(--cr-color-input-border); }
   .cr-button[data-variant='accent'] { --button-bg: var(--cr-chartreuse); --button-fg: var(--cr-evergreen); border-color: #c5e49d; }
   .cr-button[data-variant='ghost'] { --button-bg: transparent; --button-fg: var(--cr-color-text); }

@@ -137,7 +137,7 @@ export const componentChoices: readonly ComponentChoice[] = [
     options: [
       { name: 'Text', reason: 'Use Text for headings, paragraphs, labels, and inline formatting on the shared type scale.' },
       { name: 'Blockquote', reason: 'Use Blockquote for text quoted from another person or source, with attribution kept outside the quotation.' },
-      { name: 'MarkdownRenderer', reason: 'Use MarkdownRenderer to render CommonMark and GitHub Flavored Markdown, including tables and code blocks with a copy action; raw HTML is skipped.' },
+      { name: 'MarkdownRenderer', reason: 'Use MarkdownRenderer to render CommonMark and GitHub Flavored Markdown, including tables, code blocks with a copy action, and Mermaid diagrams; raw HTML is skipped.' },
     ],
   },
   {

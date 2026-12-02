@@ -106,7 +106,7 @@ export function ProjectWorkspace() {
 }
 ```
 
-Use `Navbar variant="workspace"` with `workspaceContent` and either or both of `leftSidebar` and `rightSidebar`. The sidebars span the workspace from top to bottom, alongside the Navbar and central content. The left toggle shows a hamburger `Menu` icon by default and the right toggle a `PanelRight` sidebar icon; each sidebar accepts a custom `toggleIcon`, with an optional `openToggleIcon` for its open state. Toggles look the same open or closed (`aria-expanded` reports the state) and sit as far from their side edge as from the top and bottom of the Navbar. It stays open until its toggle closes it, and can remember its open state with `storageKey`. Use `surface="white"` or `surface="evergreen"` to choose the Navbar color. [Navbar examples](https://shiiinichi.github.io/chartreuse/#components/navbar)
+Use `Navbar variant="workspace"` with `workspaceContent` and either or both of `leftSidebar` and `rightSidebar`. The sidebars span the workspace from top to bottom, alongside the Navbar and central content. The left toggle shows a hamburger `Menu` icon by default and the right toggle a `PanelRight` sidebar icon; each sidebar accepts a custom `toggleIcon`, with an optional `openToggleIcon` for its open state. Toggles look the same open or closed (`aria-expanded` reports the state) and sit as far from their side edge as from the top and bottom of the Navbar. It stays open until its toggle closes it, and can remember its open state with `storageKey`. In a narrow window each sidebar narrows to leave the content room; give one `minWidth` (such as its `width`) to keep it at that width instead. Use `surface="white"` or `surface="evergreen"` to choose the Navbar color. [Navbar examples](https://shiiinichi.github.io/chartreuse/#components/navbar)
 
 ### GitHub Actions installation
 
@@ -257,7 +257,7 @@ Set `collapsible` on a `TextField` with an `icon`, such as a toolbar search, to 
 </Navbar>
 ```
 
-`Sidebar` provides floating and flush surfaces with header, body, and footer content. Give the sidebar a bounded height so its body scrolls independently while the header and footer stay visible. Use `NavbarItem` for navigation. For inspector selection, use `Button` with `variant="ghost"` and set `aria-pressed` to highlight the selected item in the scrolling body. The gallery includes a searchable run history and a task sidebar with project filters and editable checklists.
+`Sidebar` provides floating and flush surfaces with header, body, and footer content. Give the sidebar a bounded height so its body scrolls independently while the header and footer stay visible. Use `NavbarItem` for navigation. For inspector selection, use `Button` with `variant="ghost"` and set `aria-pressed` to highlight the selected item in the scrolling body. Set `minWidth` to keep a sidebar from narrowing below that width, up to its parent's width. The gallery includes a searchable run history and a task sidebar with project filters and editable checklists.
 
 `WorkspaceLayout` arranges `Sidebar` and `WorkspaceContent` beneath `Navbar` and stacks them on narrow containers. `WorkspaceContent` renders the main area. Comfortable width centers the body within the shared cap. `width="full"` fills the available content area with the same responsive gutters. Use `as="section"` when embedding it inside a page that already has a main landmark.
 
@@ -306,7 +306,7 @@ Built-in options use fixed-height, single-line rows. The popup starts at the tri
 
 The [Drawers gallery](http://127.0.0.1:5173/#drawers) demonstrates a shared `Drawer` in `mode="docked"` or `mode="modal"`, with left/right placement and configurable `width` / `maxWidth`. Docked panels leave the workspace usable; modal drawers contain focus with native dialog behavior. The footer can hold a `MessageComposer`. Every conversation in the example stays local.
 
-The [Markdown gallery](http://127.0.0.1:5173/#markdown) provides an editable source and live `MarkdownRenderer` preview. The renderer accepts Markdown as its string children and supports CommonMark plus GitHub-flavored tables, task lists, strikethrough, and fenced code blocks with copy actions. Raw HTML is skipped, executable URL schemes are rejected, and external links use `noopener noreferrer`. Set `maxLines` to clamp long content with a fade and a Show more toggle (`expandLabel`, `collapseLabel`) that appears only when the content overflows.
+The [Markdown gallery](http://127.0.0.1:5173/#markdown) provides an editable source and live `MarkdownRenderer` preview. The renderer accepts Markdown as its string children and supports CommonMark plus GitHub-flavored tables, task lists, strikethrough, and fenced code blocks with copy actions. A ```` ```mermaid ```` block draws its diagram, themed from the Chartreuse tokens, with a toggle to its code; Mermaid loads only when a page first shows one, and source that doesn't parse stays a code block. Raw HTML is skipped, executable URL schemes are rejected, and external links use `noopener noreferrer`. Set `maxLines` to clamp long content with a fade and a Show more toggle (`expandLabel`, `collapseLabel`) that appears only when the content overflows.
 
 ```tsx
 <MarkdownRenderer>{notes}</MarkdownRenderer>

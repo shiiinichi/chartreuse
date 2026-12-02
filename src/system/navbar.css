@@ -264,7 +264,8 @@
   .cr-navbar-workspace > .cr-sidebar {
     flex: none;
     block-size: auto;
-    min-inline-size: min(3.5rem, 30%);
+    /* minWidth outweighs the cap below, so that sidebar keeps its width while the content narrows. */
+    min-inline-size: max(min(3.5rem, 30%), min(var(--cr-sidebar-min-width, 0px), 100%));
     /* Reserve space for both toggles and keep sibling widths stable on close. */
     max-inline-size: max(min(30%, calc((100% - 8.5rem) / 2)), calc((100% - 24rem) / 2));
   }

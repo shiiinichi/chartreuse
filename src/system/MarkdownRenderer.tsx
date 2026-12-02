@@ -3,8 +3,9 @@ import type { ComponentPropsWithoutRef, CSSProperties, FocusEvent } from 'react'
 import Markdown, { defaultUrlTransform } from 'react-markdown';
 import type { Components, ExtraProps } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { Check, Copy } from 'lucide-react';
-import { Button, IconButton } from './components';
+import { Check, Code, Copy, Workflow } from 'lucide-react';
+import { Button, IconButton, Skeleton } from './components';
+import { useMermaidDiagram } from './mermaid-diagram';
 import { Text } from './Text';
 import type { TextProps } from './Text';
 import './markdown-renderer.css';
@@ -36,12 +37,32 @@ function MarkdownCodeBlock({ node, children, ...props }: ComponentPropsWithoutRe
   const language = /language-([^\s]+)/.exec(Array.isArray(classes) ? classes.join(' ') : String(classes || ''))?.[1] || 'text';
   const [copied, setCopied] = useState(false);
   const [status, setStatus] = useState('');
+  const [block, setBlock] = useState<HTMLDivElement | null>(null);
+  const [showCode, setShowCode] = useState(false);
+  const { svg, drawing } = useMermaidDiagram(language === 'mermaid' ? text : null, block);
+  const diagram = useRef<HTMLDivElement>(null);
   useEffect(() => { setCopied(false); setStatus(''); }, [text]);
+  // Mermaid scales a diagram down to fit its box. At its own size the labels stay readable, and a wide diagram
+  // scrolls sideways like a wide code block.
+  useLayoutEffect(() => {
+    const image = diagram.current?.querySelector('svg');
+    if (!image?.style.maxWidth) return;
+    image.style.inlineSize = image.style.maxWidth;
+    image.style.maxWidth = 'none';
+    image.removeAttribute('width');
+  }, [svg, showCode]);
 
-  return <div className="cr-markdown-code-block"><div className="cr-markdown-code-bar"><span>{language}</span><span role="status" aria-atomic="true" className="cr-markdown-copy-status">{status}</span><IconButton size="sm" icon={copied ? Check : Copy} label={`Copy ${language} code`} onClick={async () => {
-    try { await navigator.clipboard.writeText(text); setCopied(true); setStatus('Copied'); }
-    catch { setStatus('Select the code to copy it.'); }
-  }} /></div><pre {...props} tabIndex={0} role="region" aria-label={`${language} code block`}>{children}</pre></div>;
+  const body = svg && !showCode
+    ? <div ref={diagram} className="cr-markdown-diagram" tabIndex={0} role="region" aria-label={`${language} diagram`} dangerouslySetInnerHTML={{ __html: svg }} />
+    : drawing && !showCode
+      ? <div className="cr-markdown-diagram" aria-busy="true"><Skeleton className="cr-markdown-diagram-skeleton" /><span className="cr-sr-only">Drawing diagram</span></div>
+      : <pre {...props} tabIndex={0} role="region" aria-label={`${language} code block`}>{children}</pre>;
+  return <div ref={setBlock} className="cr-markdown-code-block"><div className="cr-markdown-code-bar"><span>{language}</span><span role="status" aria-atomic="true" className="cr-markdown-copy-status">{status}</span>
+    {svg && <IconButton size="sm" icon={showCode ? Workflow : Code} label={showCode ? `Show ${language} diagram` : `Show ${language} code`} onClick={() => setShowCode(!showCode)} />}
+    <IconButton size="sm" icon={copied ? Check : Copy} label={`Copy ${language} code`} onClick={async () => {
+      try { await navigator.clipboard.writeText(text); setCopied(true); setStatus('Copied'); }
+      catch { setStatus('Select the code to copy it.'); }
+    }} /></div>{body}</div>;
 }
 
 function MarkdownLink({ node: _node, href, children, footnoteLabelId, ...props }: ComponentPropsWithoutRef<'a'> & ExtraProps & { footnoteLabelId: string }) {

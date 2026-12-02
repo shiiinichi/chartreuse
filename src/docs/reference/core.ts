@@ -104,7 +104,7 @@ export const coreReferences: ComponentReference[] = [
       { name: 'onClick', type: '(event: MouseEvent<HTMLButtonElement>) => void', description: 'Handles the native click event when enabled.' },
     ],
     notes: [
-      'Provide a visible label that names the action. Use IconButton when the action has only an icon. Custom icons receive control sizing and decorative SVG attributes.', 'Set aria-pressed for a toggle button. Pressed buttons use the evergreen active highlight.', 'Native form attributes such as form and name are supported.', 'Use variant="link" for an action that should read as link text, such as Undo or Show details inside a sentence. It stays a native button with type="button", so it activates with Enter and Space and is announced as a button. For navigation to another page or URL, use a real <a href> instead.'],
+      'Provide a visible label that names the action. Use IconButton when the action has only an icon. Custom icons receive control sizing and decorative SVG attributes.', 'In a row too narrow for it, a Button narrows its label and keeps its icons at full size.', 'Set aria-pressed for a toggle button. Pressed buttons use the evergreen active highlight.', 'Native form attributes such as form and name are supported.', 'Use variant="link" for an action that should read as link text, such as Undo or Show details inside a sentence. It stays a native button with type="button", so it activates with Enter and Space and is announced as a button. For navigation to another page or URL, use a real <a href> instead.'],
   },
   buttonSelectReference,
   {

@@ -296,6 +296,18 @@ test('composed field instances retain unique label, hint, and error relationship
   assert.match(markup, /<input(?=[^>]*type="file")(?=[^>]*name="attachments")[^>]*>/, 'file selection retains the native named file input');
 });
 
+test('a Mermaid block holds its place until the browser draws it, and the library loads Mermaid lazily', () => {
+  const markup = renderToStaticMarkup(React.createElement(system.MarkdownRenderer, null, '```mermaid\nflowchart TD\n  A --> B\n```'));
+  assert.match(markup, /<span>mermaid<\/span>/);
+  // The server and the browser's first render match: a placeholder, then the diagram, or the code if it doesn't draw.
+  assert.match(markup, /<div class="cr-markdown-diagram" aria-busy="true"><span class="cr-skeleton cr-markdown-diagram-skeleton" aria-hidden="true"><\/span><span class="cr-sr-only">Drawing diagram<\/span><\/div>/);
+  assert.match(markup, /aria-label="Copy mermaid code"/);
+  assert.ok(!markup.includes('Show mermaid code'), 'the code toggle appears only once a diagram is drawn');
+  const library = readFileSync(new URL('../dist/lib/chartreuse.js', import.meta.url), 'utf8');
+  assert.match(library, /import\(["']mermaid["']\)/, 'Mermaid is a dynamic import that the app bundles separately');
+  assert.doesNotMatch(library, /^import[^;]*["']mermaid["']/m, 'Mermaid is never a static import');
+});
+
 test('the public React 19 entry can render a composed workspace without a browser', () => {
   const workspace = React.createElement(system.ToastProvider, null,
     React.createElement(system.Card, null,
