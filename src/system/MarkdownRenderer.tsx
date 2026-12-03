@@ -1,10 +1,11 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
-import type { ComponentPropsWithoutRef, CSSProperties, FocusEvent } from 'react';
+import type { ComponentPropsWithoutRef, CSSProperties, FocusEvent, SyntheticEvent } from 'react';
+import { createPortal } from 'react-dom';
 import Markdown, { defaultUrlTransform } from 'react-markdown';
 import type { Components, ExtraProps } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { Check, Code, Copy, Workflow } from 'lucide-react';
-import { Button, IconButton, Skeleton } from './components';
+import { Check, Code, Copy, Maximize2, Workflow } from 'lucide-react';
+import { Button, Dialog, IconButton, Skeleton } from './components';
 import { useMermaidDiagram } from './mermaid-diagram';
 import { Text } from './Text';
 import type { TextProps } from './Text';
@@ -30,6 +31,35 @@ function nodeText(node: unknown): string {
   return 'children' in node && Array.isArray(node.children) ? node.children.map(nodeText).join('') : '';
 }
 
+/** The same drawing with its IDs renamed, so a second copy on the page keeps its own styles and arrowheads. */
+function renameDiagramIds(svg: string, suffix: string) {
+  const id = /^<svg\b[^>]*?\sid="([^"]+)"/.exec(svg)?.[1];
+  return id ? svg.replace(new RegExp(`${id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![0-9])`, 'g'), `${id}-${suffix}`) : svg;
+}
+
+const stop = (event: SyntheticEvent) => event.stopPropagation();
+const keepEventsInside = { onClick: stop, onKeyDown: stop, onPointerDown: stop, onMouseDown: stop, onFocus: stop, onBlur: stop };
+
+/** Shows a drawn diagram on its own, scaled to fill a modal dialog the size of the page. */
+function DiagramDialog({ svg, language, host, onClose }: { svg: string; language: string; host: HTMLElement; onClose: () => void }) {
+  const diagram = useRef<HTMLDivElement>(null);
+  // Mermaid caps the drawing at its own width; here it scales to the dialog, up or down, keeping its proportions.
+  useLayoutEffect(() => {
+    const image = diagram.current?.querySelector('svg');
+    if (!image) return;
+    image.style.maxWidth = 'none';
+    image.removeAttribute('width');
+    image.removeAttribute('height');
+  }, [svg]);
+  // The dialog sits outside the Markdown so its styles stay its own. Its events stay with it too: React would otherwise
+  // pass them to the components around the Markdown, such as a docked Drawer that closes on Escape.
+  return createPortal(<div {...keepEventsInside}>
+    <Dialog open onOpenChange={open => { if (!open) onClose(); }} title={`${language[0].toUpperCase()}${language.slice(1)} diagram`} className="cr-markdown-diagram-dialog">
+      <div ref={diagram} className="cr-markdown-diagram-full" role="region" aria-label={`${language} diagram`} dangerouslySetInnerHTML={{ __html: renameDiagramIds(svg, 'full') }} />
+    </Dialog>
+  </div>, host);
+}
+
 function MarkdownCodeBlock({ node, children, ...props }: ComponentPropsWithoutRef<'pre'> & ExtraProps) {
   const text = nodeText(node);
   const codeNode = node?.children.find(child => child.type === 'element' && child.tagName === 'code');
@@ -39,6 +69,7 @@ function MarkdownCodeBlock({ node, children, ...props }: ComponentPropsWithoutRe
   const [status, setStatus] = useState('');
   const [block, setBlock] = useState<HTMLDivElement | null>(null);
   const [showCode, setShowCode] = useState(false);
+  const [expanded, setExpanded] = useState(false);
   const { svg, drawing } = useMermaidDiagram(language === 'mermaid' ? text : null, block);
   const diagram = useRef<HTMLDivElement>(null);
   useEffect(() => { setCopied(false); setStatus(''); }, [text]);
@@ -58,6 +89,8 @@ function MarkdownCodeBlock({ node, children, ...props }: ComponentPropsWithoutRe
       ? <div className="cr-markdown-diagram" aria-busy="true"><Skeleton className="cr-markdown-diagram-skeleton" /><span className="cr-sr-only">Drawing diagram</span></div>
       : <pre {...props} tabIndex={0} role="region" aria-label={`${language} code block`}>{children}</pre>;
   return <div ref={setBlock} className="cr-markdown-code-block"><div className="cr-markdown-code-bar"><span>{language}</span><span role="status" aria-atomic="true" className="cr-markdown-copy-status">{status}</span>
+    {svg && <IconButton size="sm" icon={Maximize2} label={`Expand ${language} diagram`} aria-haspopup="dialog" onClick={() => setExpanded(true)} />}
+    {svg && expanded && block && <DiagramDialog svg={svg} language={language} host={block.ownerDocument.body} onClose={() => setExpanded(false)} />}
     {svg && <IconButton size="sm" icon={showCode ? Workflow : Code} label={showCode ? `Show ${language} diagram` : `Show ${language} code`} onClick={() => setShowCode(!showCode)} />}
     <IconButton size="sm" icon={copied ? Check : Copy} label={`Copy ${language} code`} onClick={async () => {
       try { await navigator.clipboard.writeText(text); setCopied(true); setStatus('Copied'); }

@@ -175,6 +175,7 @@ function sendMessage(body: string) {
       'Raw HTML is skipped and URLs pass through react-markdown’s default URL filter.',
       'Code blocks provide a copy action; wide tables and code blocks scroll sideways. They contain only sideways overscroll, so a vertical wheel over one still scrolls the page or panel around it.',
       'A ```mermaid block draws its diagram in place of the code, themed from the Chartreuse color tokens and redrawn when the color scheme changes. The bar keeps the language label and copy action, and adds a toggle between the diagram and its code. Diagrams keep their own size, so a wide one scrolls sideways.',
+      'Expand in the bar of a drawn diagram opens it alone in a modal Dialog the size of the page, over the blurred backdrop, scaled up or down to fit. The dialog renders into the document body, so the Markdown styles and the event handlers around the Markdown do not reach it, and focus returns to Expand when it closes.',
       'Mermaid loads only when a page first shows a Mermaid block, and draws with its strict security level: labels are sanitized text and click handlers are off. Until the diagram is drawn the block shows a placeholder; source that does not parse, including a block still streaming in, stays a code block.',
       'External web links open in a new tab with noopener and noreferrer. Footnote IDs are unique per instance.',
     ],

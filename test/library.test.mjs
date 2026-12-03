@@ -303,6 +303,7 @@ test('a Mermaid block holds its place until the browser draws it, and the librar
   assert.match(markup, /<div class="cr-markdown-diagram" aria-busy="true"><span class="cr-skeleton cr-markdown-diagram-skeleton" aria-hidden="true"><\/span><span class="cr-sr-only">Drawing diagram<\/span><\/div>/);
   assert.match(markup, /aria-label="Copy mermaid code"/);
   assert.ok(!markup.includes('Show mermaid code'), 'the code toggle appears only once a diagram is drawn');
+  assert.ok(!markup.includes('Expand mermaid diagram'), 'Expand appears only once a diagram is drawn');
   const library = readFileSync(new URL('../dist/lib/chartreuse.js', import.meta.url), 'utf8');
   assert.match(library, /import\(["']mermaid["']\)/, 'Mermaid is a dynamic import that the app bundles separately');
   assert.doesNotMatch(library, /^import[^;]*["']mermaid["']/m, 'Mermaid is never a static import');

@@ -1,4 +1,5 @@
 import { StrictMode } from 'react';
+import type { SyntheticEvent } from 'react';
 import { createRoot } from 'react-dom/client';
 import { MarkdownRenderer } from '../../src/system';
 import '../../src/system/styles.css';
@@ -21,9 +22,14 @@ const sequence = '```mermaid\nsequenceDiagram\n    Coordinator->>PR manager: Pre
 const invalid = '```mermaid\nflowchart TD\n    A[Start --> \n```';
 const wide = '```mermaid\nflowchart LR\n' + Array.from({ length: 9 }, (_, index) => `    S${index}[Stage ${index + 1} of the release pipeline] --> S${index + 1}`).join('\n') + '\n```';
 
+// Counts events from inside a dialog that React passed on to the section around the Markdown.
+const countLeak = (event: SyntheticEvent) => {
+  if (event.target instanceof Element && event.target.closest('dialog')) document.body.dataset.leakedEvents = String(Number(document.body.dataset.leakedEvents || 0) + 1);
+};
+
 createRoot(document.getElementById('root')!).render(<StrictMode>
   <main style={{ inlineSize: 640, padding: 16, boxSizing: 'border-box' }}>
-    <section data-testid="flowchart"><MarkdownRenderer>{`How the parts connect:\n\n${flowchart}`}</MarkdownRenderer></section>
+    <section data-testid="flowchart" onKeyDown={countLeak} onClick={countLeak} onFocus={countLeak}><MarkdownRenderer>{`How the parts connect:\n\n${flowchart}`}</MarkdownRenderer></section>
     <section data-testid="sequence"><MarkdownRenderer>{sequence}</MarkdownRenderer></section>
     <section data-testid="invalid"><MarkdownRenderer>{invalid}</MarkdownRenderer></section>
     <section data-testid="wide"><MarkdownRenderer>{wide}</MarkdownRenderer></section>
