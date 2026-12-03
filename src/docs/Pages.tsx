@@ -202,6 +202,16 @@ function GettingStarted({ navigate }: { navigate: Navigate }) {
 
 const releases = [
   {
+    version: '1.29.0',
+    date: '2026-12-03',
+    title: 'Full-page Mermaid diagrams',
+    summary: 'A drawn Mermaid diagram in MarkdownRenderer gets an Expand action that shows it alone in a modal dialog the size of the page.',
+    changes: [
+      'The bar of a drawn ```mermaid block in MarkdownRenderer adds Expand. It opens the diagram alone in a modal Dialog the size of the page, over the blurred backdrop, scaled up or down to fit it.',
+      'The dialog renders into the document body with its own copy of the diagram, so Markdown styles, duplicate IDs and the event handlers around the Markdown do not reach it. Escape or Close returns focus to Expand.',
+    ],
+  },
+  {
     version: '1.28.0',
     date: '2026-12-02',
     title: 'Mermaid diagrams, fixed-width sidebars and full-size button icons',
