@@ -1,10 +1,10 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { ComponentPropsWithoutRef, CSSProperties, FocusEvent, SyntheticEvent } from 'react';
 import { createPortal } from 'react-dom';
 import Markdown, { defaultUrlTransform } from 'react-markdown';
 import type { Components, ExtraProps } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { Check, Code, Copy, Maximize2, Workflow } from 'lucide-react';
+import { Check, Code, Copy, Maximize2, Scan, Workflow, ZoomIn, ZoomOut } from 'lucide-react';
 import { Button, Dialog, IconButton, Skeleton } from './components';
 import { useMermaidDiagram } from './mermaid-diagram';
 import { Text } from './Text';
@@ -40,22 +40,164 @@ function renameDiagramIds(svg: string, suffix: string) {
 const stop = (event: SyntheticEvent) => event.stopPropagation();
 const keepEventsInside = { onClick: stop, onKeyDown: stop, onPointerDown: stop, onMouseDown: stop, onFocus: stop, onBlur: stop };
 
-/** Shows a drawn diagram on its own, scaled to fill a modal dialog the size of the page. */
+/** The zoom levels the buttons and keys step through, as multiples of the diagram's own size. */
+const zoomLevels = [.25, .33, .5, .67, .75, .9, 1, 1.1, 1.25, 1.5, 1.75, 2, 2.5, 3, 4, 5, 6, 8];
+/** A step skips a level closer than this ratio, so every press changes the size visibly. */
+const zoomStep = 1.05;
+
+type Size = { width: number; height: number };
+
+/** Where the drawing sits on screen. At fit, the SVG keeps its proportions inside a larger box. */
+function drawingBox(image: SVGSVGElement) {
+  const matrix = image.getScreenCTM();
+  const box = image.viewBox.baseVal;
+  if (!matrix || !box?.width || !box.height) return image.getBoundingClientRect();
+  return { left: matrix.e + box.x * matrix.a, top: matrix.f + box.y * matrix.d, width: box.width * matrix.a, height: box.height * matrix.d };
+}
+
+/** Shows a drawn diagram on its own in a modal dialog the size of the page: fitted at first, then zoomed and panned. */
 function DiagramDialog({ svg, language, host, onClose }: { svg: string; language: string; host: HTMLElement; onClose: () => void }) {
-  const diagram = useRef<HTMLDivElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  const markup = useMemo(() => renameDiagramIds(svg, 'full'), [svg]);
+  const [drawing, setDrawing] = useState<Size | null>(null);
+  const [room, setRoom] = useState<Size | null>(null);
+  // null fits the diagram to the panel and follows the panel's size; a number is a zoom the reader chose.
+  const [zoom, setZoom] = useState<number | null>(null);
+  const [dragging, setDragging] = useState(false);
+  const anchor = useRef<{ x: number; y: number; fx: number; fy: number } | null>(null);
+  const drag = useRef<{ pointer: number; x: number; y: number; left: number; top: number } | null>(null);
+
+  const fit = drawing && room ? Math.max(Math.min(room.width / drawing.width, room.height / drawing.height), .01) : 1;
+  const max = Math.max(zoomLevels[zoomLevels.length - 1], fit * 2);
+  const zoomed = drawing !== null && zoom !== null && zoom > fit * 1.001;
+  const scale = zoomed ? zoom : fit;
+  // Wheel events can arrive faster than renders, so each one builds on the zoom the last one asked for.
+  const latest = useRef(scale);
+  latest.current = scale;
+
   // Mermaid caps the drawing at its own width; here it scales to the dialog, up or down, keeping its proportions.
   useLayoutEffect(() => {
-    const image = diagram.current?.querySelector('svg');
+    const image = panel.current?.querySelector('svg');
     if (!image) return;
     image.style.maxWidth = 'none';
     image.removeAttribute('width');
     image.removeAttribute('height');
-  }, [svg]);
+    const box = image.viewBox.baseVal;
+    setDrawing(box?.width && box.height ? { width: box.width, height: box.height } : null);
+  }, [markup]);
+
+  useLayoutEffect(() => {
+    const element = panel.current;
+    const view = element?.ownerDocument.defaultView;
+    if (!element || !view) return;
+    const measure = () => {
+      const style = view.getComputedStyle(element);
+      const width = element.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+      const height = element.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+      setRoom(current => current?.width === width && current.height === height ? current : { width, height });
+    };
+    measure();
+    const observer = new view.ResizeObserver(measure);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
+  // A zoomed drawing takes its size in pixels, and the point that was under the pointer stays under it. Along a side
+  // where the drawing is still smaller than the panel, it stays centred instead.
+  useLayoutEffect(() => {
+    const element = panel.current;
+    const image = element?.querySelector('svg');
+    if (!element || !image || !drawing) return;
+    image.style.width = zoomed ? `${drawing.width * scale}px` : '';
+    image.style.height = zoomed ? `${drawing.height * scale}px` : '';
+    const point = anchor.current;
+    anchor.current = null;
+    if (!point) return;
+    const box = drawingBox(image);
+    element.scrollLeft += box.left + point.fx * box.width - point.x;
+    element.scrollTop += box.top + point.fy * box.height - point.y;
+  }, [markup, drawing, zoomed, scale]);
+
+  /** Zooms to a scale between fit and the maximum, about a point on screen or the middle of the panel. */
+  const zoomTo = (next: number, point?: { x: number; y: number }) => {
+    const element = panel.current;
+    const image = element?.querySelector('svg');
+    if (!element || !image || !drawing) return;
+    const target = Math.min(Math.max(next, fit), max);
+    if (Math.abs(target - latest.current) < 1e-4) return;
+    const view = element.getBoundingClientRect();
+    const x = point?.x ?? view.left + element.clientLeft + element.clientWidth / 2;
+    const y = point?.y ?? view.top + element.clientTop + element.clientHeight / 2;
+    const box = drawingBox(image);
+    anchor.current = { x, y, fx: (x - box.left) / box.width, fy: (y - box.top) / box.height };
+    latest.current = target;
+    setZoom(target > fit * 1.001 ? target : null);
+  };
+  const zoomIn = () => zoomTo(zoomLevels.find(level => level > scale * zoomStep) ?? max);
+  const zoomOut = () => {
+    const level = zoomLevels.filter(level => level < scale / zoomStep).pop();
+    zoomTo(level !== undefined && level > fit * zoomStep ? level : fit);
+  };
+  const zoomAt = useRef(zoomTo);
+  zoomAt.current = zoomTo;
+
+  // Ctrl or Cmd with the wheel, and a trackpad pinch, zoom about the pointer instead of zooming the page.
+  useEffect(() => {
+    const element = panel.current;
+    if (!element) return;
+    const wheel = (event: WheelEvent) => {
+      if (!event.ctrlKey && !event.metaKey) return;
+      event.preventDefault();
+      const delta = Math.max(-25, Math.min(25, event.deltaMode === 1 ? event.deltaY * 16 : event.deltaY));
+      zoomAt.current(latest.current * 2 ** (-delta / 50), { x: event.clientX, y: event.clientY });
+    };
+    element.addEventListener('wheel', wheel, { passive: false });
+    return () => element.removeEventListener('wheel', wheel);
+  }, []);
+
+  const endDrag = () => { drag.current = null; setDragging(false); };
   // The dialog sits outside the Markdown so its styles stay its own. Its events stay with it too: React would otherwise
   // pass them to the components around the Markdown, such as a docked Drawer that closes on Escape.
   return createPortal(<div {...keepEventsInside}>
     <Dialog open onOpenChange={open => { if (!open) onClose(); }} title={`${language[0].toUpperCase()}${language.slice(1)} diagram`} className="cr-markdown-diagram-dialog">
-      <div ref={diagram} className="cr-markdown-diagram-full" role="region" aria-label={`${language} diagram`} dangerouslySetInnerHTML={{ __html: renameDiagramIds(svg, 'full') }} />
+      <div className="cr-markdown-diagram-viewer">
+        <div className="cr-markdown-code-bar"><span>{language}</span>
+          {drawing && <>
+            <IconButton size="sm" icon={ZoomOut} label="Zoom out" className="cr-markdown-zoom-out" aria-disabled={!zoomed || undefined} onClick={zoomOut} />
+            <span role="status" aria-atomic="true" className="cr-markdown-zoom-level"><span className="cr-sr-only">Zoom </span>{Math.round(scale * 100)}%</span>
+            <IconButton size="sm" icon={ZoomIn} label="Zoom in" aria-disabled={scale >= max * .999 || undefined} onClick={zoomIn} />
+            <IconButton size="sm" icon={Scan} label="Fit diagram" aria-disabled={!zoomed || undefined} onClick={() => zoomTo(fit)} />
+          </>}
+        </div>
+        <div ref={panel} className="cr-markdown-diagram-full" tabIndex={0} role="region" aria-label={`${language} diagram`}
+          data-zoomed={zoomed || undefined} data-dragging={dragging || undefined} dangerouslySetInnerHTML={{ __html: markup }}
+          onKeyDown={event => {
+            if (event.altKey || event.ctrlKey || event.metaKey || !drawing) return;
+            if (event.key === '+' || event.key === '=') zoomIn();
+            else if (event.key === '-') zoomOut();
+            else if (event.key === '0') zoomTo(fit);
+            else return;
+            event.preventDefault();
+          }}
+          // Dragging with the mouse pans a zoomed diagram. Touch scrolls it natively, and the scrollbars keep their own drag.
+          onPointerDown={event => {
+            const element = event.currentTarget;
+            const box = element.getBoundingClientRect();
+            if (!zoomed || event.button !== 0 || event.pointerType !== 'mouse'
+              || event.clientX - box.left - element.clientLeft >= element.clientWidth
+              || event.clientY - box.top - element.clientTop >= element.clientHeight) return;
+            element.setPointerCapture(event.pointerId);
+            drag.current = { pointer: event.pointerId, x: event.clientX, y: event.clientY, left: element.scrollLeft, top: element.scrollTop };
+            setDragging(true);
+          }}
+          onPointerMove={event => {
+            const start = drag.current;
+            if (start?.pointer !== event.pointerId) return;
+            event.currentTarget.scrollLeft = start.left - (event.clientX - start.x);
+            event.currentTarget.scrollTop = start.top - (event.clientY - start.y);
+          }}
+          onPointerUp={endDrag} onPointerCancel={endDrag} onLostPointerCapture={endDrag} />
+      </div>
     </Dialog>
   </div>, host);
 }

@@ -96,7 +96,7 @@ const codeMarkdown = [
 ].join('\n');
 
 const diagramMarkdown = [
-  'A `mermaid` code block draws its diagram. Use Expand in its bar to see it the size of the page, or the code toggle to read or copy the source.',
+  'A `mermaid` code block draws its diagram. Use Expand in its bar to see it the size of the page, where it zooms and pans, or the code toggle to read or copy the source.',
   '',
   '```mermaid',
   'flowchart LR',
@@ -170,7 +170,7 @@ export function MarkdownPage() {
     <Showcase title="Clamped long content" description="maxLines clamps the content with a fade; the toggle appears only when it overflows." code={markdownUsage(longMarkdown).replace('<MarkdownRenderer>', '<MarkdownRenderer maxLines={4} expandLabel="Show full reply">')}><div className="markdown-focused-sample"><MarkdownRenderer maxLines={4} expandLabel="Show full reply">{longMarkdown}</MarkdownRenderer></div></Showcase>
     <Showcase title="Tables and task lists" description="GFM checklist items retain their read-only checkbox state; wide tables scroll within the rendered content." code={markdownUsage(gfmMarkdown)}><div className="markdown-focused-sample"><MarkdownRenderer>{gfmMarkdown}</MarkdownRenderer></div></Showcase>
     <Showcase title="Inline and fenced code" description="Language labels, copy actions, and keyboard-scrollable code blocks are supplied by the renderer." code={markdownUsage(codeMarkdown)}><div className="markdown-focused-sample"><MarkdownRenderer>{codeMarkdown}</MarkdownRenderer></div></Showcase>
-    <Showcase title="Mermaid diagrams" description="A mermaid block draws its diagram in the Chartreuse colors, with a toggle to its code and an Expand action that fills the page with it. Mermaid loads on first use, and source that does not parse stays a code block." code={markdownUsage(diagramMarkdown)}><div className="markdown-focused-sample"><MarkdownRenderer>{diagramMarkdown}</MarkdownRenderer></div></Showcase>
+    <Showcase title="Mermaid diagrams" description="A mermaid block draws its diagram in the Chartreuse colors, with a toggle to its code and an Expand action that fills the page with it, zoomed and panned in the dialog. Mermaid loads on first use, and source that does not parse stays a code block." code={markdownUsage(diagramMarkdown)}><div className="markdown-focused-sample"><MarkdownRenderer>{diagramMarkdown}</MarkdownRenderer></div></Showcase>
     <Showcase title="Raw HTML and link protocols" description="Raw HTML is skipped, unsupported link protocols become text, and inline markup stays literal code." code={markdownUsage(safetyMarkdown)}><div className="markdown-focused-sample"><MarkdownRenderer>{safetyMarkdown}</MarkdownRenderer></div></Showcase></ExampleGallery>
     <div className="document-section"><Alert tone="neutral" title="Rendering behavior">Raw HTML is skipped. Unsupported link protocols remain plain text. Code and wide tables scroll inside their own boundaries, and external links open in a new tab.</Alert></div>
   </>;

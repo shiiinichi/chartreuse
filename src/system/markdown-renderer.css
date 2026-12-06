@@ -36,11 +36,20 @@
   .cr-markdown-diagram { min-inline-size: 0; max-inline-size: 100%; padding: 17px; overflow: auto; overscroll-behavior-inline: contain; scrollbar-width: thin; border-radius: 0 0 var(--cr-radius-md) var(--cr-radius-md); }
   .cr-markdown-diagram > svg { display: block; block-size: auto; margin-inline: auto; }
   .cr-markdown-diagram-skeleton.cr-skeleton { block-size: 8rem; }
-  /* Expand shows the diagram in a modal dialog the size of the page, scaled to fit, on the block's own background. */
+  /* Expand shows the diagram in a modal dialog the size of the page, in a block like the inline one: a bar of zoom
+     controls over the diagram, fitted at first. A zoomed diagram scrolls, and the mouse drags it. */
   .cr-dialog.cr-markdown-diagram-dialog { inline-size: calc(100% - 48px); block-size: calc(100dvh - 48px); }
   .cr-markdown-diagram-dialog .cr-dialog-body { display: flex; overflow: hidden; }
-  .cr-markdown-diagram-full { flex: 1 1 auto; min-inline-size: 0; min-block-size: 0; padding: 17px; border: 1px solid var(--cr-color-border); border-radius: var(--cr-radius-md); background: var(--cr-color-subtle); }
-  .cr-markdown-diagram-full > svg { display: block; inline-size: 100%; block-size: 100%; }
+  .cr-markdown-diagram-viewer { display: flex; flex: 1 1 auto; flex-direction: column; min-inline-size: 0; min-block-size: 0; border: 1px solid var(--cr-color-border); border-radius: var(--cr-radius-md); background: var(--cr-color-subtle); }
+  .cr-markdown-code-bar > .cr-markdown-zoom-out { margin-inline-start: auto; }
+  .cr-markdown-zoom-level { min-inline-size: 4.5ch; text-align: center; font-variant-numeric: tabular-nums; }
+  .cr-markdown-code-bar > .cr-button[aria-disabled='true'] { opacity: .45; cursor: not-allowed; }
+  .cr-markdown-code-bar > .cr-button[aria-disabled='true']:is(:hover, :active) { background: transparent; box-shadow: none; translate: none; }
+  .cr-markdown-diagram-full { display: flex; flex: 1 1 auto; min-inline-size: 0; min-block-size: 0; padding: 17px; overflow: hidden; border-radius: 0 0 var(--cr-radius-md) var(--cr-radius-md); }
+  .cr-markdown-diagram-full > svg { display: block; flex: none; inline-size: 100%; block-size: 100%; }
+  .cr-markdown-diagram-full[data-zoomed] { overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; cursor: grab; user-select: none; }
+  .cr-markdown-diagram-full[data-zoomed] > svg { margin: auto; }
+  .cr-markdown-diagram-full[data-dragging] { cursor: grabbing; }
   .cr-markdown pre code { display: block; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; white-space: pre; overflow-wrap: normal; }
   .cr-markdown-table { min-inline-size: 0; max-inline-size: 100%; max-block-size: 480px; margin-block: 20px; overflow: auto; overscroll-behavior-inline: contain; border: 1px solid var(--cr-color-border); border-radius: var(--cr-radius-md); scrollbar-width: thin; }
   .cr-markdown table { inline-size: 100%; min-inline-size: 480px; border-collapse: collapse; font-size: .8125rem; line-height: 1.7; }
