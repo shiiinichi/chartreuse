@@ -202,6 +202,16 @@ function GettingStarted({ navigate }: { navigate: Navigate }) {
 
 const releases = [
   {
+    version: '1.30.0',
+    date: '2026-12-07',
+    title: 'Zoomable Mermaid diagrams',
+    summary: 'The expanded Mermaid diagram in MarkdownRenderer zooms and pans.',
+    changes: [
+      'The Expand dialog of a drawn ```mermaid block has a bar with Zoom out, the zoom level, Zoom in and Fit. Zoom steps through levels up to 800% of the diagram\'s own size; with the diagram focused, + and - zoom and 0 fits.',
+      'Ctrl or Cmd with the wheel, or a trackpad pinch, zooms about the pointer. A zoomed diagram scrolls, and dragging with the mouse pans it. At a limit the buttons stay focusable and are marked aria-disabled.',
+    ],
+  },
+  {
     version: '1.29.0',
     date: '2026-12-03',
     title: 'Full-page Mermaid diagrams',
