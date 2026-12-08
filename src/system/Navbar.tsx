@@ -191,6 +191,16 @@ function useNavbarSidebar(sidebar: NavbarSidebarProps | undefined, defaultIcon: 
 type NavbarItemOwnProps = {
   /** Icon before the label. Inside an iconOnly NavbarItemGroup the label is visually hidden and stays the accessible name. */
   icon?: IconSource;
+  /**
+   * 'row' draws a full-width sidebar row: leading content, a label that ends in an ellipsis, and trailing content, with
+   * a faint hover fill and an evergreen current row marked by a chartreuse bar. 'plain' is a link that reads as the
+   * text around it, with no padding, fill, or current style, such as a card title. Defaults to 'default'.
+   */
+  variant?: 'default' | 'row' | 'plain';
+  /** With variant="row": content before the label, such as an ID or a status icon. */
+  leading?: ReactNode;
+  /** With variant="row": content after the label, such as a count. */
+  trailing?: ReactNode;
 };
 
 export type NavbarItemProps =
@@ -220,13 +230,16 @@ export function NavbarItemGroup({ variant = 'default', iconOnly = false, weight 
 }
 
 /** A native link when given a destination, or a container for custom navbar content. */
-export function NavbarItem({ icon, ...props }: NavbarItemProps) {
+export function NavbarItem({ icon, variant = 'default', leading, trailing, ...props }: NavbarItemProps) {
   const { iconOnly } = useContext(NavbarItemGroupContext);
   const className = ['cr-navbar-item', props.className].filter(Boolean).join(' ');
   const iconNode = renderIcon(icon, { size: 16 });
-  const children = iconNode ? <>{iconNode}<span className="cr-navbar-item-label">{props.children}</span></> : props.children;
+  const has = (node: ReactNode) => node !== undefined && node !== null && node !== false;
+  const children = variant === 'row'
+    ? <>{has(leading) && <span className="cr-navbar-item-leading">{leading}</span>}<span className="cr-navbar-item-label">{iconNode}{props.children}</span>{has(trailing) && <span className="cr-navbar-item-trailing">{trailing}</span>}</>
+    : iconNode ? <>{iconNode}<span className="cr-navbar-item-label">{props.children}</span></> : props.children;
   const title = props.title ?? (iconOnly && iconNode && typeof props.children === 'string' ? props.children : undefined);
-  const shared = { className, title, 'data-icon': iconNode ? '' : undefined, children };
+  const shared = { className, title, 'data-icon': iconNode ? '' : undefined, 'data-variant': variant === 'default' ? undefined : variant, children };
   if (props.href !== undefined) return <a {...props} {...shared} />;
   return <div {...props} {...shared} />;
 }

@@ -24,6 +24,17 @@
     background: var(--cr-color-subtle);
   }
   .cr-conversation-message[data-role='system'] { padding-inline-start: var(--cr-space-3); border-inline-start: 2px solid var(--cr-color-border); }
+  /* systemMessages="divider": a centred notice under a full-width rule, 12px above its sender. */
+  .cr-conversation[data-system='divider'] .cr-conversation-message[data-role='system'] { display: flex; flex-direction: column; padding-inline-start: 0; border-inline-start: 0; text-align: center; }
+  .cr-conversation[data-system='divider'] .cr-conversation-message[data-role='system']::before { content: ''; margin-block-end: var(--cr-space-3); border-block-start: 1px solid var(--cr-color-border); }
+  .cr-conversation[data-system='divider'] .cr-conversation-message[data-role='system'] > .cr-conversation-message-header { justify-content: center; padding-inline-end: 0; }
+  /* status: sender, status, and time share the first row; the activity's parts and the body each span below, 8px apart. */
+  .cr-conversation-message[data-status] { display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; align-items: baseline; gap: var(--cr-space-2); }
+  .cr-conversation-message[data-status] > :is(.cr-conversation-message-header, .cr-conversation-activity) { display: contents; }
+  .cr-conversation-message[data-status] > .cr-conversation-message-header > :is(time, .cr-conversation-time) { grid-area: 1 / 3; }
+  .cr-conversation-message[data-status] > .cr-conversation-message-header > .cr-conversation-status { grid-area: 1 / 2; display: flex; flex-wrap: wrap; align-items: center; gap: var(--cr-space-2); }
+  .cr-conversation-message[data-status] > .cr-conversation-activity > *,
+  .cr-conversation-message[data-status] > .cr-conversation-body { grid-column: 1 / -1; }
   .cr-conversation-body .cr-markdown { font: inherit; }
   .cr-conversation-body .cr-markdown :is(h1, h2, h3, h4, h5, h6) { text-wrap: pretty; }
   .cr-conversation-body .cr-markdown h1 { font-size: 1.5rem; }

@@ -39,6 +39,7 @@ function sendMessage(body: string) {
     { name: 'pending', type: 'boolean', defaultValue: 'false', description: 'Shows a pending-response indicator after the existing turns without moving focus or scrolling.' },
     { name: 'pendingLabel', type: 'string', defaultValue: '"Agent is working…"', description: 'Visible pending-response text. Use the actual sender name when known.' },
     { name: 'announce', type: 'boolean', defaultValue: 'false', description: 'Opt-in polite announcements of message count, last sender, and pending state. Streaming body changes are not reread.' },
+    { name: 'systemMessages', type: "'note' | 'divider'", defaultValue: "'note'", description: 'How system messages read. note indents them behind a 2px left rule. divider centres the sender and text under a full-width rule 12px above them, for a notice such as "New conversation" between turns.' },
     { name: 'onQuote', type: '(text: string, message: ConversationMessage) => void', description: 'Opt-in. Shows a Quote button beside text selected within one message body and calls this with the selection and its message. Markdown messages give the selection as Markdown; text messages give plain text. Pass the text to insertQuote to add it to a MessageComposer.' },
     { name: 'quoteLabel', type: 'string', defaultValue: '"Quote"', description: 'Visible text and accessible name of the Quote button.' },
     { name: 'className', type: 'string', description: 'Additional classes on the transcript log wrapper.' },
@@ -47,7 +48,7 @@ function sendMessage(body: string) {
   nativeElement: 'div[role="log"] containing an ordered list of message articles',
   nativeProps: 'Inherits native div props/ref except children, role, aria-live, and aria-label. The transcript is explicitly aria-live="off"; announce uses a separate concise polite status region. Native events and classes target the log wrapper.',
   notes: [
-    'ConversationMessage is { id, role, body, sender?, timeLabel?, dateTime?, format?, activity? }. Roles are user, agent, and system. Default sender labels are You, Agent, and System. Keep IDs stable while a message streams.',
+    'ConversationMessage is { id, role, body, sender?, timeLabel?, dateTime?, format?, activity?, status? }. status puts content such as a Badge and a Retry button in the header between the sender and the time; the activity’s parts and the body then each span the message below that row, 8px apart. Pass status: null to keep that layout while a message has no status. Roles are user, agent, and system. Default sender labels are You, Agent, and System. Keep IDs stable while a message streams.',
     'Agent bodies use MarkdownRenderer by default; user and system bodies remain plain text with preserved line breaks. Set format to text or markdown explicitly when a turn needs a different treatment.',
     'MarkdownRenderer skips raw HTML and applies react-markdown’s default URL filter. Code blocks and wide tables scroll within their containers. Message bodies are strings.',
     'The activity slot appears between the message header and body. Compose AgentActivity there and supply recorded work in chronological order.',

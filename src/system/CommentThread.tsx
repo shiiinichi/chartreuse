@@ -78,6 +78,12 @@ export interface CommentThreadProps extends Omit<CardProps, 'header' | 'children
   comment: ThreadComment;
   /** Classes for links in Markdown bodies and asks, as on MarkdownRenderer, such as a chip style for links to other comments. */
   linkClassName?: (link: MarkdownLinkInfo) => string | undefined;
+  /**
+   * 'rule' marks each reply with a 2px leading rule on the replies band. 'panel' puts each reply, with its ask, on a
+   * surface panel behind a light evergreen leading line, over a lightened band, so long replies stay apart; a rule
+   * separates an ask from its answer. Defaults to 'rule'.
+   */
+  replyStyle?: 'rule' | 'panel';
   replies?: readonly ThreadComment[];
   /** Replies shown before "Show N earlier replies". Defaults to 2. */
   visibleReplies?: number;
@@ -172,7 +178,7 @@ function CommentContent({ comment }: { comment: ThreadComment }) {
 /** A comment in a Card with its replies in a tinted band below, a collapsed summary, and a composer. */
 export function CommentThread({ comment, replies = [], visibleReplies = 2, composer, collapsed: controlledCollapsed, defaultCollapsed = false,
   onCollapsedChange, repliesLabel = 'Replies', showEarlierLabel = hidden => `Show ${hidden} earlier ${hidden === 1 ? 'reply' : 'replies'}`,
-  collapseLabel = 'Collapse', expandLabel = 'Expand', summary = defaultSummary, footer, linkClassName, className, 'aria-label': ariaLabel, ...props }: CommentThreadProps) {
+  collapseLabel = 'Collapse', expandLabel = 'Expand', summary = defaultSummary, footer, linkClassName, replyStyle = 'rule', className, 'aria-label': ariaLabel, ...props }: CommentThreadProps) {
   const id = useId();
   const [ownCollapsed, setOwnCollapsed] = useState(defaultCollapsed);
   const [showAll, setShowAll] = useState(false);
@@ -201,7 +207,7 @@ export function CommentThread({ comment, replies = [], visibleReplies = 2, compo
 
   const latest = replies.at(-1);
 
-  return <LinkClassNameContext.Provider value={linkClassName}><Card {...props} className={['cr-comment-thread', className].filter(Boolean).join(' ')} aria-label={ariaLabel ?? comment.label}>
+  return <LinkClassNameContext.Provider value={linkClassName}><Card {...props} className={['cr-comment-thread', className].filter(Boolean).join(' ')} data-reply-style={replyStyle === 'panel' ? 'panel' : undefined} aria-label={ariaLabel ?? comment.label}>
     <div className="cr-card-region cr-comment-thread-main" data-comment-id={comment.id}>
       <CommentContent comment={comment} />
       {hasComposer && !hasReplies && <div className="cr-comment-thread-composer">{composer}</div>}

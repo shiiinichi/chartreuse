@@ -25,6 +25,11 @@
   .cr-comment-thread-list { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
   .cr-comment-reply { display: flex; flex-direction: column; gap: 6px; margin-block: 6px; padding: 4px 0 4px var(--cr-space-3); border-inline-start: 2px solid var(--cr-color-border); outline: none; }
   .cr-comment-thread-replies > .cr-comment-thread-composer { margin-block-start: var(--cr-space-2); }
+  /* replyStyle="panel": each reply on a surface panel behind a light evergreen line, over a band lightened toward paper. */
+  .cr-card.cr-comment-thread[data-reply-style='panel'] > .cr-comment-thread-replies { background: light-dark(color-mix(in srgb, var(--cr-canvas) 60%, var(--cr-paper)), #142723); }
+  .cr-comment-thread[data-reply-style='panel'] .cr-comment-thread-list > li > .cr-comment-reply { padding: var(--cr-space-2) var(--cr-space-3); border-inline-start-color: light-dark(var(--cr-evergreen-light), var(--cr-chartreuse)); background: var(--cr-color-surface); }
+  /* The ask's rule sits 10px above the reply header, as far as the reply's own gap below it. */
+  .cr-comment-thread[data-reply-style='panel'] .cr-comment-reply > .cr-comment-ask { padding-block-end: 10px; border-block-end: 1px solid var(--cr-color-border); }
 
   .cr-comment-ask { display: flex; flex-direction: column; gap: 2px; min-inline-size: 0; color: var(--cr-color-muted); outline: none; }
   .cr-comment-ask + .cr-comment-header { margin-block-start: 4px; }

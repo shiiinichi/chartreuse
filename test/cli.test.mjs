@@ -550,7 +550,8 @@ test('customization scope claims match the library CSS and source', () => {
   }
   const outsideRoot = css.replace(/:root[^{]*\{[^}]*\}/g, '');
   const redeclaring = [...outsideRoot.matchAll(/([^{}]+)\{[^}]*--cr-color-[a-z-]+\s*:/g)].map(match => match[1].trim()).filter(selector => !selector.startsWith('@'));
-  assert.ok(redeclaring.length && redeclaring.every(selector => selector.includes('.cr-callout-banner')), redeclaring.join(', '));
+  // CalloutBanner and a current NavbarItem row are evergreen surfaces that recolor their content.
+  assert.ok(redeclaring.length && redeclaring.every(selector => selector.includes('.cr-callout-banner') || selector.includes(".cr-navbar-item[data-variant='row'][aria-current='page']")), redeclaring.join(', '));
   // Button declares its hooks on the base rule, and the rules named as reading primitives do so.
   assert.match(css, /\.cr-button \{ --button-bg: var\(--cr-color-primary\); --button-fg: var\(--cr-color-on-primary\);/);
   assert.match(css, /\.cr-button\[data-variant='accent'\] \{[^}]*var\(--cr-chartreuse\)/);

@@ -1,5 +1,5 @@
 import { useEffect, useId, useImperativeHandle, useLayoutEffect, useRef, useState } from 'react';
-import type { ComponentPropsWithRef, FormEvent, ReactNode } from 'react';
+import type { ComponentPropsWithRef, CSSProperties, FormEvent, ReactNode } from 'react';
 import { AlertCircle, ArrowUp } from 'lucide-react';
 import { Button } from './components';
 import { Text } from './Text';
@@ -11,6 +11,18 @@ export interface MessageComposerProps extends Omit<ComponentPropsWithRef<'textar
   hint?: ReactNode;
   /** Controls at the start of the footer, such as a ButtonSelect. Kept apart from the hint so they are not read as its description. */
   controls?: ReactNode;
+  /**
+   * Controls at the end of the footer, beside the send button, such as Attach or an Ask agent split button. The stacked
+   * layout only; in the inline layout use controls, which already sit beside send.
+   */
+  actions?: ReactNode;
+  /**
+   * Size the field to its draft: it starts at rows lines and grows with the text up to maxHeight, then scrolls, with no
+   * resize handle. Defaults to false: the stacked field is 128px tall and can be resized.
+   */
+  autoGrow?: boolean;
+  /** The tallest the field grows, as a CSS length; numbers are pixels. Defaults to min(45dvh, 360px) (min(40dvh, 240px) inline). */
+  maxHeight?: number | string;
   value?: string;
   defaultValue?: string;
   onValueChange?: (value: string) => void;
@@ -73,6 +85,9 @@ export function MessageComposer({
   label = 'Message',
   hint = 'Enter adds a new line. Command/Ctrl+Enter sends.',
   controls,
+  actions,
+  autoGrow = false,
+  maxHeight,
   placeholder = 'Enter a message',
   value,
   defaultValue = '',
@@ -204,7 +219,9 @@ export function MessageComposer({
   };
 
   return <form className={['cr-message-composer', className].filter(Boolean).join(' ')} aria-label={`${label} composer`} aria-busy={pending || undefined} data-disabled={disabled || undefined} data-error={Boolean(error) || undefined}
-    data-layout={inline ? 'inline' : undefined} data-wrapped={inline && wrapped || undefined} onSubmit={send}>
+    data-layout={inline ? 'inline' : undefined} data-wrapped={inline && wrapped || undefined} data-auto-grow={autoGrow || undefined}
+    style={maxHeight === undefined ? undefined : { '--cr-message-composer-max-height': typeof maxHeight === 'number' ? `${maxHeight}px` : maxHeight } as CSSProperties}
+    data-max-height={maxHeight === undefined ? undefined : ''} onSubmit={send}>
     <label className="cr-sr-only" htmlFor={id}>{label}</label>
     <textarea {...textareaProps} ref={textareaRef} id={id} name={name} rows={inline ? 1 : rows} placeholder={placeholder} value={text} disabled={disabled} className="cr-message-composer-input"
       aria-invalid={error ? true : textareaProps['aria-invalid']}
@@ -231,7 +248,7 @@ export function MessageComposer({
       <Button type="submit" size={sendSize} icon={ArrowUp} loading={pending} disabled={disabled || !text.trim()} className="cr-message-composer-send" aria-label={pending ? 'Sending message' : sendLabel} title={sendLabel} />
       <div className="cr-sr-only" id={hasHint ? `${id}-hint` : undefined}>{pending ? 'Sending message…' : hint}</div>
       <div className="cr-message-composer-error-region" id={`${id}-error`} role="alert" aria-atomic="true">{error && <Text size="body" className="cr-message-composer-error"><AlertCircle size={14} aria-hidden="true" /><span>{error}</span></Text>}</div>
-    </> : <div className="cr-message-composer-footer">{controls !== undefined && controls !== null && controls !== false && <div className="cr-message-composer-controls">{controls}</div>}<div className="cr-message-composer-hint" id={hasHint ? `${id}-hint` : undefined}>{pending ? <span className={hasHint ? undefined : 'cr-sr-only'}>Sending message…</span> : hint}</div><div className="cr-message-composer-actions"><div className="cr-message-composer-error-region" id={`${id}-error`} role="alert" aria-atomic="true">{error && <Text size="body" className="cr-message-composer-error"><AlertCircle size={14} aria-hidden="true" /><span>{error}</span></Text>}</div><Button type="submit" size={sendSize} icon={ArrowUp} loading={pending} disabled={disabled || !text.trim()} className="cr-message-composer-send" aria-label={pending ? 'Sending message' : sendLabel} title={sendLabel} /></div></div>}
+    </> : <div className="cr-message-composer-footer" data-hint={hasHint ? undefined : 'none'}>{controls !== undefined && controls !== null && controls !== false && <div className="cr-message-composer-controls">{controls}</div>}<div className="cr-message-composer-hint" id={hasHint ? `${id}-hint` : undefined}>{pending ? <span className={hasHint ? undefined : 'cr-sr-only'}>Sending message…</span> : hint}</div>{actions !== undefined && actions !== null && actions !== false && <div className="cr-message-composer-extra">{actions}</div>}<div className="cr-message-composer-actions"><div className="cr-message-composer-error-region" id={`${id}-error`} role="alert" aria-atomic="true">{error && <Text size="body" className="cr-message-composer-error"><AlertCircle size={14} aria-hidden="true" /><span>{error}</span></Text>}</div><Button type="submit" size={sendSize} icon={ArrowUp} loading={pending} disabled={disabled || !text.trim()} className="cr-message-composer-send" aria-label={pending ? 'Sending message' : sendLabel} title={sendLabel} /></div></div>}
     <span className="cr-sr-only" role="status" aria-atomic="true">{announcement}</span>
   </form>;
 }

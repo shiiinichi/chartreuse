@@ -24,6 +24,12 @@ export interface ConversationMessage {
   format?: ConversationFormat;
   /** Work shown between the message header and body, such as an AgentActivity group. */
   activity?: ReactNode;
+  /**
+   * A status in the header, between the sender and the time, such as a Badge and a Retry button for a message that
+   * failed to send. The activity's parts and the body then each span the message below that row, 8px apart. Pass null
+   * to keep that layout while there is no status, so a message does not shift when one appears.
+   */
+  status?: ReactNode;
 }
 
 export interface ConversationProps extends Omit<ComponentPropsWithRef<'div'>, 'children' | 'role' | 'aria-live' | 'aria-label'> {
@@ -41,6 +47,11 @@ export interface ConversationProps extends Omit<ComponentPropsWithRef<'div'>, 'c
   onQuote?: (text: string, message: ConversationMessage) => void;
   /** Visible text and accessible name of the Quote button. */
   quoteLabel?: string;
+  /**
+   * How system messages read. 'note' indents them behind a left rule. 'divider' centres the sender and text under a
+   * full-width rule, for a notice such as "New conversation" between turns. Defaults to 'note'.
+   */
+  systemMessages?: 'note' | 'divider';
 }
 
 interface QuoteTarget {
@@ -129,9 +140,11 @@ function ConversationTurn({ message, quote }: { message: ConversationMessage; qu
   const sender = message.sender ?? defaultSenders[message.role];
   const format = message.format ?? (message.role === 'agent' ? 'markdown' : 'text');
   const time = message.timeLabel ?? message.dateTime;
+  const statusLine = message.status !== undefined && message.status !== false;
+  const hasStatus = statusLine && message.status !== null;
   return <li className="cr-conversation-turn">
-    <article className="cr-conversation-message" data-role={message.role} aria-labelledby={`${id}-sender`}>
-      <header className="cr-conversation-message-header"><Text bold id={`${id}-sender`}>{sender}</Text>{time && (message.dateTime ? <time dateTime={message.dateTime}>{time}</time> : <span className="cr-conversation-time">{time}</span>)}</header>
+    <article className="cr-conversation-message" data-role={message.role} data-status={statusLine || undefined} aria-labelledby={`${id}-sender`}>
+      <header className="cr-conversation-message-header"><Text bold id={`${id}-sender`}>{sender}</Text>{hasStatus && <span className="cr-conversation-status">{message.status}</span>}{time && (message.dateTime ? <time dateTime={message.dateTime}>{time}</time> : <span className="cr-conversation-time">{time}</span>)}</header>
       {message.activity !== undefined && message.activity !== null && <div className="cr-conversation-activity">{message.activity}</div>}
       <div className="cr-conversation-body" data-format={format} data-message-id={message.id}>{format === 'markdown' ? <MarkdownRenderer>{message.body}</MarkdownRenderer> : <Text size="body" className="cr-conversation-plain">{message.body}</Text>}</div>
       {quote}
@@ -140,7 +153,7 @@ function ConversationTurn({ message, quote }: { message: ConversationMessage; qu
 }
 
 /** Chronological turns with Markdown agent bodies and optional work between turns. */
-export function Conversation({ messages, label = 'Conversation', emptyMessage = 'No messages.', pending = false, pendingLabel = 'Agent is working…', announce = false, onQuote, quoteLabel = 'Quote', className, ref, ...props }: ConversationProps) {
+export function Conversation({ messages, label = 'Conversation', emptyMessage = 'No messages.', pending = false, pendingLabel = 'Agent is working…', announce = false, onQuote, quoteLabel = 'Quote', systemMessages = 'note', className, ref, ...props }: ConversationProps) {
   const [root, setRoot] = useState<HTMLDivElement | null>(null);
   const [quote, setQuote] = useState<QuoteTarget | null>(null);
   const quotable = Boolean(onQuote);
@@ -197,7 +210,7 @@ export function Conversation({ messages, label = 'Conversation', emptyMessage = 
   const sender = last ? last.sender ?? defaultSenders[last.role] : '';
   const announcement = [messages.length ? `${messages.length} ${messages.length === 1 ? 'message' : 'messages'}. Last message from ${sender}.` : 'No messages.', pending && pendingLabel].filter(Boolean).join(' ');
   return <>
-    <div {...props} ref={setRef} className={['cr-conversation', className].filter(Boolean).join(' ')} data-quotable={quotable || undefined} role="log" aria-label={label} aria-live="off">
+    <div {...props} ref={setRef} className={['cr-conversation', className].filter(Boolean).join(' ')} data-quotable={quotable || undefined} data-system={systemMessages === 'divider' ? 'divider' : undefined} role="log" aria-label={label} aria-live="off">
       {messages.length > 0 ? <ol className="cr-conversation-list" role="list">{messages.map(message => <ConversationTurn key={message.id} message={message} quote={quoteMessage === message ? quoteButton : undefined} />)}</ol> : !pending && <Text size="body" className="cr-conversation-empty">{emptyMessage}</Text>}
       {pending && <Text size="body" className="cr-conversation-pending"><LoaderCircle size={15} aria-hidden="true" /><span>{pendingLabel}</span></Text>}
     </div>

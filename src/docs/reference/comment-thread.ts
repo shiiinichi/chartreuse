@@ -39,6 +39,7 @@ export function CommentExample() {
     { name: 'comment', type: 'ThreadComment', required: true, description: "The main comment. A ThreadComment is { id, sender, senderTone?, label?, reference?, time?, meta?, actions?, body, format?, maxLines?, expandLabel?, collapseLabel?, content?, ask? }. body is optional when ask is set." },
     { name: 'replies', type: 'readonly ThreadComment[]', defaultValue: '[]', description: 'Replies in order, oldest first. Without replies there is no band.' },
     { name: 'visibleReplies', type: 'number', defaultValue: '2', description: 'How many of the latest replies show before "Show N earlier replies".' },
+    { name: 'replyStyle', type: "'rule' | 'panel'", defaultValue: "'rule'", description: 'rule marks each reply with a 2px leading rule on the replies band. panel puts each reply, with its ask, on a surface panel (8px 12px padding) behind a light evergreen leading line (chartreuse in dark mode), over a band lightened toward paper, with a rule under the ask, so long replies stay apart.' },
     { name: 'composer', type: 'ReactNode', description: 'A composer at the end of the thread, usually a MessageComposer with layout="inline". It sits at the end of the replies band, collapsed or not, or in the main comment when there are no replies.' },
     { name: 'collapsed', type: 'boolean', description: 'Controlled collapsed state of the replies band.' },
     { name: 'defaultCollapsed', type: 'boolean', defaultValue: 'false', description: 'Initial collapsed state when uncontrolled.' },

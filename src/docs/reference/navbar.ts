@@ -154,6 +154,9 @@ export const navbarReferences: ComponentReference[] = [{
     { name: 'children', type: 'ReactNode', description: 'A link label, control, status badge, or other React content.' },
     { name: 'aria-current', type: "AriaAttributes['aria-current']", description: 'Mark a link to the current destination with "page".' },
     { name: 'icon', type: 'IconSource', description: 'Decorative icon before the label: a Lucide icon, a custom React SVG component, or an inline SVG element. Inside an iconOnly NavbarItemGroup the label is visually hidden and stays the accessible name.' },
+    { name: 'variant', type: "'default' | 'row' | 'plain'", defaultValue: "'default'", description: 'row draws a full-width sidebar row: leading content, a label that ends in an ellipsis, and trailing content, 8px 12px padding, a 4% hover fill, and an evergreen current row (aria-current="page") marked by a 3px chartreuse bar, with the text, muted, border, info, and success colors recolored for the evergreen. plain is a link that reads as the text around it, with no padding, fill, or current style, such as a card title with a stretched hit area. Row hooks: --cr-navbar-row-padding, --cr-navbar-row-radius, --cr-navbar-row-color, --cr-navbar-row-weight, --cr-navbar-row-divider (a border above the row), and --cr-navbar-row-marker-inset.' },
+    { name: 'leading', type: 'ReactNode', description: 'With variant="row": content before the label, such as an ID in code or a status icon, laid out in a row with 8px gaps.' },
+    { name: 'trailing', type: 'ReactNode', description: 'With variant="row": content after the label, such as a count. It keeps its width while the label shrinks.' },
   ],
   notes: [
     'Omit href to place controls or display content in the navbar. Interactive children use their own semantics and focus behavior.',

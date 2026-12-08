@@ -235,9 +235,18 @@ export const extendedTokenDocs: ComponentTokenDoc[] = [
     notes: ['autocomplete.css styles the field actions. Autocomplete, ButtonSelect, and Select share the panel and option styles in option-list.css.', 'Input size presets share Button minimum heights. The clear and dropdown actions fit inside the field at each size.', 'The popup uses the shared radius and large shadow. The active option uses the solid evergreen highlight and its paired foreground.'],
   },
   {
-    component: 'MessageComposer', componentTokens: [],
+    component: 'MessageComposer', componentTokens: [
+      {
+        name: '--cr-message-composer-gap', fallback: true, description: 'Column gap between the footer’s controls, hint, actions, and send button.', type: 'length', defaultValue: '10px',
+        source: { file: systemFile('message-composer.css'), selector: '.cr-message-composer-footer', detail: 'Consumed as gap: 6px var(--cr-message-composer-gap, 10px).' },
+        notes: ['Set it on a wrapper to match the gap between your own controls, for example 4px when the controls are a Flex with gap={1}.'],
+      },
+    ],
+    runtimeVariables: [
+      { name: '--cr-message-composer-max-height', description: 'The maxHeight prop as a CSS length.', source: { file: systemFile('MessageComposer.tsx'), detail: 'The form inline style assigns it, with data-max-height, when maxHeight is set.' }, notes: ['message-composer.css uses it as the field’s max-block-size. Use the maxHeight prop.'] },
+    ],
     globalTokens: globals(primaryButtonGlobals, names('color-input-border radius-md color-surface color-danger color-muted color-focus')),
-    notes: ['No component-owned CSS variables are declared. message-composer.css consumes shared colors, radii, font, and fast motion; the built-in primary Button adds its primary/on-primary palette and hover shadow.', 'The textarea’s 13px size, coarse-pointer 16px size, padding, and send/error gap are literal CSS. Reduced-motion removes the wrapper transition.'],
+    notes: ['message-composer.css reads the --cr-message-composer-gap hook and otherwise consumes shared colors, radii, font, and fast motion; the built-in primary Button adds its primary/on-primary palette and hover shadow.', 'The textarea’s 13px size, coarse-pointer 16px size, padding, and send/error gap are literal CSS. Reduced-motion removes the wrapper transition.'],
   },
   {
     component: 'Drawer', componentTokens: [],
@@ -355,9 +364,16 @@ export const extendedTokenDocs: ComponentTokenDoc[] = [
     notes: ['navbar.css uses the shared content cap for Comfortable mode. Both widths use the shared gutter, reduced when the bar is inside a narrow parent.', 'Medium uses space-2 for vertical padding and Large uses space-3.', 'The evergreen surface uses --cr-evergreen and resolves the shared colors in the dark scheme inside the Navbar. The white surface uses #fff and the light scheme.'],
   },
   {
-    component: 'NavbarItem', componentTokens: [],
+    component: 'NavbarItem', componentTokens: [
+      { name: '--cr-navbar-row-padding', fallback: true, description: 'Padding of a row.', type: 'length', defaultValue: 'var(--cr-space-2) var(--cr-space-3)', source: { file: systemFile('navbar.css'), selector: ".cr-navbar-item[data-variant='row']", detail: 'Read with a var(--cr-space-2) var(--cr-space-3) fallback.' }, references: ['--cr-space-2', '--cr-space-3'] },
+      { name: '--cr-navbar-row-radius', fallback: true, description: 'Corner radius of a row, its hover fill, and its current fill.', type: 'length', defaultValue: 'var(--cr-radius-md)', source: { file: systemFile('navbar.css'), selector: ".cr-navbar-item[data-variant='row']", detail: 'Read with a var(--cr-radius-md) fallback.' }, references: ['--cr-radius-md'] },
+      { name: '--cr-navbar-row-color', fallback: true, description: 'Text color of a row at rest and on hover.', type: 'color', defaultValue: 'var(--cr-color-text)', source: { file: systemFile('navbar.css'), selector: ".cr-navbar-item[data-variant='row']", detail: 'Read with a var(--cr-color-text) fallback.' }, references: ['--cr-color-text'] },
+      { name: '--cr-navbar-row-weight', fallback: true, description: 'Font weight of a row, the current one included.', type: 'number', defaultValue: '400', source: { file: systemFile('navbar.css'), selector: ".cr-navbar-item[data-variant='row']", detail: 'Read with a 400 fallback.' } },
+      { name: '--cr-navbar-row-divider', fallback: true, description: 'Border above a row, such as a faint rule between rows in a card.', type: 'border', defaultValue: 'none', source: { file: systemFile('navbar.css'), selector: ".cr-navbar-item[data-variant='row']", detail: 'Read with a none fallback.' } },
+      { name: '--cr-navbar-row-marker-inset', fallback: true, description: 'Inset of the current row’s chartreuse bar from its top and bottom.', type: 'length', defaultValue: '8px', source: { file: systemFile('navbar.css'), selector: ".cr-navbar-item[data-variant='row'][aria-current='page']::before", detail: 'Read with a 8px fallback.' } },
+    ],
     globalTokens: names('evergreen-light color-text color-muted color-subtle color-active color-on-active color-active-border radius-md space-2 space-3').sort(),
-    notes: ['NavbarItem links use the shared subtle fill on hover. The current page uses Evergreen by default and Light Evergreen on an evergreen Navbar. Content items use the shared spacing token to separate their children.'],
+    notes: ['A current row (variant="row" with aria-current="page") is an evergreen surface like CalloutBanner: it redeclares --cr-color-text, --cr-color-muted, --cr-color-border, --cr-color-info, and --cr-color-success so content on it, such as a count or a status, stays readable.', 'NavbarItem links use the shared subtle fill on hover. The current page uses Evergreen by default and Light Evergreen on an evergreen Navbar. Content items use the shared spacing token to separate their children.'],
   },
   {
     component: 'NavbarItemGroup', componentTokens: navbarSegmentHooks,

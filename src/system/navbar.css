@@ -235,11 +235,63 @@
     outline-offset: 0;
   }
 
+  /* variant="row": a full-width sidebar row. Hooks: --cr-navbar-row-padding, -radius, -color, -weight, -divider (a border
+     above the row), and -marker-inset (the current row's bar inset from top and bottom). */
+  .cr-navbar-item[data-variant='row'] {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--cr-space-2);
+    box-sizing: border-box;
+    min-block-size: 0;
+    padding: var(--cr-navbar-row-padding, var(--cr-space-2) var(--cr-space-3));
+    border-block-start: var(--cr-navbar-row-divider, none);
+    border-radius: var(--cr-navbar-row-radius, var(--cr-radius-md));
+    background: none;
+    box-shadow: none;
+    color: var(--cr-navbar-row-color, var(--cr-color-text));
+    font: var(--cr-navbar-row-weight, 400) .8125rem/1.4 var(--cr-font-sans);
+  }
+  .cr-navbar-item[data-variant='row'] > :is(.cr-navbar-item-leading, .cr-navbar-item-trailing) { display: flex; flex: none; align-items: center; gap: var(--cr-space-2); }
+  .cr-navbar-item[data-variant='row'] > .cr-navbar-item-label { flex: 1 1 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cr-navbar-item[data-variant='row']:not([aria-current='page']):hover { background: color-mix(in srgb, var(--cr-color-text) 4%, transparent); color: var(--cr-navbar-row-color, var(--cr-color-text)); }
+  /* The current row is evergreen with light text; the tokens recolor what sits on it. */
+  .cr-navbar-item[data-variant='row'][aria-current='page'] {
+    --cr-color-text: var(--cr-paper);
+    --cr-color-muted: color-mix(in srgb, var(--cr-paper) 75%, var(--cr-evergreen));
+    --cr-color-border: #3f554a;
+    --cr-color-info: #a4c9e9;
+    --cr-color-success: #a5dcac;
+    background: var(--cr-evergreen);
+    box-shadow: none;
+    color: var(--cr-paper);
+    font-weight: var(--cr-navbar-row-weight, 400);
+  }
+  /* A short chartreuse bar, inset from the rounded corners, marks the current row. */
+  .cr-navbar-item[data-variant='row'][aria-current='page']::before {
+    content: '';
+    position: absolute;
+    inset-block: var(--cr-navbar-row-marker-inset, 8px);
+    inset-inline-start: 0;
+    inline-size: 3px;
+    border-start-end-radius: 3px;
+    border-end-end-radius: 3px;
+    background: var(--cr-chartreuse);
+  }
+
+  /* variant="plain": a link that reads as the surrounding text, in every state. */
+  .cr-navbar-item[data-variant='plain'],
+  .cr-navbar-item[data-variant='plain']:is(:hover, [aria-current='page']) { min-block-size: 0; padding: 0; background: none; box-shadow: none; color: inherit; font: inherit; }
+
   /* weight="regular": every link in the group, the current one included. Placed after the segmented and current rules. */
   .cr-navbar-item-group[data-weight='regular'] > :is(.cr-navbar-item:where(a), :where(a)) { font-weight: 400; }
 
   @media (pointer: coarse) {
     .cr-navbar-item-group[data-variant='segmented'] > :is(.cr-navbar-item:where(a), :where(a)) { min-block-size: 44px; min-inline-size: 44px; }
+  }
+
+  @media (forced-colors: active) {
+    .cr-navbar-item[data-variant='row'][aria-current='page'] { outline: 2px solid LinkText; }
   }
 
   .cr-navbar-workspace {
