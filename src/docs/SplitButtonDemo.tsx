@@ -30,7 +30,7 @@ export function SplitButtonDemo() {
     <Showcase title="Icon-only in a narrow composer" description="An inline MessageComposer keeps the field, controls, and send on one row. At 300px, iconOnly narrow keeps only the Ask agent icon, named by its text." code={published(narrowComposerSource)}>
       <NarrowComposerExample />
     </Showcase>
-    <Showcase title="Breadcrumb without a divider" description="Ghost, sm SplitButtons with divider={false}: the ID opens its page and the chevron switches to another one." code={published(breadcrumbSource)}>
+    <Showcase title="Breadcrumb without a divider" description="Ghost, sm SplitButtons with divider={false}: the ID opens its page and the chevron switches to another one. In the narrow row below, truncate ends each ID with an ellipsis." code={published(breadcrumbSource)}>
       <BreadcrumbExample />
     </Showcase>
     <Showcase title="Sizes" description="Each size matches the Button beside it." code={published(sizesSource)}>

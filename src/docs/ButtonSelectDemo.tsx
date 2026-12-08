@@ -44,6 +44,13 @@ const modes = [
     options={modes} defaultValue="balanced" compact />
 </div>`;
 
+const panelCode = `import { ButtonSelect, Checkbox, Flex } from '@chartreuse/ui';
+
+<ButtonSelect variant="secondary" panelWidth="20rem" panelPadding={5} content={<Flex direction="column" gap={3}>
+  <Checkbox label="Show archived cards" />
+  <Checkbox label="Only cards assigned to me" />
+</Flex>}>Filters</ButtonSelect>`;
+
 const columns = ['Owner', 'Status', 'Priority', 'Due date'];
 
 function ColumnPicker() {
@@ -115,6 +122,12 @@ export function ButtonSelectDemo() {
         <ButtonSelect size="sm" variant="secondary" icon={Sparkles} aria-label="Mode (default padding)" options={modes} defaultValue="balanced" />
         <ButtonSelect size="sm" variant="secondary" icon={Sparkles} aria-label="Mode (compact)" options={modes} defaultValue="balanced" compact />
       </div>
+    </Showcase>
+    <Showcase title="Sized custom panel" description="panelWidth gives custom content a definite width, such as a filter form, and panelPadding sets its padding as a spacing step (5 is 20px)." code={panelCode}>
+      <ButtonSelect variant="secondary" icon={Columns3} panelWidth="20rem" panelPadding={5} content={<Flex direction="column" gap={3}>
+        <Checkbox label="Show archived cards" />
+        <Checkbox label="Only cards assigned to me" />
+      </Flex>}>Filters</ButtonSelect>
     </Showcase>
     <Showcase title="Button variants" description="Choose a style to change that button’s variant." span="full" code={variantsCode}>
       <ButtonSelectVariants />

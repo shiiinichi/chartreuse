@@ -61,6 +61,14 @@ export function BadgeScenarios() {
       '  <Badge data-context="workspace">Workspace</Badge>',
       '</div>',
     )}><div className="core-example-row"><Badge>0 tasks</Badge><Badge tone="info">12 tasks</Badge><Badge icon={MessageSquare}>3 comments</Badge><Badge data-context="workspace">Workspace</Badge></div></Showcase>
+    <Showcase title="Wrapping and flush badges" description="wrap lets long text wrap inside a narrow container. flush drops a ghost badge’s inline padding so its text lines up with text above or beside it." code={[
+      "import { Badge } from '@chartreuse/ui';",
+      '',
+      "<div style={{ display: 'grid', gap: 12, inlineSize: 140 }}>",
+      '  <Badge tone="warning" dot wrap>Waiting for review by the security team</Badge>',
+      '  <Badge variant="ghost" tone="info" dot flush>Working</Badge>',
+      '</div>',
+    ].join('\n')}><div className="core-example-stack" style={{ inlineSize: 140 }}><Badge tone="warning" dot wrap>Waiting for review by the security team</Badge><Badge variant="ghost" tone="info" dot flush>Working</Badge></div></Showcase>
   </ExampleGallery>;
 }
 

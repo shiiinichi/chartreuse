@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { useId, useState } from 'react';
 import { Grid2X2, List, Table2 } from 'lucide-react';
 import { Button, Switch } from '../system/components';
@@ -88,5 +89,22 @@ export function SizeExample() {
       <SegmentedControl label="Workspace layout" name="layout" options={[{ value: 'board', label: 'Board', icon: Grid2X2 }, { value: 'list', label: 'List', icon: List }, { value: 'table', label: 'Table', icon: Table2, disabled: true }]} defaultValue="board" fullWidth hint="Native radio navigation skips the disabled view." />
       <div className="segmented-control-demo-actions"><Button type="submit" size="sm">Read form value</Button><Button type="reset" size="sm" variant="secondary">Reset</Button></div><Text size="body" className="segmented-control-demo-status" role="status" aria-atomic="true">{result ? <>Submitted layout: <Text bold>{result}</Text></> : 'Change the view, then read the selected form value.'}</Text>
     </form></Showcase>
+    <Showcase title="Track radius" description="--cr-segmented-radius sets how round the track is; the options nest 4px inside it. The second control sets it to --cr-radius-md." code={radiusCode}>
+      <div className="segmented-control-demo-example" style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--cr-space-4)' }}>
+        <SegmentedControl label="Default track" name={`${id}-radius-default`} hideLabel options={[{ value: 'board', label: 'Board' }, { value: 'list', label: 'List' }]} defaultValue="board" />
+        <div style={{ '--cr-segmented-radius': 'var(--cr-radius-md)' } as CSSProperties}>
+          <SegmentedControl label="Tighter track" name={`${id}-radius-tight`} hideLabel options={[{ value: 'board', label: 'Board' }, { value: 'list', label: 'List' }]} defaultValue="board" />
+        </div>
+      </div>
+    </Showcase>
   </ExampleGallery>;
 }
+
+const radiusCode = `import type { CSSProperties } from 'react';
+import { SegmentedControl } from '@chartreuse/ui';
+
+const views = [{ value: 'board', label: 'Board' }, { value: 'list', label: 'List' }];
+
+<div style={{ '--cr-segmented-radius': 'var(--cr-radius-md)' } as CSSProperties}>
+  <SegmentedControl label="Board layout" name="layout" hideLabel options={views} defaultValue="board" />
+</div>`;

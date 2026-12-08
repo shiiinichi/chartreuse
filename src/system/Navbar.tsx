@@ -27,6 +27,11 @@ export interface NavbarProps extends ComponentPropsWithRef<'nav'> {
   /** Layout. The legacy dark-green value can be replaced by surface="evergreen". */
   variant?: 'default' | 'dark-green' | 'workspace';
   surface?: 'white' | 'evergreen';
+  /**
+   * Set false to keep the bar on one line. The links and actions keep their width at the end of the bar, and the brand
+   * gives way first, clipping what no longer fits. Defaults to true: content wraps onto a second row when space runs out.
+   */
+  wrap?: boolean;
   brand?: ReactNode;
   actions?: ReactNode;
   workspaceContent?: ReactNode;
@@ -48,7 +53,7 @@ export function Navbar({
 }
 
 function NavbarBar({
-  size = 'md', width = 'comfortable', variant, surface, brand, actions, children, className, 'aria-label': label = 'Primary',
+  size = 'md', width = 'comfortable', variant, surface, wrap = true, brand, actions, children, className, 'aria-label': label = 'Primary',
   leftToggle, rightToggle, ...props
 }: NavbarBarProps & { leftToggle?: ReactNode; rightToggle?: ReactNode }) {
   const content = <>
@@ -57,7 +62,7 @@ function NavbarBar({
     <div className="cr-navbar-actions">{actions}</div>
   </>;
   return (
-    <nav {...props} aria-label={label} className={['cr-navbar', className].filter(Boolean).join(' ')} data-width={width} data-variant={variant} data-size={size} data-surface={surface}>
+    <nav {...props} aria-label={label} className={['cr-navbar', className].filter(Boolean).join(' ')} data-width={width} data-variant={variant} data-size={size} data-surface={surface} data-wrap={wrap ? undefined : 'false'}>
       <div className="cr-navbar-inner">
         {leftToggle}
         {variant === 'workspace' ? <div className="cr-navbar-content">{content}</div> : content}
@@ -197,6 +202,8 @@ export interface NavbarItemGroupProps extends ComponentPropsWithRef<'div'> {
   variant?: 'default' | 'segmented';
   /** Visually hides the labels of items that have an icon. Each label stays the link's accessible name and becomes its title. */
   iconOnly?: boolean;
+  /** Link text weight. 'regular' sets every link, the current one included, to 400. Defaults to 'medium': 550, and 650 for the current link outside a segmented group. */
+  weight?: 'regular' | 'medium';
 }
 
 const defaultContext = { iconOnly: false };
@@ -204,11 +211,11 @@ const iconOnlyContext = { iconOnly: true };
 const NavbarItemGroupContext = createContext(defaultContext);
 
 /** A row of related NavbarItem links, optionally drawn as a segmented page switcher. */
-export function NavbarItemGroup({ variant = 'default', iconOnly = false, className, role, ...props }: NavbarItemGroupProps) {
+export function NavbarItemGroup({ variant = 'default', iconOnly = false, weight = 'medium', className, role, ...props }: NavbarItemGroupProps) {
   const labelled = props['aria-label'] !== undefined || props['aria-labelledby'] !== undefined;
   return <NavbarItemGroupContext.Provider value={iconOnly ? iconOnlyContext : defaultContext}>
     <div {...props} role={role ?? (labelled ? 'group' : undefined)} className={['cr-navbar-item-group', className].filter(Boolean).join(' ')}
-      data-variant={variant} data-icon-only={iconOnly || undefined} />
+      data-variant={variant} data-icon-only={iconOnly || undefined} data-weight={weight === 'regular' ? 'regular' : undefined} />
   </NavbarItemGroupContext.Provider>;
 }
 

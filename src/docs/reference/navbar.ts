@@ -95,6 +95,7 @@ export const navbarReferences: ComponentReference[] = [{
     { name: 'width', type: "'comfortable' | 'full'", defaultValue: "'comfortable'", description: 'Comfortable centers the content within the shared width cap. Full lets the content span the available parent width. Both retain responsive gutters.' },
     { name: 'variant', type: "'default' | 'workspace'", defaultValue: "'default'", description: 'Default renders the navigation bar. Workspace places the bar above the central content, with optional full-height sidebars on either side.' },
     { name: 'surface', type: "'white' | 'evergreen'", description: 'Select the Navbar background and its foreground palette independently of its layout. Omit to use the variant’s default palette.' },
+    { name: 'wrap', type: 'boolean', defaultValue: 'true', description: 'Set false to keep the bar on one line at every width. The links and actions keep their width at the end of the bar, and the brand gives way first: it shrinks and clips what no longer fits, so give long brand content its own ellipsis. Pair it with NavbarItemGroup iconOnly to keep the links narrow. By default the content wraps onto a second row when space runs out.' },
     { name: 'brand', type: 'ReactNode', description: 'Content at the start of the bar, typically a home link with a wordmark.' },
     { name: 'children', type: 'ReactNode', description: 'Navbar items and other content. Use Flex to group items and set their alignment, gaps, and wrapping.' },
     { name: 'actions', type: 'ReactNode', description: 'Content at the end of the bar, such as an account link or action button.' },
@@ -170,6 +171,7 @@ export const navbarReferences: ComponentReference[] = [{
   props: [
     { name: 'variant', type: "'default' | 'segmented'", defaultValue: "'default'", description: 'Default lays the items out in a wrapping row. Segmented draws a rounded track; the link marked aria-current="page" is filled and the others are muted until hovered.' },
     { name: 'iconOnly', type: 'boolean', defaultValue: 'false', description: 'Visually hides the labels of items that have an icon, for narrow navbars. Each label stays the link\u2019s accessible name, and a string label also becomes its title tooltip.' },
+    { name: 'weight', type: "'regular' | 'medium'", defaultValue: "'medium'", description: 'Link text weight. medium keeps 550, and 650 for the current link in the default variant. regular sets every link, the current one included, to 400, for a bar where the filled current item already shows the page.' },
     { name: 'children', type: 'ReactNode', required: true, description: 'NavbarItem links. Direct native anchors and router links also receive the segmented styles.' },
     { name: 'aria-label', type: 'string', description: 'Names the group, such as "Pages". Optional inside a named Navbar.' },
   ],

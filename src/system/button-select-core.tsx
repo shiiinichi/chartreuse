@@ -1,5 +1,5 @@
 import { useCallback, useId, useImperativeHandle, useLayoutEffect, useRef, useState } from 'react';
-import type { KeyboardEvent, ReactNode, RefObject } from 'react';
+import type { CSSProperties, KeyboardEvent, ReactNode, RefObject } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { Button } from './components';
 import type { ButtonProps } from './components';
@@ -17,6 +17,10 @@ export interface ButtonSelectControls {
 
 export type ButtonSelectOption = OptionListItem;
 
+/** A spacing step: 0, or the matching --cr-space-* token (1 is 4px, 4 is 16px, 5 is 20px). */
+export type ButtonSelectPanelPadding = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 8;
+const panelPaddingSteps: readonly number[] = [0, 1, 2, 3, 4, 5, 6, 8];
+
 export interface ButtonSelectProps extends Omit<ButtonProps,
   'content' | 'type' | 'popover' | 'popoverTarget' | 'popoverTargetAction' | 'command' | 'commandFor' | 'aria-controls' | 'aria-expanded'
 > {
@@ -31,6 +35,10 @@ export interface ButtonSelectProps extends Omit<ButtonProps,
   emptyMessage?: string;
   /** Keep the popover at the trigger's width, within the viewport. Defaults to false. */
   matchTriggerWidth?: boolean;
+  /** Padding of the custom content popover, as a spacing step. Defaults to 2 (8px). The built-in options keep their own padding. */
+  panelPadding?: ButtonSelectPanelPadding;
+  /** Width of the custom content popover, such as a form that needs a definite width. Numbers are pixels; strings are CSS lengths. It still fits the viewport. */
+  panelWidth?: number | string;
   panelClassName?: string;
 }
 
@@ -97,6 +105,14 @@ export function trackCustomPanel(target: HTMLElement, popup: HTMLDivElement, vie
 
 const noOptions: readonly ButtonSelectOption[] = [];
 
+/** CSS variables for the custom panel's padding and width; the positioning code sets width and max-width inline itself. */
+function panelStyle(padding: ButtonSelectPanelPadding | undefined, width: number | string | undefined) {
+  const style: Record<string, string> = {};
+  if (padding !== undefined && panelPaddingSteps.includes(padding)) style['--cr-button-select-panel-padding'] = padding === 0 ? '0px' : `var(--cr-space-${padding})`;
+  if (width !== undefined) style['--cr-button-select-panel-width'] = typeof width === 'number' ? `${width}px` : width;
+  return Object.keys(style).length ? style as CSSProperties : undefined;
+}
+
 export interface ButtonSelectCoreProps extends ButtonSelectProps {
   /** Element the popover is positioned against and sized to with matchTriggerWidth. Defaults to the trigger. */
   anchor?: RefObject<HTMLElement | null>;
@@ -104,7 +120,7 @@ export interface ButtonSelectCoreProps extends ButtonSelectProps {
 
 /** ButtonSelect's implementation; SplitButton anchors the popover to its whole group. Not part of the public API. */
 export function ButtonSelectCore({ anchor, children, content, options = noOptions, value, defaultValue, checkmark, onValueChange,
-  placeholder = 'Select an option', emptyMessage = 'No options available.', matchTriggerWidth = false, panelClassName,
+  placeholder = 'Select an option', emptyMessage = 'No options available.', matchTriggerWidth = false, panelPadding, panelWidth, panelClassName,
   className, iconRight = ChevronDown, disabled, loading, ref, onBlur, onKeyDown, ...props }: ButtonSelectCoreProps) {
   const panelId = `${useId()}-button-select`;
   const button = useRef<HTMLButtonElement>(null);
@@ -191,6 +207,7 @@ export function ButtonSelectCore({ anchor, children, content, options = noOption
       <span className="cr-button-select-label" id={labelId}>{builtIn ? children ?? selected?.label ?? placeholder : children}</span>
     </Button>
     <div ref={panel} id={panelId} popover="auto" className={['cr-button-select-panel', builtIn && 'cr-option-list-popup', panelClassName].filter(Boolean).join(' ')}
+      style={builtIn ? undefined : panelStyle(panelPadding, panelWidth)}
       role={builtIn ? 'listbox' : undefined} aria-label={builtIn ? props['aria-label'] : undefined}
       aria-labelledby={builtIn ? props['aria-labelledby'] ?? labelId : undefined}
       onBeforeToggle={event => {

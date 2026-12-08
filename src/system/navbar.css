@@ -76,6 +76,14 @@
   }
 
   .cr-navbar-links { flex: 1 1 auto; }
+
+  /* wrap={false}: one line. The links and actions keep their width at the end; the brand shrinks first, its text on one
+     line, and clips. */
+  .cr-navbar[data-wrap='false'] > .cr-navbar-inner,
+  .cr-navbar[data-wrap='false'] > .cr-navbar-inner > .cr-navbar-content { flex-wrap: nowrap; }
+  .cr-navbar[data-wrap='false'] :is(.cr-navbar-inner, .cr-navbar-content) > :is(.cr-navbar-links, .cr-navbar-actions) { flex: none; }
+  .cr-navbar[data-wrap='false'] :is(.cr-navbar-inner, .cr-navbar-content) > .cr-navbar-links { margin-inline-start: auto; }
+  .cr-navbar[data-wrap='false'] :is(.cr-navbar-inner, .cr-navbar-content) > .cr-navbar-brand { overflow: hidden; white-space: nowrap; }
   /* Inline-size containment gives Flex an intrinsic width of zero. */
   .cr-navbar-links:has(> .cr-flex) { flex-basis: min(100%, 12rem); }
   .cr-navbar-actions { gap: var(--cr-space-2); }
@@ -226,6 +234,9 @@
     outline: 2px solid var(--cr-color-focus);
     outline-offset: 0;
   }
+
+  /* weight="regular": every link in the group, the current one included. Placed after the segmented and current rules. */
+  .cr-navbar-item-group[data-weight='regular'] > :is(.cr-navbar-item:where(a), :where(a)) { font-weight: 400; }
 
   @media (pointer: coarse) {
     .cr-navbar-item-group[data-variant='segmented'] > :is(.cr-navbar-item:where(a), :where(a)) { min-block-size: 44px; min-inline-size: 44px; }

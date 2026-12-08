@@ -6,6 +6,9 @@
   .cr-list-item + .cr-list-item { margin-block-start: var(--_cr-list-gap); }
   .cr-list[data-dividers] > .cr-list-item { padding-block: var(--_cr-list-divided-padding); }
   .cr-list[data-dividers] > .cr-list-item + .cr-list-item { margin-block-start: 0; border-block-start: 1px solid var(--cr-color-border); }
+  /* flush: no padding above the first item or below the last, so only the rules between items have space around them. */
+  .cr-list[data-dividers][data-flush] > .cr-list-item:first-child { padding-block-start: 0; }
+  .cr-list[data-dividers][data-flush] > .cr-list-item:last-child { padding-block-end: 0; }
   .cr-list-marker { display: inline-flex; flex: none; align-items: center; justify-content: center; box-sizing: border-box; min-inline-size: 1rem; block-size: 1lh; color: var(--tone-fg, var(--cr-color-muted)); }
   .cr-list-marker > svg { display: block; flex-shrink: 0; }
   .cr-list-marker.cr-list-leading { block-size: auto; min-block-size: 1lh; color: inherit; }

@@ -129,11 +129,19 @@ export const coreTokenDocs: ComponentTokenDoc[] = [
   {
     component: 'ButtonSelect', componentTokens: buttonAliases(),
     globalTokens: [...buttonGlobals, ...globals('color-border', 'color-muted', 'shadow-lg', 'space-2')],
+    runtimeVariables: [
+      { name: '--cr-button-select-panel-padding', description: 'The panelPadding prop as a --cr-space-* value.', source: { file: 'src/system/button-select-core.tsx', detail: 'The custom panel’s inline style assigns it when panelPadding is set.' }, notes: ['button-select.css reads it with a var(--cr-space-2) fallback. Use the panelPadding prop.'] },
+      { name: '--cr-button-select-panel-width', description: 'The panelWidth prop as a CSS length.', source: { file: 'src/system/button-select-core.tsx', detail: 'The custom panel’s inline style assigns it when panelWidth is set.' }, notes: ['button-select.css reads it with a max-content fallback; the positioning code still caps the width at the viewport. Use the panelWidth prop.'] },
+    ],
     notes: ['The trigger renders Button, so it shares its sizes, variants, and local color aliases. The built-in option list shares Autocomplete’s popover and active option colors. The custom panel uses shared surface, text, border, radius, shadow, and spacing tokens.'],
   },
   {
     component: 'SplitButton', componentTokens: [...buttonAliases(), splitButtonDivider],
     globalTokens: [...buttonGlobals, ...globals('color-border', 'color-muted', 'shadow-lg', 'space-2')],
+    runtimeVariables: [
+      { name: '--cr-button-select-panel-padding', description: 'The panelPadding prop as a --cr-space-* value.', source: { file: 'src/system/button-select-core.tsx', detail: 'The custom panel’s inline style assigns it when panelPadding is set.' }, notes: ['button-select.css reads it with a var(--cr-space-2) fallback. Use the panelPadding prop.'] },
+      { name: '--cr-button-select-panel-width', description: 'The panelWidth prop as a CSS length.', source: { file: 'src/system/button-select-core.tsx', detail: 'The custom panel’s inline style assigns it when panelWidth is set.' }, notes: ['button-select.css reads it with a max-content fallback; the positioning code still caps the width at the viewport. Use the panelWidth prop.'] },
+    ],
     notes: ['Both segments render Button, so they share its sizes, variants, and local color aliases; set them on .cr-split-button > .cr-button to restyle both. The popover is ButtonSelect’s, with the same option list and custom panel tokens.', 'The menu segment overlaps the action by 1px and its start border is the seam. Inner corners are 0; outer corners keep --cr-radius-md. The menu segment is as wide as it is tall, 44px wide at md on coarse pointers.'],
   },
   {
@@ -182,6 +190,11 @@ export const coreTokenDocs: ComponentTokenDoc[] = [
   },
   {
     component: 'Tabs', componentTokens: [], globalTokens: globals('font-sans', 'color-text', 'color-border', 'color-muted', 'color-active', 'color-active-border', 'color-subtle', 'radius-md', 'color-surface', 'shadow-sm', 'space-1', 'space-3'),
+    runtimeVariables: [
+      { name: '--cr-tabs-inset', description: 'The inset prop as a CSS length.', source: { file: 'src/system/components.tsx', detail: 'The root inline style assigns it, with data-inset, when inset is set.' }, notes: ['styles.css .cr-tabs[data-inset] uses it as the inline padding of the tab list and the panel content. Use the inset prop.'] },
+      { name: '--cr-tabs-panel-padding', description: 'The panelPadding prop as a CSS padding value.', source: { file: 'src/system/components.tsx', detail: 'The root inline style assigns it, with data-panel-padding, when panelPadding is set.' }, notes: ['styles.css .cr-tabs[data-panel-padding] uses it as the panel content padding. Use the panelPadding prop.'] },
+      { name: '--cr-tabs-gap', description: 'The gap prop as a CSS length.', source: { file: 'src/system/components.tsx', detail: 'The root inline style assigns it, with data-gap, when gap is set.' }, notes: ['styles.css .cr-tabs[data-gap] uses it as the tab list gap in every variant. Use the gap prop.'] },
+    ],
     notes: ['Selected tabs use --cr-color-active for the underline and --cr-color-text for the foreground. Pill tabs use --cr-color-surface and --cr-shadow-sm for the selected tab. Highlight tabs use --cr-color-subtle for the selected fill, --cr-radius-md for the top corners, and --cr-space-1 and --cr-space-3 for the gap and button padding.', 'Tab buttons share Button minimum heights and font sizes.'],
   },
   {
@@ -231,7 +244,15 @@ export const coreTokenDocs: ComponentTokenDoc[] = [
     notes: ['The pressed card uses the solid active fill and its paired foreground. The status badge uses its own info, success, warning, or neutral tone.', 'Badge tone aliases belong to the nested Badge. The card has no local CSS variables.', 'Card padding, icon surface size/7px radius, type sizes, and runtime data spacing are literal rules. elapsed and tokens are display props.'],
   },
   {
-    component: 'EmptyState', componentTokens: [], globalTokens: globals('font-sans', 'color-text', 'color-success-bg', 'color-muted', 'color-border', 'radius-md', 'space-1', 'space-3', 'space-5', 'space-6'),
+    component: 'EmptyState', componentTokens: [
+      {
+        name: '--cr-empty-state-icon-bg', fallback: true, description: 'Fill of the 58px icon tile.', type: 'color', defaultValue: 'var(--cr-color-success-bg)',
+        source: { file: css, selector: '.cr-empty-state > .cr-empty-state-icon', detail: 'Consumed as var(--cr-empty-state-icon-bg, var(--cr-color-success-bg)).' },
+        references: ['--cr-color-success-bg'],
+        sources: [{ file: 'src/system/swimlane.css', selector: '.cr-swimlane-empty .cr-empty-state > .cr-empty-state-icon', detail: 'Consumed as var(--cr-empty-state-icon-bg, var(--cr-swimlane-tint)), so an EmptyState in an empty lane falls back to the lane tint.' }],
+        notes: ['Inside an empty Swimlane the tile falls back to the lane’s --cr-swimlane-tint instead, so it matches the lane. Set the token on a wrapper to choose another fill everywhere.'],
+      },
+    ], globalTokens: globals('font-sans', 'color-text', 'color-success-bg', 'color-muted', 'color-border', 'radius-md', 'space-1', 'space-3', 'space-5', 'space-6'),
     notes: ['Both variants use --cr-color-success-bg and --cr-radius-md for the 58px icon tile. The description uses --cr-color-muted.', 'The dashed panel uses --cr-color-border and --cr-radius-md for its outline, --cr-space-3 for the content gap, --cr-space-1 below the icon tile, and --cr-space-5 and --cr-space-6 for padding.'],
   },
 ];

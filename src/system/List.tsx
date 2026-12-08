@@ -58,7 +58,11 @@ export interface ListProps extends ListSizeProps, Omit<HTMLAttributes<HTMLElemen
   dividers?: boolean;
   /** 'outline' and 'plain' draw each item as a Tree-style row; the default keeps text list items. */
   variant?: 'default' | 'outline' | 'plain';
-  /** With the outline and plain variants, drop the list's 4px outer padding, so row borders sit on the container's content edge. Defaults to false. */
+  /**
+   * Drop the outer spacing so the list sits on its container's content edge. With the outline and plain variants, the
+   * list's 4px outer padding; with dividers, the block padding above the first item and below the last, so the rules
+   * stay between items only. Defaults to false.
+   */
   flush?: boolean;
   /** The selected item (controlled). Pass null for none. */
   selectedId?: string | null;
@@ -104,7 +108,7 @@ export function List({ items, ordered = false, marker, start, size = 'md', divid
     data-size={size}
     data-dividers={!rows && dividers || undefined}
     data-variant={rows ? variant : undefined}
-    data-flush={rows && flush || undefined}
+    data-flush={(rows || dividers) && flush || undefined}
     data-max-height={maxHeight !== undefined || undefined}
   >
     {items.map((item, index) => {

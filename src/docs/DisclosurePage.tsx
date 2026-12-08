@@ -1,11 +1,39 @@
 import { useId, useState } from 'react';
 import { Disclosure } from '../system/Disclosure';
-import { Switch } from '../system/components';
+import { Badge, Switch } from '../system/components';
 import { ExampleGallery, Showcase } from './shared';
 import { GuidanceNotes } from './GuidanceNotes';
 import { componentReferences } from './reference';
 import { Text } from '../system';
 import './DisclosurePage.css';
+
+const trailingCode = `import { useState } from 'react';
+import { Badge, Disclosure, Switch, Text } from '@chartreuse/ui';
+
+export function ServerRow() {
+  const [enabled, setEnabled] = useState(true);
+  return <Disclosure title="codebase-memory" titleWeight="semibold" trailing={<>
+    <Badge tone={enabled ? 'success' : 'neutral'}>7 of 17 tools</Badge>
+    <Switch hideLabel label="Give agents codebase-memory" checked={enabled}
+      onChange={event => setEnabled(event.currentTarget.checked)} />
+  </>}>
+    <Text size="body">Choose which tools agents get from this server.</Text>
+  </Disclosure>;
+}`;
+
+const plainCode = `import { Disclosure, Text } from '@chartreuse/ui';
+
+<Disclosure variant="plain" defaultOpen title="Completed">
+  <Text size="body">Onboarding cleanup</Text>
+</Disclosure>`;
+
+function TrailingExample() {
+  const [enabled, setEnabled] = useState(true);
+  return <Disclosure title="codebase-memory" titleWeight="semibold" trailing={<>
+    <Badge tone={enabled ? 'success' : 'neutral'}>7 of 17 tools</Badge>
+    <Switch hideLabel label="Give agents codebase-memory" checked={enabled} onChange={event => setEnabled(event.currentTarget.checked)} />
+  </>}><Text size="body">Choose which tools agents get from this server.</Text></Disclosure>;
+}
 
 export function DisclosurePage({ showGuidance = true }: { showGuidance?: boolean } = {}) {
   const groupId = useId();
@@ -32,6 +60,14 @@ export function DisclosurePage({ showGuidance = true }: { showGuidance?: boolean
 
     <Showcase title="Highlight the header in both states" description="headerHighlight=always applies the header background in both states without changing the content surface." code={`import { Disclosure, Text } from '@chartreuse/ui';\nimport '@chartreuse/ui/styles.css';\n\n<Disclosure title="Persistent header highlight" headerHighlight="always">\n  <Text size="body">The header remains highlighted in both states.\n    Toggling changes only content visibility.</Text>\n</Disclosure>`}>
       <div className="disclosure-example"><Disclosure title="Persistent header highlight" headerHighlight="always"><Text size="body">The header remains highlighted in both states. Toggling changes only content visibility.</Text></Disclosure></div>
+    </Showcase>
+
+    <Showcase title="Trailing status and switch" description="trailing puts a Badge and a Switch at the end of the summary row. Using the switch leaves the item as it is; titleWeight=semibold matches the title to nearby headings." code={trailingCode}>
+      <div className="disclosure-example"><TrailingExample /></div>
+    </Showcase>
+
+    <Showcase title="Plain section in a sidebar" description="variant=plain drops the border and background, pads the summary 4px with a rounded hover, and puts the content flush below it." code={plainCode}>
+      <div className="disclosure-example" style={{ inlineSize: 'min(100%, 18rem)' }}><Disclosure variant="plain" defaultOpen title="Completed"><Text size="body">Onboarding cleanup</Text></Disclosure></div>
     </Showcase>
 
     </ExampleGallery>

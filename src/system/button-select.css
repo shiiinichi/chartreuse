@@ -25,8 +25,9 @@
 
   .cr-button-select-panel:where(:not(.cr-option-list-popup)) {
     box-sizing: border-box;
+    inline-size: var(--cr-button-select-panel-width, max-content);
     margin: 0;
-    padding: var(--cr-space-2);
+    padding: var(--cr-button-select-panel-padding, var(--cr-space-2));
     border: 1px solid var(--cr-color-border);
     border-radius: var(--cr-radius-md);
     background: var(--cr-color-surface);

@@ -22,5 +22,14 @@ export function BreadcrumbExample() {
       </Flex>
     </nav>
     <Text size="body" style={{ color: 'var(--cr-color-muted)' }}>{opened ? `Opened ${opened}.` : 'Select an ID to open it, or its chevron to switch.'}</Text>
+    {/* In a one-line navbar with little room, truncate ends the ID with an ellipsis and keeps the chevron. */}
+    <nav aria-label="Narrow breadcrumb" style={{ display: 'flex', alignItems: 'center', gap: 4, inlineSize: 180 }}>
+      {slash}
+      <SplitButton variant="ghost" size="sm" divider={false} truncate onClick={() => setOpened(group)}
+        menuLabel={`Switch task group: ${group}`} options={groups} value={group} onValueChange={setGroup} checkmark>{group}</SplitButton>
+      {slash}
+      <SplitButton variant="ghost" size="sm" divider={false} truncate onClick={() => setOpened(board)}
+        menuLabel={`Switch board: ${board}`} options={boards} value={board} onValueChange={setBoard} checkmark>{board}</SplitButton>
+    </nav>
   </Flex>;
 }

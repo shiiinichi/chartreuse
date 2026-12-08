@@ -26,15 +26,17 @@ export interface ButtonProps extends ComponentPropsWithRef<'button'> {
   fullWidth?: boolean;
   /** Trim 4px from each side's inline padding: 8px at sm, 12px at md, 16px at lg. Height is unchanged. The link variant has no padding to trim. Defaults to false. */
   compact?: boolean;
+  /** Let a long label wrap onto more lines, breaking long words, with the lines aligned to the start. Defaults to false: the label stays on one line. */
+  wrap?: boolean;
 }
-export function Button({ children, variant = 'primary', size = 'md', icon, iconRight, loading, fullWidth = false, compact = false, disabled, className, type = 'button', ...props }: ButtonProps) {
-  return <button {...props} type={type} disabled={disabled || loading} aria-busy={loading || undefined} className={cx('cr-button', className)} data-variant={variant} data-size={size} data-full-width={fullWidth || undefined} data-compact={compact || undefined} data-cr-autofocus={props.autoFocus || undefined}>
+export function Button({ children, variant = 'primary', size = 'md', icon, iconRight, loading, fullWidth = false, compact = false, wrap = false, disabled, className, type = 'button', ...props }: ButtonProps) {
+  return <button {...props} type={type} disabled={disabled || loading} aria-busy={loading || undefined} className={cx('cr-button', className)} data-variant={variant} data-size={size} data-full-width={fullWidth || undefined} data-compact={compact || undefined} data-wrap={wrap || undefined} data-cr-autofocus={props.autoFocus || undefined}>
     {loading ? <LoaderCircle className="cr-spin" size={16} aria-hidden="true" /> : renderIcon(icon, { size: 16 })}
     {children}{renderIcon(iconRight, { size: 16 })}
   </button>;
 }
 
-export interface IconButtonProps extends Omit<ButtonProps, 'children' | 'icon' | 'fullWidth' | 'compact'> { icon: IconSource; label: string }
+export interface IconButtonProps extends Omit<ButtonProps, 'children' | 'icon' | 'fullWidth' | 'compact' | 'wrap'> { icon: IconSource; label: string }
 export function IconButton({ icon, label, variant = 'ghost', className, title, ...props }: IconButtonProps) {
   return <Button {...props} variant={variant} className={cx('cr-icon-button', className)} aria-label={label} title={title ?? label}>{renderIcon(icon, { size: 17 })}</Button>;
 }
@@ -50,9 +52,13 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
   icon?: IconSource;
   /** Categorical color for the text, dot, and soft background. Overrides tone for color only. */
   accent?: CategoryColor;
+  /** Let long text wrap within the container's width, breaking long words. Defaults to false: one line at its full width. */
+  wrap?: boolean;
+  /** With the ghost variant, drop the inline padding so the text lines up with the text beside or above it. Ignored by soft badges, whose fill needs the padding. Defaults to false. */
+  flush?: boolean;
 }
-export function Badge({ children, tone = 'neutral', variant = 'soft', dot, icon, accent, className, ...props }: BadgeProps) {
-  return <span {...props} className={cx('cr-badge', className)} data-tone={tone} data-variant={variant} data-accent={accent}>{icon ? renderIcon(icon, { size: 12 }) : dot && <span className="cr-status-dot" aria-hidden="true" />}{children}</span>;
+export function Badge({ children, tone = 'neutral', variant = 'soft', dot, icon, accent, wrap = false, flush = false, className, ...props }: BadgeProps) {
+  return <span {...props} className={cx('cr-badge', className)} data-tone={tone} data-variant={variant} data-accent={accent} data-wrap={wrap || undefined} data-flush={variant === 'ghost' && flush || undefined}>{icon ? renderIcon(icon, { size: 12 }) : dot && <span className="cr-status-dot" aria-hidden="true" />}{children}</span>;
 }
 
 export interface TextFieldProps extends Omit<ComponentPropsWithRef<'input'>, 'size'> {
@@ -103,17 +109,22 @@ export function TextArea({ label, hint, error, hideLabel = false, fullWidth = fa
   </div>;
 }
 
-export interface CheckboxProps extends Omit<ComponentPropsWithRef<'input'>, 'type'> { label: string; hint?: string }
-export function Checkbox({ label, hint, className, id: suppliedId, ...props }: CheckboxProps) {
+export interface CheckboxProps extends Omit<ComponentPropsWithRef<'input'>, 'type'> {
+  label: string;
+  hint?: string;
+  /** Visually hide the label and hint while keeping them as the control's accessible name and description. Defaults to false. */
+  hideLabel?: boolean;
+}
+export function Checkbox({ label, hint, hideLabel = false, className, id: suppliedId, ...props }: CheckboxProps) {
   const generatedId = useId();
   const id = suppliedId || generatedId;
-  return <label htmlFor={id} className={cx('cr-checkbox', className)}><input {...props} type="checkbox" id={id} aria-describedby={hint ? `${id}-hint` : undefined} /><span>{label}{hint && <Text size="small" id={`${id}-hint`}>{hint}</Text>}</span></label>;
+  return <label htmlFor={id} className={cx('cr-checkbox', className)} data-hide-label={hideLabel || undefined}><input {...props} type="checkbox" id={id} aria-describedby={hint ? `${id}-hint` : undefined} /><span>{label}{hint && <Text size="small" id={`${id}-hint`}>{hint}</Text>}</span></label>;
 }
 
-export function Switch({ label, hint, className, id: suppliedId, ...props }: CheckboxProps) {
+export function Switch({ label, hint, hideLabel = false, className, id: suppliedId, ...props }: CheckboxProps) {
   const generatedId = useId();
   const id = suppliedId || generatedId;
-  return <label htmlFor={id} className={cx('cr-switch', className)}><input {...props} id={id} type="checkbox" role="switch" aria-describedby={hint ? `${id}-hint` : undefined} /><span className="cr-switch-track" aria-hidden="true"><span /></span><span>{label}{hint && <Text size="small" id={`${id}-hint`}>{hint}</Text>}</span></label>;
+  return <label htmlFor={id} className={cx('cr-switch', className)} data-hide-label={hideLabel || undefined}><input {...props} id={id} type="checkbox" role="switch" aria-describedby={hint ? `${id}-hint` : undefined} /><span className="cr-switch-track" aria-hidden="true"><span /></span><span>{label}{hint && <Text size="small" id={`${id}-hint`}>{hint}</Text>}</span></label>;
 }
 
 export interface AvatarProps extends HTMLAttributes<HTMLSpanElement> { name: string; size?: 'sm' | 'md' | 'lg'; color?: 'green' | 'peach' | 'blue' | 'purple'; showName?: boolean; icon?: IconSource }
@@ -166,13 +177,23 @@ export interface TabsProps {
   onValueChange?: (value: string) => void;
   variant?: 'line' | 'pill' | 'highlight';
   size?: ControlSize;
+  /**
+   * Inline padding of the tab list and of each panel's content, such as a page gutter, so the tab row and the panels
+   * share one edge. Numbers are pixels; strings are CSS lengths. Defaults to none.
+   */
+  inset?: number | string;
+  /** Padding of each panel's content, as a CSS padding value; numbers are pixels. Replaces the default 20px block padding and the inset. */
+  panelPadding?: number | string;
+  /** Space between tabs, as a CSS length; numbers are pixels. Defaults to 20px for the line variant. */
+  gap?: number | string;
   className?: string;
 }
+const tabsLength = (value: number | string | undefined) => typeof value === 'number' ? `${value}px` : value;
 const TAB_DRAG_HOLD_MS = 180;
 const TAB_DRAG_THRESHOLD_PX = 4;
 const TAB_WHEEL_SCROLLBAR_MS = 600;
 
-export function Tabs({ items, label, defaultValue, value, onValueChange, variant = 'line', size = 'md', className }: TabsProps) {
+export function Tabs({ items, label, defaultValue, value, onValueChange, variant = 'line', size = 'md', inset, panelPadding, gap, className }: TabsProps) {
   const id = useId();
   const [internal, setInternal] = useState(defaultValue || items[0]?.value);
   const stopTabDrag = useRef<(() => void) | null>(null);
@@ -281,7 +302,9 @@ export function Tabs({ items, label, defaultValue, value, onValueChange, variant
     list.addEventListener('lostpointercapture', endPointer, options);
   };
 
-  return <div className={cx('cr-tabs', className)} data-variant={variant} data-size={size}><div role="tablist" aria-label={label} className="cr-tab-list"
+  const spacing = { '--cr-tabs-inset': tabsLength(inset), '--cr-tabs-panel-padding': tabsLength(panelPadding), '--cr-tabs-gap': tabsLength(gap) } as CSSProperties;
+  return <div className={cx('cr-tabs', className)} data-variant={variant} data-size={size} style={inset === undefined && panelPadding === undefined && gap === undefined ? undefined : spacing}
+    data-inset={inset === undefined ? undefined : ''} data-panel-padding={panelPadding === undefined ? undefined : ''} data-gap={gap === undefined ? undefined : ''}><div role="tablist" aria-label={label} className="cr-tab-list"
     onWheel={showWheelScrollbar} onPointerDown={startTabPress} onClickCapture={event => {
       if (!suppressTabClick.current || event.detail === 0) return;
       suppressTabClick.current = false;

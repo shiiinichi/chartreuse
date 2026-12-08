@@ -324,6 +324,14 @@ export function TabsScenarios() {
       '    content: <Text size="body">Configure workspace access and notifications.</Text> },',
       ']} />',
     )}><Tabs label="Counted workspace tabs" variant="pill" items={[{ value: 'board', label: 'Board', icon: LayoutDashboard, count: 4, content: <Text size="body" className="core-example-note">Four tasks in this workspace.</Text> }, { value: 'activity', label: 'Activity', icon: Activity, count: 2, content: <Text size="body" className="core-example-note">Two activity entries in this workspace.</Text> }, { value: 'settings', label: 'Settings', icon: Settings, content: <Text size="body" className="core-example-note">Configure workspace access and notifications.</Text> }]} /></Showcase>
+    <Showcase title="Page gutter" description="inset gives the tab list and the panels one inline gutter, such as a full-width page’s padding. panelPadding replaces the panels’ padding, and gap the space between tabs." code={[
+      "import { Tabs, Text } from '@chartreuse/ui';",
+      '',
+      '<Tabs label="Settings sections" inset="var(--cr-space-6)" panelPadding="var(--cr-space-6) var(--cr-space-6) 0" items={[',
+      '  { value: "general", label: "General", content: <Text size="body">Task prefixes and defaults.</Text> },',
+      '  { value: "access", label: "File access", content: <Text size="body">Folders agents can read.</Text> },',
+      ']} />',
+    ].join('\n')}><div style={{ inlineSize: '100%', border: '1px solid var(--cr-color-border)', borderRadius: 'var(--cr-radius-md)' }}><Tabs label="Settings sections" inset="var(--cr-space-6)" panelPadding="var(--cr-space-6) var(--cr-space-6) var(--cr-space-6)" items={[{ value: 'general', label: 'General', content: <Text size="body" className="core-example-copy">Task prefixes and defaults.</Text> }, { value: 'access', label: 'File access', content: <Text size="body" className="core-example-copy">Folders agents can read.</Text> }]} /></div></Showcase>
   </ExampleGallery>;
 }
 

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Checkbox, Select, Switch } from '../../system/components';
+import { Button, Checkbox, Select, Switch, TextField } from '../../system/components';
 import { Fieldset } from '../../system/Fieldset';
 import { Grid, GridItem } from '../../system/Grid';
 import { ExampleGallery, FormActions, FormScenario, ScenarioForm, formCode } from './shared';
@@ -162,6 +162,23 @@ function ControlledCheckbox() {
   </FormScenario>;
 }
 
+function HiddenLabelCheckbox() {
+  const [done, setDone] = useState(false);
+  return <FormScenario title="Checkbox without a visible label" description="hideLabel keeps the label as the accessible name but shows only the box, for a row where the text beside it already names it, such as a checklist editor."
+    code={formCode("Checkbox, TextField", `export function ChecklistRow() {
+  const [done, setDone] = useState(false);
+  return <div style={{ display: "grid", gridTemplateColumns: "auto minmax(0, 1fr)", alignItems: "center", gap: 8 }}>
+    <Checkbox label="Complete checklist item 1" hideLabel checked={done} onChange={event => setDone(event.target.checked)} />
+    <TextField label="Checklist item 1" hideLabel defaultValue="Add a test for the event order" />
+  </div>;
+}`, 'useState')}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'auto minmax(0, 1fr)', alignItems: 'center', gap: 8 }}>
+      <Checkbox label="Complete checklist item 1" hideLabel checked={done} onChange={event => setDone(event.target.checked)} />
+      <TextField label="Checklist item 1" hideLabel defaultValue="Add a test for the event order" />
+    </div>
+  </FormScenario>;
+}
+
 function CheckboxForm() {
   const [saved, setSaved] = useState<string[] | null>(null);
   return <FormScenario title="Checkbox group in a native form" description="Place independent choices in a responsive grid. FormData includes checked values and omits unchecked values." wide span="full"
@@ -202,6 +219,7 @@ function CheckboxForm() {
 export function CheckboxScenarios() {
   return <ExampleGallery className="form-scenarios" maxColumns={3}>
     <ControlledCheckbox />
+    <HiddenLabelCheckbox />
     <FormScenario title="Initially checked checkbox" description="Set the initial native state with defaultChecked."
       code={formCode('Checkbox', `<Checkbox label="Keep the review notes" name="keepNotes" defaultChecked
   hint="Keep the review notes in the task." />`)}>

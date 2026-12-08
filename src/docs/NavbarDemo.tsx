@@ -219,33 +219,41 @@ const groupPages = [
   { id: 'settings', label: 'Settings', icon: Settings, href: '#workspace' },
 ] as const;
 const labelOptions = [{ value: 'labels', label: 'Icons and labels' }, { value: 'icons', label: 'Icons only' }];
+const weightOptions = [{ value: 'medium', label: 'Medium' }, { value: 'regular', label: 'Regular' }];
+const wrapOptions = [{ value: 'wrap', label: 'Wrap' }, { value: 'single', label: 'One line' }];
 
 export function NavbarItemGroupDemo() {
   const id = useId();
   const [page, setPage] = useState('board');
   const [size, setSize] = useState<NonNullable<NavbarProps['size']>>('md');
   const [iconOnly, setIconOnly] = useState(false);
+  const [weight, setWeight] = useState<'medium' | 'regular'>('medium');
+  const [oneLine, setOneLine] = useState(false);
   const { importCode, usageCode } = navbarItemGroupExample;
-  const group = (surface: string) => <NavbarItemGroup variant="segmented" iconOnly={iconOnly} aria-label={`Pages, ${surface} example`}>
+  const group = (surface: string) => <NavbarItemGroup variant="segmented" iconOnly={iconOnly} weight={weight} aria-label={`Pages, ${surface} example`}>
     {groupPages.map(item => <NavbarItem key={item.id} href={item.href} icon={item.icon}
       aria-current={page === item.id ? 'page' : undefined}
       onClick={event => { if (!event.metaKey && !event.ctrlKey && !event.shiftKey && event.button === 0) { event.preventDefault(); setPage(item.id); } }}>{item.label}</NavbarItem>)}
   </NavbarItemGroup>;
 
   return (
-    <Showcase title="Segmented page switcher" description="Select a page in either Navbar. Each item is a link, so it opens in a new tab and follows the normal Tab order." code={`${importCode}\n\n${usageCode}`}>
+    <Showcase title="Segmented page switcher" description="Weight sets the link weight; regular draws every link at 400. One line sets wrap={false}, so a narrow bar keeps the links at the end and clips the brand. Select a page in either Navbar. Each item is a link, so it opens in a new tab and follows the normal Tab order." code={`${importCode}\n\n${usageCode}`}>
       <div className="navbar-demo">
         <Flex align="end" wrap gap={4}>
           <SegmentedControl label="Size" name={`navbar-group-size-${id}`} size="sm" options={sizeOptions} value={size}
             onValueChange={value => setSize(value === 'lg' ? 'lg' : 'md')} />
           <SegmentedControl label="Labels" name={`navbar-group-labels-${id}`} size="sm" options={labelOptions} value={iconOnly ? 'icons' : 'labels'}
             onValueChange={value => setIconOnly(value === 'icons')} />
+          <SegmentedControl label="Weight" name={`navbar-group-weight-${id}`} size="sm" options={weightOptions} value={weight}
+            onValueChange={value => setWeight(value === 'regular' ? 'regular' : 'medium')} />
+          <SegmentedControl label="Narrow bar" name={`navbar-group-wrap-${id}`} size="sm" options={wrapOptions} value={oneLine ? 'single' : 'wrap'}
+            onValueChange={value => setOneLine(value === 'single')} />
         </Flex>
-        <Navbar size={size} width="full" surface="evergreen" className="navbar-demo-bar" aria-label="Evergreen example"
+        <Navbar size={size} width="full" surface="evergreen" wrap={!oneLine} className="navbar-demo-bar" aria-label="Evergreen example"
           brand={<span className="navbar-workspace-demo-brand"><BrandMark /><Text bold>Orchestrator</Text></span>}>
           {group('evergreen')}
         </Navbar>
-        <Navbar size={size} width="full" surface="white" className="navbar-demo-bar" aria-label="White example"
+        <Navbar size={size} width="full" surface="white" wrap={!oneLine} className="navbar-demo-bar" aria-label="White example"
           brand={<span className="navbar-workspace-demo-brand"><BrandMark /><Text bold>Orchestrator</Text></span>}>
           {group('white')}
         </Navbar>

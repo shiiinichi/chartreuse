@@ -1,5 +1,5 @@
 import { useId, useState } from 'react';
-import { BookOpen, Braces, CheckCircle2, CircleAlert, CircleX, FileText, GitBranch, Grid2X2, History, Palette, Ruler, Type, Users } from 'lucide-react';
+import { BookOpen, Braces, CheckCircle2, CircleAlert, CircleX, FileText, GitBranch, Grid2X2, History, Palette, Ruler, ShieldCheck, Type, Users } from 'lucide-react';
 import { Avatar, Badge, Button, Switch } from '../system/components';
 import { List } from '../system/List';
 import type { ListItem } from '../system/List';
@@ -218,6 +218,14 @@ export function ListDemo() {
             </Flex>,
           }))} />
       </Showcase>
+      <Showcase title="Divided list without outer padding" description="flush drops the padding above the first item and below the last, so a divided list inside a padded card keeps the card's inset on every side." code={flushDividedCode}>
+        <div style={{ inlineSize: 'min(100%, 28rem)', padding: 16, border: '1px solid var(--cr-color-border)', borderRadius: 'var(--cr-radius-md)', boxSizing: 'border-box' }}>
+          <List aria-label="Invariants" dividers flush items={[
+            { id: 'a', icon: ShieldCheck, tone: 'success', title: 'Every handler returns before the next event is read.' },
+            { id: 'b', icon: ShieldCheck, tone: 'success', title: 'Handlers never write to another thread.' },
+          ]} />
+        </div>
+      </Showcase>
       <Showcase title="Sidebar navigation" description="Grouped lists of icon links with a trailing tag inside a nav landmark. Example styles add hover and current-page row highlights like the documentation sidebar." code={navigationCode}>
         <nav aria-label="Documentation example" className="list-demo-nav">
           {navigationGroups.map(group => <section key={group.id}>
@@ -234,3 +242,13 @@ export function ListDemo() {
     </ExampleGallery>
   </div>;
 }
+
+const flushDividedCode = `import { ShieldCheck } from 'lucide-react';
+import { List } from '@chartreuse/ui';
+
+<div style={{ padding: 16, border: '1px solid var(--cr-color-border)', borderRadius: 'var(--cr-radius-md)' }}>
+  <List aria-label="Invariants" dividers flush items={[
+    { id: 'a', icon: ShieldCheck, tone: 'success', title: 'Every handler returns before the next event is read.' },
+    { id: 'b', icon: ShieldCheck, tone: 'success', title: 'Handlers never write to another thread.' },
+  ]} />
+</div>`;

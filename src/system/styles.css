@@ -136,6 +136,9 @@
   .cr-icon-button[data-size='sm'] { padding: .375rem; }
   /* Without this, lg icon buttons inherit the text button's 1.25rem side padding and turn into wide rectangles. */
   .cr-icon-button[data-size='lg'] { min-inline-size: 46px; padding: .75rem; }
+  /* wrap lets the label wrap. Link buttons read as text, so their lines align to the start; the others stay centred. */
+  .cr-button[data-wrap] { white-space: normal; overflow-wrap: anywhere; }
+  .cr-button[data-wrap][data-variant='link'] { text-align: start; }
   /* compact trims 4px from each side's inline padding. Icon buttons stay square and link buttons keep no padding. */
   .cr-button[data-compact]:not(.cr-icon-button, [data-variant='link']) { padding-inline: .75rem; }
   .cr-button[data-compact][data-size='sm']:not(.cr-icon-button, [data-variant='link']) { padding-inline: .5rem; }
@@ -172,6 +175,9 @@
   /* accent overrides tone for color only: it comes after the tone rules and sets the same aliases. */
   .cr-badge[data-accent] { color: var(--tone-fg); background: var(--tone-bg); }
   .cr-badge[data-variant='ghost'] { background: transparent; }
+  /* wrap lets long text wrap inside the container; flush (ghost only) drops the inline padding. */
+  .cr-badge[data-wrap] { box-sizing: border-box; min-inline-size: 0; max-inline-size: 100%; white-space: normal; overflow-wrap: anywhere; }
+  .cr-badge[data-flush] { padding-inline: 0; }
   .cr-status-dot { display: inline-block; inline-size: 5px; block-size: 5px; background: currentColor; border: 1px solid currentColor; border-radius: 50%; flex-shrink: 0; }
   .cr-field { display: flex; flex-direction: column; gap: .5rem; min-inline-size: 0; font: 450 .75rem/1.5 var(--cr-font-sans); color: var(--cr-color-text); }
   .cr-field[data-full-width] { box-sizing: border-box; inline-size: 100%; }
@@ -228,6 +234,8 @@
   .cr-switch input:checked + .cr-switch-track { background: var(--cr-color-active); border-color: var(--cr-color-active-border); }
   .cr-switch input:checked + .cr-switch-track > span { translate: 13px 0; background: var(--cr-color-on-active); }
   :where(.cr-switch, .cr-checkbox):has(input:disabled) { opacity: .5; cursor: not-allowed; }
+  /* hideLabel: the label and hint stay the accessible name and description but take no space. */
+  :is(.cr-switch, .cr-checkbox)[data-hide-label] > span:last-child { position: absolute; inline-size: 1px; block-size: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
   .cr-avatar { display: inline-flex; align-items: center; justify-content: center; inline-size: 32px; block-size: 32px; border: 2px solid var(--cr-color-surface); box-sizing: border-box; border-radius: 50%; background: #deebce; color: #355c41; font: 600 .625rem/1 var(--cr-font-sans); flex-shrink: 0; }
   .cr-avatar[data-color='peach'] { background: #efdcc8; color: #795333; }
   .cr-avatar[data-color='blue'] { background: #dae5f0; color: #43627f; }
@@ -280,6 +288,11 @@
   .cr-tabs[data-variant='highlight'] > .cr-tab-list > button[aria-selected='true'] { background: var(--cr-color-subtle); }
   .cr-tabs[data-variant='highlight'] > .cr-tab-list > button[aria-selected='true']::after { inset: auto 0 0; border-block-end-width: 3px; }
   .cr-tabs[data-variant='highlight'] > .cr-tab-list > button[aria-selected='true'] > span { background: var(--cr-color-surface); }
+  /* inset, panelPadding, and gap props. Placed after the variants so they win over the variant spacing. */
+  .cr-tabs[data-inset] > .cr-tab-list,
+  .cr-tabs[data-inset] > [role='tabpanel'] > .cr-tab-content { padding-inline: var(--cr-tabs-inset); }
+  .cr-tabs[data-panel-padding] > [role='tabpanel'] > .cr-tab-content { padding: var(--cr-tabs-panel-padding); }
+  .cr-tabs[data-gap] > .cr-tab-list { gap: var(--cr-tabs-gap); }
   .cr-card { border: 1px solid var(--cr-color-border); border-radius: var(--cr-radius-md); background: var(--cr-color-surface); box-shadow: var(--cr-shadow-sm); color: var(--cr-color-text); }
   .cr-card > .cr-card-region,
   .cr-card[data-divided='true'] > * {
@@ -479,7 +492,7 @@
   .cr-empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .75rem; text-align: center; padding: 3rem 1.5rem; font-family: var(--cr-font-sans); color: var(--cr-color-text); }
   .cr-empty-state[data-align='start'] { align-items: flex-start; text-align: start; }
   .cr-empty-state[data-align='end'] { align-items: flex-end; text-align: end; }
-  .cr-empty-state > .cr-empty-state-icon { display: grid; place-items: center; inline-size: 58px; block-size: 58px; border-radius: var(--cr-radius-md); background: var(--cr-color-success-bg); margin-block-end: .5rem; }
+  .cr-empty-state > .cr-empty-state-icon { display: grid; place-items: center; inline-size: 58px; block-size: 58px; border-radius: var(--cr-radius-md); background: var(--cr-empty-state-icon-bg, var(--cr-color-success-bg)); margin-block-end: .5rem; }
   .cr-empty-state > h3 { margin: 0; font-size: 1rem; font-weight: 550; line-height: inherit; letter-spacing: -.025em; overflow-wrap: anywhere; }
   .cr-empty-state > p { max-inline-size: 30ch; margin: 0 0 .5rem; font-size: .75rem; line-height: 1.7; color: var(--cr-color-muted); overflow-wrap: anywhere; }
   .cr-empty-state[data-variant='dashed'] {

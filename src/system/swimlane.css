@@ -18,6 +18,8 @@
   .cr-swimlane-body > * { min-inline-size: 0; }
   .cr-swimlane-empty { display: flex; align-items: center; justify-content: center; flex: 1 1 auto; min-block-size: 180px; border: 1px dashed var(--cr-color-input-border); border-radius: var(--cr-radius-md); background: color-mix(in srgb, var(--cr-color-surface) 55%, transparent); color: var(--cr-color-muted); }
   .cr-swimlane-empty > p { margin: 0; padding: 20px; text-align: center; font-size: inherit; line-height: 1.8; }
+  /* An EmptyState in an empty lane takes the lane's tint for its icon tile, unless --cr-empty-state-icon-bg is set. */
+  .cr-swimlane-empty .cr-empty-state > .cr-empty-state-icon { background: var(--cr-empty-state-icon-bg, var(--cr-swimlane-tint)); }
   .cr-swimlane-body[hidden] { display: none; }
 
   /* Accent: a categorical color overrides the tone for color only. */

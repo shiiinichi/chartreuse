@@ -315,7 +315,15 @@ export const extendedTokenDocs: ComponentTokenDoc[] = [
     notes: ['No component-owned CSS variables are declared. agent-activity.css consumes shared status colors and 4/8/12px spacing steps, with monospace output and fast chevron transitions.', 'The 1s running spin, 440px container breakpoint, row heights, output height, and margins expressed in pixels are literal CSS. Coarse-pointer and reduced-motion rules adjust those styles without additional tokens.'],
   },
   {
-    component: 'SegmentedControl', componentTokens: [], globalTokens: names('color-text font-sans space-2 space-1 color-border color-subtle radius-md space-3 radius-md color-muted color-surface color-active color-on-active color-active-border shadow-sm color-danger').sort(),
+    component: 'SegmentedControl', componentTokens: [
+      {
+        name: '--cr-segmented-radius', fallback: true, description: 'Corner radius of the track. Each option nests 4px inside it, the track’s 3px padding plus its 1px border, at this radius minus 4px, so the corners stay concentric.', type: 'length', defaultValue: 'calc(var(--cr-radius-md) + 4px)',
+        source: { file: systemFile('segmented-control.css'), selector: '.cr-segmented-track', detail: 'Consumed as var(--cr-segmented-radius, calc(var(--cr-radius-md) + 4px)).' },
+        sources: [{ file: systemFile('segmented-control.css'), selector: '.cr-segmented-label', detail: 'Consumed as max(0px, calc(var(--cr-segmented-radius, calc(var(--cr-radius-md) + 4px)) - 4px)).' }],
+        references: ['--cr-radius-md'],
+        notes: ['Set it on a wrapper or :root to round the track less, for example var(--cr-radius-md) for an 8px track with 4px options. Below 4px the options become square.'],
+      },
+    ], globalTokens: names('color-text font-sans space-2 space-1 color-border color-subtle radius-md space-3 radius-md color-muted color-surface color-active color-on-active color-active-border shadow-sm color-danger').sort(),
     notes: ['The selected segment uses the raised surface with an evergreen outline in the outline variant. The solid variant uses an evergreen fill with its paired foreground. The required marker uses the danger color.', 'The segment sizes, track inset, optical error-icon adjustment, and coarse-pointer height are literal CSS. Selection uses native radio state.'],
   },
   {

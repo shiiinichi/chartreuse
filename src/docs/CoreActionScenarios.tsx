@@ -72,6 +72,14 @@ export function ButtonScenarios() {
       '  ))}',
       '</div>',
     )}><div className="core-example-stack">{(['sm', 'md', 'lg'] as const).map(size => <div key={size} className="core-example-row"><Button size={size} variant="secondary" icon={Plus}>Add file</Button><Button size={size} variant="secondary" icon={Plus} compact>Add file</Button></div>)}</div></Showcase>
+    <Showcase title="Wrapping label" description="Set wrap to let a long label wrap. Link buttons align the lines to the start, like a card title in a list; other variants keep them centred." code={snippet(
+      'import { Button } from "@chartreuse/ui";',
+      '',
+      '<div style={{ display: "grid", gap: 12, inlineSize: 200 }}>',
+      '  <Button variant="link" wrap>Prevent duplicate coordinator runs when a chat submission is retried</Button>',
+      '  <Button variant="secondary" wrap>Create your first task group</Button>',
+      '</div>',
+    )}><div className="core-example-stack" style={{ inlineSize: 200 }}><Button variant="link" wrap>Prevent duplicate coordinator runs when a chat submission is retried</Button><Button variant="secondary" wrap>Create your first task group</Button></div></Showcase>
     <Showcase title="Full-width button" description="Set fullWidth to stretch the button across its container, such as a narrow panel or card footer." code={"import { Button } from '@chartreuse/ui';\n\n<div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 'var(--cr-space-3)', inlineSize: 'min(100%, 20rem)' }}>\n  <Button variant=\"secondary\">Default width</Button>\n  <Button fullWidth>Full width</Button>\n</div>"}>
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 'var(--cr-space-3)', inlineSize: 'min(100%, 20rem)' }}><Button variant="secondary">Default width</Button><Button fullWidth>Full width</Button></div>
     </Showcase>
