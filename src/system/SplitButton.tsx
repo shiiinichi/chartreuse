@@ -9,7 +9,7 @@ import type { IconSource } from './icons';
 import './split-button.css';
 
 export interface SplitButtonProps extends Omit<ButtonProps,
-  'variant' | 'value' | 'defaultValue' | 'content' | 'popover' | 'popoverTarget' | 'popoverTargetAction' | 'command' | 'commandFor'
+  'variant' | 'value' | 'defaultValue' | 'content' | 'popover' | 'popoverTarget' | 'popoverTargetAction' | 'command' | 'commandFor' | 'compact'
 > {
   /** Visual emphasis shared by both segments. Defaults to 'primary'. */
   variant?: 'primary' | 'secondary' | 'accent' | 'ghost' | 'danger';

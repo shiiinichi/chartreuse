@@ -24,15 +24,17 @@ export interface ButtonProps extends ComponentPropsWithRef<'button'> {
   loading?: boolean;
   /** Stretch the button to the full width of its container. Defaults to false. */
   fullWidth?: boolean;
+  /** Trim 4px from each side's inline padding: 8px at sm, 12px at md, 16px at lg. Height is unchanged. The link variant has no padding to trim. Defaults to false. */
+  compact?: boolean;
 }
-export function Button({ children, variant = 'primary', size = 'md', icon, iconRight, loading, fullWidth = false, disabled, className, type = 'button', ...props }: ButtonProps) {
-  return <button {...props} type={type} disabled={disabled || loading} aria-busy={loading || undefined} className={cx('cr-button', className)} data-variant={variant} data-size={size} data-full-width={fullWidth || undefined} data-cr-autofocus={props.autoFocus || undefined}>
+export function Button({ children, variant = 'primary', size = 'md', icon, iconRight, loading, fullWidth = false, compact = false, disabled, className, type = 'button', ...props }: ButtonProps) {
+  return <button {...props} type={type} disabled={disabled || loading} aria-busy={loading || undefined} className={cx('cr-button', className)} data-variant={variant} data-size={size} data-full-width={fullWidth || undefined} data-compact={compact || undefined} data-cr-autofocus={props.autoFocus || undefined}>
     {loading ? <LoaderCircle className="cr-spin" size={16} aria-hidden="true" /> : renderIcon(icon, { size: 16 })}
     {children}{renderIcon(iconRight, { size: 16 })}
   </button>;
 }
 
-export interface IconButtonProps extends Omit<ButtonProps, 'children' | 'icon' | 'fullWidth'> { icon: IconSource; label: string }
+export interface IconButtonProps extends Omit<ButtonProps, 'children' | 'icon' | 'fullWidth' | 'compact'> { icon: IconSource; label: string }
 export function IconButton({ icon, label, variant = 'ghost', className, title, ...props }: IconButtonProps) {
   return <Button {...props} variant={variant} className={cx('cr-icon-button', className)} aria-label={label} title={title ?? label}>{renderIcon(icon, { size: 17 })}</Button>;
 }

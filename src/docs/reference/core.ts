@@ -29,6 +29,7 @@ export function ViewSelect() {
     { name: 'content', type: 'ReactNode | ((controls: ButtonSelectControls) => ReactNode)', description: 'Replaces the built-in options with custom popover content. The render function receives close().' },
     { name: 'matchTriggerWidth', type: 'boolean', defaultValue: 'false', description: 'Keeps the popover at the rendered button width, within the viewport.' },
     { name: 'fullWidth', type: 'boolean', defaultValue: 'false', description: 'Stretches the trigger to the full width of its container; the label stays start-aligned and the chevron sits at the end.' },
+    { name: 'compact', type: 'boolean', defaultValue: 'false', description: 'Trims 4px from each side of the trigger’s inline padding, as on Button: 8px at sm, 12px at md, and 16px at lg. Use it for an icon, label, and chevron trigger in a dense row.' },
     { name: 'variant', type: "'primary' | 'secondary' | 'accent' | 'ghost' | 'danger'", defaultValue: "'primary'", description: 'Uses the corresponding Button variant and tokens.' },
     { name: 'size', type: "'sm' | 'md' | 'lg'", defaultValue: "'md'", description: 'Uses the corresponding Button size.' },
     { name: 'icon', type: 'IconSource', description: 'Leading icon passed to Button.' },
@@ -99,12 +100,13 @@ export const coreReferences: ComponentReference[] = [
       { name: 'iconRight', type: 'IconSource', description: 'A trailing Lucide icon, custom SVG component, or inline SVG JSX element.' },
       { name: 'loading', type: 'boolean', description: 'Shows a spinner, sets aria-busy, and disables interaction while true.' },
       { name: 'fullWidth', type: 'boolean', defaultValue: 'false', description: 'Stretches the button to the full width of its container.' },
+      { name: 'compact', type: 'boolean', defaultValue: 'false', description: 'Trims 4px from each side’s inline padding: 8px at sm, 12px at md, and 16px at lg instead of 12px, 16px, and 20px. Height, gap, and font size are unchanged. The link variant has no padding to trim.' },
       { name: 'disabled', type: 'boolean', description: 'Disables the native button. Loading also disables it.' },
       { name: 'type', type: "'button' | 'submit' | 'reset'", defaultValue: "'button'", description: 'The native button behavior; use submit for a form’s primary submission action.' },
       { name: 'onClick', type: '(event: MouseEvent<HTMLButtonElement>) => void', description: 'Handles the native click event when enabled.' },
     ],
     notes: [
-      'Provide a visible label that names the action. Use IconButton when the action has only an icon. Custom icons receive control sizing and decorative SVG attributes.', 'In a row too narrow for it, a Button narrows its label and keeps its icons at full size.', 'Set aria-pressed for a toggle button. Pressed buttons use the evergreen active highlight.', 'Native form attributes such as form and name are supported.', 'Use variant="link" for an action that should read as link text, such as Undo or Show details inside a sentence. It stays a native button with type="button", so it activates with Enter and Space and is announced as a button. For navigation to another page or URL, use a real <a href> instead.'],
+      'Provide a visible label that names the action. Use IconButton when the action has only an icon. Custom icons receive control sizing and decorative SVG attributes.', 'In a row too narrow for it, a Button narrows its label and keeps its icons at full size.', 'Set aria-pressed for a toggle button. Pressed buttons use the evergreen active highlight.', 'Native form attributes such as form and name are supported.', 'Use variant="link" for an action that should read as link text, such as Undo or Show details inside a sentence. It stays a native button with type="button", so it activates with Enter and Space and is announced as a button. For navigation to another page or URL, use a real <a href> instead.', 'Set compact for a button in a dense row, such as a picker in a MessageComposer footer, where the standard side padding looks loose next to icons. It is opt-in and changes only the inline padding. IconButton, SplitButton, and Menu do not take it: icon buttons stay square.'],
   },
   buttonSelectReference,
   {

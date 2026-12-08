@@ -124,7 +124,7 @@ export const coreTokenDocs: ComponentTokenDoc[] = [
   },
   {
     component: 'Button', componentTokens: buttonAliases(), globalTokens: buttonGlobals,
-    notes: ['Consumption: styles.css .cr-button, its data-variant selectors, and shared base typography.', 'Buttons use the evergreen active palette when aria-pressed is true or aria-current is page or true.', 'Control sizes, gaps, padding, font size/weight/line-height, disabled opacity, and the 1s loading spin are literal rules or props, not additional CSS tokens. --cr-duration-fast controls transitions only.'],
+    notes: ['Consumption: styles.css .cr-button, its data-variant selectors, and shared base typography.', 'Buttons use the evergreen active palette when aria-pressed is true or aria-current is page or true.', 'Control sizes, gaps, padding, font size/weight/line-height, disabled opacity, and the 1s loading spin are literal rules or props, not additional CSS tokens. --cr-duration-fast controls transitions only.', 'The compact prop sets data-compact, which trims the literal inline padding by 4px a side (8px, 12px, and 16px at sm, md, and lg). Icon buttons and the link variant ignore it.'],
   },
   {
     component: 'ButtonSelect', componentTokens: buttonAliases(),

@@ -219,6 +219,8 @@ Component galleries use Masonry to arrange previews of different heights in resp
 
 `Button`, `ButtonSelect`, `TextField`, `TextArea`, `Select`, `Autocomplete`, `NumberInput`, and `Slider` accept `fullWidth`. It stretches the control to the full width of its container. In a flex row, a field is otherwise only as wide as its control, so set `fullWidth` to fill the remaining space.
 
+`Button` and `ButtonSelect` accept `compact`, which trims 4px from each side's inline padding (8px, 12px, and 16px at `sm`, `md`, and `lg`) and leaves the height unchanged. Use it for a button in a dense row, such as an icon, label, and chevron picker in a `MessageComposer` footer.
+
 `TextField`, `TextArea`, `Select`, `Slider`, and `SegmentedControl` accept `hideLabel`. It hides the label visually but keeps it as the control's accessible name. Keep nearby context, such as a heading, that shows what the field is for; a placeholder alone is not a label.
 
 Set `collapsible` on a `TextField` with an `icon`, such as a toolbar search, to show it as a square icon control while it is empty and unfocused. It expands to the free space in a flex row, or the full width of a block container, on focus; it stays open while it has a value and collapses on blur or on Escape while empty. The label is always visually hidden. [TextField examples](https://shiiinichi.github.io/chartreuse/#components/text-field)

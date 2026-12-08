@@ -33,7 +33,7 @@ export interface MenuSeparator {
 export type MenuEntry = MenuItem | MenuSeparator;
 
 export interface MenuProps extends Omit<ButtonProps,
-  'children' | 'icon' | 'iconRight' | 'onSelect' | 'content' | 'type' | 'popover' | 'popoverTarget' | 'popoverTargetAction' | 'command' | 'commandFor' | 'aria-controls' | 'aria-expanded' | 'aria-haspopup'
+  'children' | 'icon' | 'iconRight' | 'onSelect' | 'content' | 'type' | 'popover' | 'popoverTarget' | 'popoverTargetAction' | 'command' | 'commandFor' | 'aria-controls' | 'aria-expanded' | 'aria-haspopup' | 'compact'
 > {
   /** Accessible name of the trigger and the menu, such as "More actions for #5". Also the icon-only trigger's tooltip. */
   label: string;

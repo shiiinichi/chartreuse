@@ -59,6 +59,19 @@ export function ButtonScenarios() {
       '  <Button size="lg">Large</Button>',
       '</div>',
     )}><div className="core-example-row"><Button size="sm">Small</Button><Button>Default</Button><Button size="lg">Large</Button></div></Showcase>
+    <Showcase title="Compact padding" description="Set compact to trim 4px from each side's inline padding: 8px at sm, 12px at md, and 16px at lg. The height stays the same. Each row shows the default padding, then compact." code={snippet(
+      'import { Plus } from "lucide-react";',
+      'import { Button } from "@chartreuse/ui";',
+      '',
+      '<div style={{ display: "grid", gap: 12, justifyItems: "start" }}>',
+      '  {(["sm", "md", "lg"] as const).map(size => (',
+      '    <div key={size} style={{ display: "flex", alignItems: "center", gap: 12 }}>',
+      '      <Button size={size} variant="secondary" icon={Plus}>Add file</Button>',
+      '      <Button size={size} variant="secondary" icon={Plus} compact>Add file</Button>',
+      '    </div>',
+      '  ))}',
+      '</div>',
+    )}><div className="core-example-stack">{(['sm', 'md', 'lg'] as const).map(size => <div key={size} className="core-example-row"><Button size={size} variant="secondary" icon={Plus}>Add file</Button><Button size={size} variant="secondary" icon={Plus} compact>Add file</Button></div>)}</div></Showcase>
     <Showcase title="Full-width button" description="Set fullWidth to stretch the button across its container, such as a narrow panel or card footer." code={"import { Button } from '@chartreuse/ui';\n\n<div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 'var(--cr-space-3)', inlineSize: 'min(100%, 20rem)' }}>\n  <Button variant=\"secondary\">Default width</Button>\n  <Button fullWidth>Full width</Button>\n</div>"}>
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 'var(--cr-space-3)', inlineSize: 'min(100%, 20rem)' }}><Button variant="secondary">Default width</Button><Button fullWidth>Full width</Button></div>
     </Showcase>

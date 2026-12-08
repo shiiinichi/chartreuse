@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Columns3 } from 'lucide-react';
+import { Columns3, Sparkles } from 'lucide-react';
 import { Button, ButtonSelect, Checkbox, Flex, Grid } from '../system';
 import { ButtonSelectVariants } from './ButtonSelectVariants';
 import variantsSource from './ButtonSelectVariants.tsx?raw';
@@ -21,6 +21,28 @@ function ViewSelect() {
   return <ButtonSelect variant="secondary" aria-label="View layout"
     options={views} defaultValue="grid" style={{ inlineSize: '10rem' }} />;
 }
+
+const modes = [
+  { value: 'balanced', label: 'Balanced' },
+  { value: 'fast', label: 'Fast' },
+  { value: 'thorough', label: 'Thorough' },
+];
+
+const compactCode = `import { Sparkles } from 'lucide-react';
+import { ButtonSelect } from '@chartreuse/ui';
+
+const modes = [
+  { value: 'balanced', label: 'Balanced' },
+  { value: 'fast', label: 'Fast' },
+  { value: 'thorough', label: 'Thorough' },
+];
+
+<div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--cr-space-3)' }}>
+  <ButtonSelect size="sm" variant="secondary" icon={Sparkles} aria-label="Mode (default padding)"
+    options={modes} defaultValue="balanced" />
+  <ButtonSelect size="sm" variant="secondary" icon={Sparkles} aria-label="Mode (compact)"
+    options={modes} defaultValue="balanced" compact />
+</div>`;
 
 const columns = ['Owner', 'Status', 'Priority', 'Due date'];
 
@@ -86,6 +108,12 @@ export function ButtonSelectDemo() {
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 'var(--cr-space-3)', inlineSize: 'min(100%, 20rem)' }}>
         <ButtonSelect variant="secondary" aria-label="View layout (default width)" options={views} defaultValue="grid" />
         <ButtonSelect variant="secondary" aria-label="View layout (full width)" options={views} defaultValue="grid" fullWidth matchTriggerWidth />
+      </div>
+    </Showcase>
+    <Showcase title="Compact trigger" description="Set compact to trim 4px from each side of the trigger, for an icon, label, and chevron picker in a dense row such as a MessageComposer footer. The first trigger has the default padding." code={compactCode}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--cr-space-3)' }}>
+        <ButtonSelect size="sm" variant="secondary" icon={Sparkles} aria-label="Mode (default padding)" options={modes} defaultValue="balanced" />
+        <ButtonSelect size="sm" variant="secondary" icon={Sparkles} aria-label="Mode (compact)" options={modes} defaultValue="balanced" compact />
       </div>
     </Showcase>
     <Showcase title="Button variants" description="Choose a style to change that button’s variant." span="full" code={variantsCode}>
