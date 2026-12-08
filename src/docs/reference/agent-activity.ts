@@ -43,4 +43,35 @@ export const agentActivityReferences: ComponentReference[] = [{
     'Native summary controls retain Enter, Space, and find-in-page behavior. Earlier activities remain in the DOM and searchable. Output is bounded and keyboard-scrollable; expanding details never forces a scroll or steals focus.',
     'Event icon slots accept Lucide, custom React SVG components, or SVG JSX. Keep event titles meaningful because icons are decorative.',
   ],
+}, {
+  name: 'AgentActivityBranches',
+  slug: 'agent-activity-branches',
+  summary: 'Activity groups started from another group, such as sub-agents, joined to its line by L-shaped branches.',
+  importCode: "import { AgentActivity, AgentActivityBranches } from '@chartreuse/ui';\nimport type { AgentActivityEvent } from '@chartreuse/ui';\nimport '@chartreuse/ui/styles.css';",
+  usageCode: `const explorer: AgentActivityEvent[] = [
+  { id: 'read', kind: 'file', title: 'Read the chat routes', status: 'completed' },
+];
+const reviewer: AgentActivityEvent[] = [
+  { id: 'check', kind: 'command', title: 'Ran the chat tests', status: 'completed' },
+];
+
+<div>
+  <AgentActivity label="Coordinator" events={[]} />
+  <AgentActivityBranches label="Sub-agents of Coordinator">
+    <AgentActivity label="Explorer" events={explorer} defaultOpen={false} />
+    <AgentActivity label="Reviewer" events={reviewer} defaultOpen={false} />
+  </AgentActivityBranches>
+</div>`,
+  props: [
+    { name: 'label', type: 'string', required: true, description: 'Accessible name of the group, such as "Sub-agents of Coordinator".' },
+    { name: 'children', type: 'ReactNode', required: true, description: 'The nested groups: AgentActivity groups, or your own wrappers whose first child is an AgentActivity group (a .cr-agent-activity element with its heading summary). Each child gets a branch.' },
+    { name: 'className', type: 'string', description: 'Additional classes on the container.' },
+  ],
+  nativeElement: 'div with role="group"',
+  nativeProps: 'Native div attributes and ref are forwarded. role and aria-label are set from label.',
+  notes: [
+    'Place it after the parent group’s rows, inside the element that holds the parent group, so the branches continue the parent’s line. They stay visible while the parent is collapsed.',
+    'The line runs down past every child but the last, which it joins with an L that turns at the middle of the child’s heading and stops 4px before its icon. Child headings keep the 8px heading inset, and their own lines sit at their usual place; nest another AgentActivityBranches for deeper levels.',
+    'The container starts where a group’s content does, following --cr-agent-activity-inset. When the parent’s heading is flush with the content around it, set --cr-agent-activity-inset: 0px on an element around the parent so its line, branches, and footer move in under its icon. In a Conversation activity slot this happens automatically.',
+  ],
 }];

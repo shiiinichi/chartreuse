@@ -16,6 +16,7 @@ function componentIcon(name: string, artwork: ReactNode): LucideIcon {
 export const componentSidebarIcons: Record<string, LucideIcon> = {
   ActivityItem: componentIcon('ActivityItem', <><path d="M4 3v2m0 4v12M9 7h12M9 12h10M9 17h6" /><circle cx="4" cy="7" r="2" /></>),
   AgentActivity: componentIcon('AgentActivity', <><path d="M4 3v18M4 6h5M4 16h8" /><rect x="9" y="3" width="12" height="6" rx="1.5" /><rect x="12" y="13" width="9" height="6" rx="1.5" /><path d="M12 6h6m-3 10h3" /></>),
+  AgentActivityBranches: componentIcon('AgentActivityBranches', <><path d="M5 3v15" /><path d="M5 9h4a2 2 0 0 1 2 2" /><path d="M5 18h4a2 2 0 0 0 2-2" /><rect x="12" y="7" width="9" height="5" rx="1.5" /><rect x="12" y="14" width="9" height="5" rx="1.5" /></>),
   AgentCard: componentIcon('AgentCard', <><rect x="2" y="4" width="20" height="16" rx="2" /><circle cx="8" cy="10" r="2" /><circle cx="6" cy="16" r="1" /><circle cx="11" cy="16" r="1" /><path d="m7 12-1 3m3-3 1 3m5-6h4m-4 5h4" /></>),
   Alert: componentIcon('Alert', <><path d="m10.3 3.6-8 14a2 2 0 0 0 1.7 3h16a2 2 0 0 0 1.7-3l-8-14a2 2 0 0 0-3.4 0Z" /><path d="M12 9v4" /><circle cx="12" cy="17" r=".7" fill="currentColor" stroke="none" /></>),
   Autocomplete: componentIcon('Autocomplete', <><rect x="2" y="3" width="20" height="7" rx="2" /><circle cx="7" cy="6.3" r="1.7" /><path d="m8.3 7.6 1.2 1.2M12 6.5h6M5 14h2m3 0h10M5 19h2m3 0h7" /></>),

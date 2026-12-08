@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Check, Plus, RotateCcw, TriangleAlert } from 'lucide-react';
 import { Button, Card } from '../system/components';
-import { AgentActivity, countAgentActivity } from '../system/AgentActivity';
+import { AgentActivity, AgentActivityBranches, countAgentActivity } from '../system/AgentActivity';
 import type { AgentActivityEvent } from '../system/AgentActivity';
 import { ExampleGallery, Showcase } from './shared';
 import { Text } from '../system';
@@ -156,6 +156,35 @@ export function AgentActivityDemo() {
     </Showcase>
     <Showcase title="Interrupted events and empty output" description="Interrupted events retain their status. An event with no description or output shows its title in the details. The group header highlights on hover." code={recordedCode}>
       <div className="agent-activity-demo-panel"><AgentActivity label="Recorded session" events={recordedEvents} headerHighlight="hover" /></div>
+    </Showcase>
+  </ExampleGallery>;
+}
+
+const branchEvents = (prefix: string, titles: string[]): AgentActivityEvent[] => titles.map((title, index) => ({ id: `${prefix}-${index}`, kind: 'command', title, status: 'completed' }));
+const branchesCode = `import { AgentActivity, AgentActivityBranches } from '@chartreuse/ui';
+import type { AgentActivityEvent } from '@chartreuse/ui';
+
+const events = (titles: string[]): AgentActivityEvent[] =>
+  titles.map((title, index) => ({ id: String(index), kind: 'command', title, status: 'completed' }));
+
+<div>
+  <AgentActivity label="Coordinator" events={events(['Delegated to Explorer', 'Delegated to Reviewer'])} />
+  <AgentActivityBranches label="Sub-agents of Coordinator">
+    <AgentActivity label="Explorer" defaultOpen={false} events={events(['Read the chat routes', 'Searched for handlers'])} />
+    <AgentActivity label="Reviewer" defaultOpen={false} events={events(['Ran the chat tests'])} />
+  </AgentActivityBranches>
+</div>`;
+
+export function AgentActivityBranchesDemo() {
+  return <ExampleGallery>
+    <Showcase title="Sub-agents under their coordinator" description="AgentActivityBranches joins each nested group to the coordinator’s line with an L that turns at the middle of its heading. The line carries on past every group but the last." code={branchesCode} span="full">
+      <div style={{ inlineSize: 'min(100%, 36rem)' }}>
+        <AgentActivity label="Coordinator" events={branchEvents('c', ['Delegated to Explorer', 'Delegated to Reviewer'])} />
+        <AgentActivityBranches label="Sub-agents of Coordinator">
+          <AgentActivity label="Explorer" defaultOpen={false} events={branchEvents('e', ['Read the chat routes', 'Searched for handlers'])} />
+          <AgentActivity label="Reviewer" defaultOpen={false} events={branchEvents('r', ['Ran the chat tests'])} />
+        </AgentActivityBranches>
+      </div>
     </Showcase>
   </ExampleGallery>;
 }

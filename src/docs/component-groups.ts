@@ -29,5 +29,5 @@ export const componentGroups: readonly ComponentGroup[] = [
     components: ['Grid', 'GridItem', 'GridSpacer', 'Flex', 'Masonry', 'MasonryItem', 'MasonrySpacer', 'WorkspaceLayout',
       'WorkspaceContent', 'PagePanel', 'Swimlane', 'SwimlaneGroup'],
   },
-  { name: 'Agents', components: ['AgentActivity', 'AgentCard', 'CommentThread', 'Conversation', 'RunStatus', 'TaskCard'] },
+  { name: 'Agents', components: ['AgentActivity', 'AgentActivityBranches', 'AgentCard', 'CommentThread', 'Conversation', 'RunStatus', 'TaskCard'] },
 ];

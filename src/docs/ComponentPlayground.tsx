@@ -1,6 +1,6 @@
 import { lazy, Suspense } from 'react';
 import { ActivityItemDemo, BlockquoteDemo } from './ContentBlocksDemo';
-import { AgentActivityDemo } from './AgentActivityDemo';
+import { AgentActivityBranchesDemo, AgentActivityDemo } from './AgentActivityDemo';
 import { ButtonSelectDemo } from './ButtonSelectDemo';
 import { SplitButtonDemo } from './SplitButtonDemo';
 import { MenuDemo } from './MenuDemo';
@@ -44,7 +44,7 @@ const ListDemo = lazy(() => import('./ListDemo').then(module => ({ default: modu
 const StepsDemo = lazy(() => import('./StepsDemo').then(module => ({ default: module.StepsDemo })));
 
 const demosWithOwnShowcases = new Set([
-  'ActivityItem', 'AgentActivity', 'AgentCard', 'Alert', 'Autocomplete', 'Avatar',
+  'ActivityItem', 'AgentActivity', 'AgentActivityBranches', 'AgentCard', 'Alert', 'Autocomplete', 'Avatar',
   'AvatarGroup', 'Badge', 'Blockquote', 'BrandMark', 'Breadcrumbs', 'Button', 'ButtonSelect',
   'CalloutBanner', 'Card', 'Checkbox', 'Chip', 'CommentThread', 'Conversation', 'Dialog', 'Disclosure',
   'Divider', 'Drawer', 'EmptyState', 'Fieldset', 'FilePicker', 'Flex', 'Form', 'FormLayout', 'Grid', 'GridItem', 'GridSpacer',
@@ -101,6 +101,7 @@ function ComponentPlaygroundContent({ name }: { name: string }) {
       return <Suspense fallback={<Text size="body" className="muted">Loading examples…</Text>}><LayoutScenarios name={name} /></Suspense>;
     case 'ActivityItem': return <ActivityItemDemo />;
     case 'AgentActivity': return <AgentActivityDemo />;
+    case 'AgentActivityBranches': return <AgentActivityBranchesDemo />;
     case 'Blockquote': return <BlockquoteDemo />;
     case 'ButtonSelect': return <ButtonSelectDemo />;
     case 'SplitButton': return <SplitButtonDemo />;

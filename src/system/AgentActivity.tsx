@@ -1,5 +1,5 @@
 import { useId, useRef, useState } from 'react';
-import type { ComponentPropsWithRef, MouseEvent } from 'react';
+import type { ComponentPropsWithRef, MouseEvent, ReactNode } from 'react';
 import { Check, ChevronRight, ChevronUp, CircleAlert, Clock3, FilePenLine, Globe, LoaderCircle, MessageSquare, Network, Terminal, Wrench } from 'lucide-react';
 import { renderIcon } from './icons';
 import type { IconSource } from './icons';
@@ -138,6 +138,21 @@ function ActivityList({ events, singleLineTitle, start }: { events: readonly Age
 }
 
 /** A chronological group of user-visible agent/tool events with on-demand details. */
+export interface AgentActivityBranchesProps extends Omit<ComponentPropsWithRef<'div'>, 'role' | 'aria-label'> {
+  /** Accessible name of the group, such as "Sub-agents of Coordinator". */
+  label: string;
+  /** The nested groups: AgentActivity groups, or your own elements whose first child is a group. */
+  children: ReactNode;
+}
+
+/**
+ * Activity groups started from another group, such as sub-agents, under its rows. Each is joined to the parent's line
+ * by an L-shaped branch that turns at the middle of its heading; the line carries on past every group but the last.
+ */
+export function AgentActivityBranches({ label, children, className, ...props }: AgentActivityBranchesProps) {
+  return <div {...props} role="group" aria-label={label} className={['cr-agent-activity-branches', className].filter(Boolean).join(' ')}>{children}</div>;
+}
+
 export function AgentActivity({
   events,
   titleLines = 'multiple',

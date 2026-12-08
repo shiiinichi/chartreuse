@@ -6,7 +6,9 @@
   .cr-agent-activity :where(summary)::-webkit-details-marker { display: none; }
   .cr-agent-activity:where([data-header-highlight='hover']) > :where(summary):hover,
   .cr-agent-activity :where(.cr-agent-activity-event > summary, .cr-agent-activity-earlier > summary):hover { background: var(--cr-color-subtle); }
-  .cr-agent-activity-summary { flex-wrap: wrap; padding: var(--cr-space-2); }
+  /* --cr-agent-activity-inset is the heading's inline inset (8px); a group's line and footer follow it so they stay
+     under the heading's icon, for example at 0 for a heading flush with the content around it. */
+  .cr-agent-activity-summary { flex-wrap: wrap; padding: var(--cr-space-2); padding-inline-start: var(--cr-agent-activity-inset, var(--cr-space-2)); }
   .cr-agent-activity-summary:where(button) { inline-size: 100%; border: 0; background: transparent; color: inherit; font: inherit; text-align: start; }
   .cr-agent-activity-list-footer {
     display: flex;
@@ -14,6 +16,7 @@
     gap: var(--cr-space-2);
     margin-block-start: var(--cr-space-2);
     padding-inline: var(--cr-space-2);
+    padding-inline-start: var(--cr-agent-activity-inset, var(--cr-space-2));
     color: var(--cr-color-muted);
     font-size: .75rem;
   }
@@ -39,8 +42,30 @@
   .cr-agent-activity-group-chevron, .cr-agent-activity-chevron, .cr-agent-activity-earlier > summary > svg { flex: none; color: var(--cr-color-muted); transition: rotate var(--cr-duration-fast); }
   .cr-agent-activity:dir(rtl) .cr-agent-activity-group-chevron, .cr-agent-activity:dir(rtl) .cr-agent-activity-chevron, .cr-agent-activity:dir(rtl) .cr-agent-activity-earlier > summary > svg { rotate: 180deg; }
   .cr-agent-activity[open] > summary .cr-agent-activity-group-chevron, .cr-agent-activity-summary[aria-expanded='true'] .cr-agent-activity-group-chevron, .cr-agent-activity-event[open] > summary > .cr-agent-activity-chevron, .cr-agent-activity-earlier[open] > summary > svg { rotate: 90deg; }
-  .cr-agent-activity-content { min-inline-size: 0; margin-inline-start: 15px; padding-inline-start: var(--cr-space-3); border-inline-start: 1px solid var(--cr-color-border); }
+  .cr-agent-activity-content { min-inline-size: 0; margin-inline-start: calc(15px - var(--cr-space-2) + var(--cr-agent-activity-inset, var(--cr-space-2))); padding-inline-start: var(--cr-space-3); border-inline-start: 1px solid var(--cr-color-border); }
   .cr-agent-activity[data-header='false'] > .cr-agent-activity-content { margin-inline-start: 0; padding-inline-start: 0; border-inline-start: 0; }
+
+  /* Branches: nested groups under their parent's line. The container sits where a group's content does, its own line
+     transparent; each group draws the line on past it (except the last) and an L into the middle of its heading,
+     stopping 4px before the heading's padded icon. */
+  .cr-agent-activity-branches { --_cr-agent-activity-branch-line: calc(-1 * (var(--cr-space-3) + 1px)); min-inline-size: 0; margin-inline-start: calc(15px - var(--cr-space-2) + var(--cr-agent-activity-inset, var(--cr-space-2))); padding-inline-start: var(--cr-space-3); border-inline-start: 1px solid transparent; }
+  .cr-agent-activity-branches > * { position: relative; }
+  .cr-agent-activity-branches > :not(:last-child)::before { content: ''; position: absolute; inset-block: 0; inset-inline-start: var(--_cr-agent-activity-branch-line); border-inline-start: 1px solid var(--cr-color-border); pointer-events: none; }
+  :is(.cr-agent-activity-branches) > * > .cr-agent-activity > .cr-agent-activity-summary,
+  .cr-agent-activity-branches > .cr-agent-activity > .cr-agent-activity-summary { position: relative; padding-inline-start: var(--cr-space-2); }
+  :is(.cr-agent-activity-branches) > * > .cr-agent-activity > .cr-agent-activity-summary::before,
+  .cr-agent-activity-branches > .cr-agent-activity > .cr-agent-activity-summary::before {
+    content: ''; position: absolute; inset-block-start: 0; inset-inline-start: var(--_cr-agent-activity-branch-line);
+    box-sizing: border-box; block-size: 50%; inline-size: calc(var(--cr-space-3) + 1px + var(--cr-space-2) - var(--cr-space-1));
+    border-inline-start: 1px solid var(--cr-color-border); border-block-end: 1px solid var(--cr-color-border); border-end-start-radius: var(--cr-radius-md);
+    pointer-events: none;
+  }
+  /* In a Conversation a group's heading is flush, so its lines move in by the missing padding to run from the middle of
+     its icon. Inside a branch the headings are padded again and the lines sit at their usual place, whatever the inset. */
+  .cr-conversation-activity :is(.cr-agent-activity-content, .cr-agent-activity-branches) { margin-inline-start: calc(15px - var(--cr-space-2)); }
+  .cr-conversation-activity .cr-agent-activity-list-footer { padding-inline-start: 0; }
+  .cr-agent-activity-branches :is(.cr-agent-activity-content, .cr-agent-activity-branches) { margin-inline-start: 15px; }
+  .cr-agent-activity-branches .cr-agent-activity-list-footer { padding-inline-start: var(--cr-space-2); }
   .cr-agent-activity-list { margin: 0; padding: 0; list-style: none; min-inline-size: 0; }
   .cr-agent-activity-item { min-inline-size: 0; color: var(--cr-color-text); }
   .cr-agent-activity-row { padding: var(--cr-space-2); }
@@ -87,5 +112,8 @@
     .cr-agent-activity-summary:where(summary, button), .cr-agent-activity-event > summary, .cr-agent-activity-earlier > summary, .cr-agent-activity-list-footer a { min-block-size: 44px; }
   }
   @media (prefers-reduced-motion: reduce) { .cr-agent-activity-spin { animation: none; } .cr-agent-activity :where(svg) { transition: none; } }
-  @media (forced-colors: active) { .cr-agent-activity-content, .cr-agent-activity-detail { border-color: CanvasText; } }
+  @media (forced-colors: active) {
+    .cr-agent-activity-content, .cr-agent-activity-detail { border-color: CanvasText; }
+    .cr-agent-activity-branches > :not(:last-child)::before, .cr-agent-activity-branches .cr-agent-activity-summary::before { border-color: CanvasText; }
+  }
 }

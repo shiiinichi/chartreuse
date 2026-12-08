@@ -331,8 +331,26 @@ export const extendedTokenDocs: ComponentTokenDoc[] = [
     notes: ['No component styling hooks are declared for Tree. tree.css uses shared neutral/selected colors and the input-border color for branch connectors.', 'Node gaps/padding, line widths, indentation, type size, 400px container adjustment, and coarse-pointer sizes are literal CSS, not shared spacing tokens. Custom node content retains its own tokens.'],
   },
   {
-    component: 'AgentActivity', componentTokens: [], globalTokens: names('color-text font-sans space-2 radius-md color-subtle color-muted color-info color-danger duration-fast space-3 color-border space-1 color-success radius-md font-mono').sort(),
+    component: 'AgentActivity', componentTokens: [
+      {
+        name: '--cr-agent-activity-inset', fallback: true, description: 'Inline inset of a group heading. The group’s line, branches, and list footer move with it, so they stay under the heading’s icon; set 0px for a heading flush with the content around it.', type: 'length', defaultValue: 'var(--cr-space-2)',
+        source: { file: systemFile('agent-activity.css'), selector: '.cr-agent-activity-summary', detail: 'Consumed as the summary’s padding-inline-start.' },
+        sources: [
+          { file: systemFile('agent-activity.css'), selector: '.cr-agent-activity-content', detail: 'margin-inline-start: calc(15px - var(--cr-space-2) + var(--cr-agent-activity-inset, var(--cr-space-2))).' },
+          { file: systemFile('agent-activity.css'), selector: '.cr-agent-activity-list-footer', detail: 'padding-inline-start.' },
+        ],
+        references: ['--cr-space-2'],
+        notes: ['Set it on an element around the group, not on the group itself. AgentActivityBranches puts its child groups back at the 8px inset, and a Conversation activity slot draws its groups flush.'],
+      },
+    ], globalTokens: names('color-text font-sans space-2 radius-md color-subtle color-muted color-info color-danger duration-fast space-3 color-border space-1 color-success radius-md font-mono').sort(),
     notes: ['No component-owned CSS variables are declared. agent-activity.css consumes shared status colors and 4/8/12px spacing steps, with monospace output and fast chevron transitions.', 'The 1s running spin, 440px container breakpoint, row heights, output height, and margins expressed in pixels are literal CSS. Coarse-pointer and reduced-motion rules adjust those styles without additional tokens.'],
+  },
+  {
+    component: 'AgentActivityBranches', componentTokens: [], globalTokens: names('space-1 space-2 space-3 color-border radius-md').sort(),
+    runtimeVariables: [
+      { name: '--_cr-agent-activity-branch-line', description: 'Inline offset of the branch line from each child: the container’s 12px padding plus its 1px edge.', source: { file: systemFile('agent-activity.css'), selector: '.cr-agent-activity-branches' } },
+    ],
+    notes: ['The line and each L use --cr-color-border and the L’s corner --cr-radius-md. The container’s offset follows --cr-agent-activity-inset, documented on AgentActivity.'],
   },
   {
     component: 'SegmentedControl', componentTokens: [
