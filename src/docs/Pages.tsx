@@ -202,6 +202,16 @@ function GettingStarted({ navigate }: { navigate: Navigate }) {
 
 const releases = [
   {
+    version: '1.36.0',
+    date: '2026-12-08',
+    title: 'Nested activity groups',
+    summary: 'AgentActivityBranches joins groups started from another group, such as sub-agents, to its line with L-shaped branches, and --cr-agent-activity-inset keeps a group’s lines under its icon when its heading is flush. In a Conversation, flush group headings now have their lines and footer under the icon too.',
+    changes: [
+      'AgentActivityBranches is a labelled group placed after a parent group’s rows. Each child is joined by an L that turns at the middle of its heading and stops 4px before its icon; the line carries on past every child but the last. Child headings keep the 8px inset, and branches nest.',
+      'AgentActivity reads --cr-agent-activity-inset for its heading’s inline inset; the group’s line, branches, and list footer move with it. A Conversation activity slot, which draws group headings flush, now moves the line and footer in to match.',
+    ],
+  },
+  {
     version: '1.35.0',
     date: '2026-12-08',
     title: 'Composer actions, Conversation status lines, panel replies, and NavbarItem rows',
