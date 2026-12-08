@@ -202,6 +202,19 @@ function GettingStarted({ navigate }: { navigate: Navigate }) {
 
 const releases = [
   {
+    version: '1.34.0',
+    date: '2026-12-08',
+    title: 'Content-height PagePanel, filling layouts, status tiles, and edge-to-edge list rows',
+    summary: 'Opt-in props for page layouts that size to their content or fill the window, status tiles, and divided lists whose rows run edge to edge in a Card. Defaults are unchanged, except that a linked List item’s text is no longer underlined on hover; its hover fill shows the link.',
+    changes: [
+      'PagePanel height="content" sizes the panel to its content so the page scrolls, and docks its sticky footer on the scroller’s bottom edge. gutter, headerPadding, bodyPadding, footerPadding, and headingSize="lg" set its spacing and a page-level title.',
+      'WorkspaceContent fill lays the content out as a column as tall as the region (fill="grow" lets taller content extend it), and EmptyState fill grows into the free space of a flex or grid container.',
+      'Stat layout="tile" draws a 96px status tile with a 3px top edge in the tone color, and Stat accent takes a categorical color.',
+      'List bleed runs a divided list’s rows and their hover from edge to edge inside a Card section, with padding measured to the text; align="baseline" puts trailing text on the title’s baseline.',
+      'MarkdownRenderer inherit takes the surrounding text style, and linkClassName adds classes to links from their href, title, and text. CommentThread passes linkClassName to its Markdown.',
+    ],
+  },
+  {
     version: '1.33.0',
     date: '2026-12-08',
     title: 'Layout and styling options for Navbar, Disclosure, Tabs, and more',
