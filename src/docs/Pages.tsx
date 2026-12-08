@@ -202,6 +202,17 @@ function GettingStarted({ navigate }: { navigate: Navigate }) {
 
 const releases = [
   {
+    version: '1.31.0',
+    date: '2026-12-08',
+    title: 'Chip for code, file, and folder references',
+    summary: 'A new Chip component holds an item such as a code, file, or folder reference: static, a link or button that opens it, removable, or both. It is a new export and leaves existing components unchanged.',
+    changes: [
+      'Chip shows an optional icon, a label that truncates with an ellipsis, and a muted detail such as ":319–330" that keeps its width. It is 32px tall like the other sm controls, with a --cr-color-border outline and --cr-radius-md corners, and wraps in ChipGroup.',
+      'href or onClick makes the body a link or button, and onRemove with removeLabel adds a 24px remove button set 4px inside the edge. A chip can be both: the body and the remove button are sibling Tab stops. title holds the full text and describes a link or button; label must include the visible text.',
+      'The accessibility guide adds focus rules for Chip, and the CLI maps "tag", "input chip", and "removable chip" to it and compares it with Badge and ToggleChip.',
+    ],
+  },
+  {
     version: '1.30.0',
     date: '2026-12-07',
     title: 'Zoomable Mermaid diagrams',
