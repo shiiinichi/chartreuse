@@ -24,6 +24,7 @@ import { SliderDemo } from './SliderDemo';
 import { StatDemo, StatGroupDemo } from './StatDemo';
 import { SwimlaneDemo } from './SwimlaneDemo';
 import { ChipGroupDemo, SegmentedProgressDemo, SwimlaneGroupDemo, ToggleChipDemo } from './BoardRecipesDemo';
+import { ChipDemo } from './ChipDemo';
 import { TextDemo } from './TextDemo';
 import { TreeDemo } from './TreeDemo';
 import { WorkspaceContentDemo } from './WorkspaceContentDemo';
@@ -45,7 +46,7 @@ const StepsDemo = lazy(() => import('./StepsDemo').then(module => ({ default: mo
 const demosWithOwnShowcases = new Set([
   'ActivityItem', 'AgentActivity', 'AgentCard', 'Alert', 'Autocomplete', 'Avatar',
   'AvatarGroup', 'Badge', 'Blockquote', 'BrandMark', 'Breadcrumbs', 'Button', 'ButtonSelect',
-  'CalloutBanner', 'Card', 'Checkbox', 'CommentThread', 'Conversation', 'Dialog', 'Disclosure',
+  'CalloutBanner', 'Card', 'Checkbox', 'Chip', 'CommentThread', 'Conversation', 'Dialog', 'Disclosure',
   'Divider', 'Drawer', 'EmptyState', 'Fieldset', 'FilePicker', 'Flex', 'Form', 'FormLayout', 'Grid', 'GridItem', 'GridSpacer',
   'Masonry', 'MasonryItem', 'MasonrySpacer',
   'IconButton', 'List', 'MarkdownRenderer', 'MessageComposer', 'Navbar', 'NumberInput', 'PagePanel', 'Pagination',
@@ -135,6 +136,7 @@ function ComponentPlaygroundContent({ name }: { name: string }) {
     case 'Swimlane': return <SwimlaneDemo />;
     case 'SwimlaneGroup': return <SwimlaneGroupDemo />;
     case 'ToggleChip': return <ToggleChipDemo />;
+    case 'Chip': return <ChipDemo />;
     case 'ChipGroup': return <ChipGroupDemo />;
     case 'SegmentedProgress': return <SegmentedProgressDemo />;
     case 'Table': return <Suspense fallback={<Text size="body" className="muted">Loading examples…</Text>}><TableDemo /></Suspense>;

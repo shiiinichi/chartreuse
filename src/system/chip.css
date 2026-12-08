@@ -1,0 +1,80 @@
+@layer cr-components {
+  /* 32px tall like the other sm controls. The leading icon is 14px, so its 8px start padding matches the
+     8px above and below it inside the 1px border. */
+  .cr-chip {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    min-block-size: 32px;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    border: 1px solid var(--cr-color-border);
+    border-radius: var(--cr-radius-md);
+    background: var(--cr-color-surface);
+    color: var(--cr-color-text);
+    font: 500 .75rem/1.2 var(--cr-font-sans);
+    white-space: nowrap;
+    vertical-align: middle;
+    transition: background var(--cr-duration-fast);
+  }
+  /* The body is the link or button of a clickable chip; it fills the chip up to the remove button. */
+  .cr-chip-body {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    align-self: stretch;
+    gap: .375rem;
+    box-sizing: border-box;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0 var(--cr-space-2);
+    border: 0;
+    border-radius: calc(var(--cr-radius-md) - 1px);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  :is(a, button).cr-chip-body { cursor: pointer; }
+  a.cr-chip-body:hover { color: inherit; text-decoration: none; }
+  .cr-chip[data-removable] > .cr-chip-body { padding-inline-end: var(--cr-space-1); }
+  .cr-chip-icon { flex-shrink: 0; color: var(--cr-color-muted); }
+  .cr-chip-text { display: flex; align-items: baseline; min-inline-size: 0; }
+  .cr-chip-label { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; }
+  /* The detail keeps its width, so a line range stays visible while a long path truncates. */
+  .cr-chip-detail { flex-shrink: 0; color: var(--cr-color-muted); white-space: pre; }
+  /* Hovering the body shades the whole chip. The remove button is a sibling, so hovering it shades only itself. */
+  .cr-chip[data-interactive]:not([data-disabled]):has(> .cr-chip-body:hover) { background: var(--cr-color-subtle); }
+  /* A ghost sm IconButton reduced to 24px. It sits 4px inside the chip's outer edge on the top, end, and bottom,
+     and its radius is the chip radius minus that inset, so the corners stay parallel. */
+  .cr-chip > .cr-button.cr-chip-remove {
+    --button-fg: var(--cr-color-muted);
+    flex-shrink: 0;
+    inline-size: 24px;
+    block-size: 24px;
+    min-inline-size: 24px;
+    min-block-size: 24px;
+    margin: 3px;
+    margin-inline-start: 0;
+    padding: 0;
+    border: 0;
+    border-radius: calc(var(--cr-radius-md) - 4px);
+  }
+  .cr-chip > .cr-button.cr-chip-remove > svg { inline-size: 14px; block-size: 14px; }
+  .cr-chip > .cr-button.cr-chip-remove:hover:not(:disabled) { background: var(--cr-color-subtle); color: var(--cr-color-text); }
+  .cr-chip > .cr-button.cr-chip-remove:active { translate: none; }
+  .cr-chip[data-disabled] { opacity: .45; }
+  .cr-chip[data-disabled] > :is(a, button).cr-chip-body { cursor: not-allowed; }
+  /* The chip already fades, so the remove button does not fade again. */
+  .cr-chip > .cr-button.cr-chip-remove:disabled { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) {
+    .cr-chip { transition: none; }
+  }
+  @media (forced-colors: active) {
+    .cr-chip { border-color: CanvasText; }
+    .cr-chip[data-interactive]:not([data-disabled]):has(> .cr-chip-body:hover) { border-color: Highlight; }
+    .cr-chip > .cr-button.cr-chip-remove:hover:not(:disabled) { outline: 1px solid Highlight; outline-offset: -1px; }
+  }
+}

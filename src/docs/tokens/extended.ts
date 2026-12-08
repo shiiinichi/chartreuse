@@ -400,8 +400,17 @@ export const extendedTokenDocs: ComponentTokenDoc[] = [
     notes: ['Dot color comes from tone or accent. Neutral chips use the muted color.', 'Sizes are 32px (md) and 30px (sm), growing to 44px on coarse pointers. Pressed chips add an active border and inset ring, never color alone.'],
   },
   {
+    component: 'Chip', componentTokens: [],
+    globalTokens: names('color-border color-surface color-text color-muted color-subtle radius-md font-sans space-1 space-2 duration-fast').sort(),
+    notes: [
+      'The chip is a --cr-color-surface box with a 1px --cr-color-border outline and --cr-radius-md corners. The icon, detail, and remove icon use --cr-color-muted; hovering a link or button body shades the whole chip with --cr-color-subtle.',
+      'The remove button is a ghost sm IconButton reduced to 24px. It sits 4px inside the outer edge on the top, end, and bottom, and its radius is --cr-radius-md minus 4px so the corners stay parallel.',
+      'The 32px height (the sm control height), the 14px icon, the .375rem icon gap (the sm Button gap), and the .75rem/500 text are literal CSS. The body padding is --cr-space-2, or --cr-space-1 before the remove button.',
+    ],
+  },
+  {
     component: 'ChipGroup', componentTokens: [], globalTokens: [],
-    notes: ['A role=group wrapper with 4px row and 6px column gaps. Chip styling comes from ToggleChip.'],
+    notes: ['A role=group wrapper with 4px row and 6px column gaps. Chip styling comes from Chip or ToggleChip.'],
   },
   {
     component: 'SegmentedProgress', componentTokens: toneAccentAliases('segmented-progress.css', '.cr-segmented-progress-segment'),

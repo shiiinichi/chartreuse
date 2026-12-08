@@ -42,6 +42,14 @@ export const componentChoices: readonly ComponentChoice[] = [
     ],
   },
   {
+    label: 'Badge vs Chip vs ToggleChip',
+    options: [
+      { name: 'Badge', reason: 'Use Badge for a short status or category label that people read but never act on, such as a task status.' },
+      { name: 'Chip', reason: 'Use Chip for an item such as a code, file, or folder reference: static, a link or button that opens it, removable with its own remove button, or both.' },
+      { name: 'ToggleChip', reason: 'Use ToggleChip for a filter or quick action that turns on and off with aria-pressed.' },
+    ],
+  },
+  {
     label: 'Conversation vs CommentThread',
     options: [
       { name: 'Conversation', reason: 'Use Conversation for a chat log of turns between a person and an agent, with Markdown agent replies and work shown between turns.' },

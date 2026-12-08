@@ -1,0 +1,4 @@
+@layer docs-content {
+  .chip-demo-narrow { max-inline-size: 240px; min-inline-size: 0; }
+  .chip-demo-status { margin: 0; color: var(--cr-color-muted); }
+}

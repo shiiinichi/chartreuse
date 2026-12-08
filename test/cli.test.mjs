@@ -307,7 +307,7 @@ test('foundation guide claims match the library CSS', () => {
   const accessibility = query('guide', 'accessibility').guide;
   assert.match(accessibility.notes.join(' '), /no :focus-visible rule except on Button variant="link" and segmented NavbarItemGroup links/);
   assert.equal(accessibility.language, 'css');
-  for (const selector of ['.cr-switch-track', '.cr-segmented-input', '.cr-segmented-label', '.cr-tab-list', '.cr-tree-item', '.cr-tree-row', '.cr-message-composer-input', '.cr-breadcrumbs']) {
+  for (const selector of ['.cr-switch-track', '.cr-segmented-input', '.cr-segmented-label', '.cr-tab-list', '.cr-tree-item', '.cr-tree-row', '.cr-message-composer-input', '.cr-breadcrumbs', '.cr-chip-body', '.cr-chip-remove']) {
     assert.ok(accessibility.code.includes(selector) && css.includes(selector), selector);
   }
 

@@ -40,8 +40,67 @@ export const chipReferences: ComponentReference[] = [
     ],
   },
   {
+    name: 'Chip', slug: 'chip',
+    summary: 'A compact item, such as a code or file reference, with an optional icon and muted detail. It can be static, a link or button that opens the item, removable, or both.',
+    importCode: "import { useState } from 'react';\nimport { Code, File, Folder } from 'lucide-react';\nimport { Chip, ChipGroup } from '@chartreuse/ui';\nimport '@chartreuse/ui/styles.css';",
+    usageCode: `type Reference = { id: string; kind: 'code' | 'file' | 'folder'; path: string; name: string; lines?: string };
+
+const icons = { code: Code, file: File, folder: Folder };
+const describe = (reference: Reference) =>
+  reference.lines ? reference.path + ', lines ' + reference.lines : reference.path;
+
+/** A draft message: each reference can be removed before sending. */
+export function DraftReferences({ initial }: { initial: Reference[] }) {
+  const [references, setReferences] = useState(initial);
+  return <ChipGroup label="References">
+    {references.map(reference => <Chip key={reference.id} icon={icons[reference.kind]}
+      detail={reference.lines && ':' + reference.lines} title={describe(reference)}
+      removeLabel={'Remove ' + describe(reference) + ' from message'}
+      onRemove={() => setReferences(current => current.filter(item => item.id !== reference.id))}>
+      {reference.name}
+    </Chip>)}
+  </ChipGroup>;
+}
+
+/** A sent message: the whole chip opens the referenced item. */
+export function SentReferences({ references, onOpen }: { references: Reference[]; onOpen: (reference: Reference) => void }) {
+  return <ChipGroup label="References">
+    {references.map(reference => <Chip key={reference.id} icon={icons[reference.kind]}
+      detail={reference.lines && ':' + reference.lines} title={'Open ' + describe(reference)}
+      onClick={() => onOpen(reference)}>
+      {reference.name}
+    </Chip>)}
+  </ChipGroup>;
+}`,
+    nativeElement: 'span holding a span, a (href), or button (onClick) body and an optional remove IconButton',
+    nativeProps: "Extends ComponentPropsWithRef<'span'> except children, onClick, and title. Native attributes, events, and ref go to the outer span; className is merged. The body link or button takes href, onClick, label, and disabled.",
+    props: [
+      { name: 'children', type: 'ReactNode', required: true, description: 'Visible label. It stays on one line and truncates with an ellipsis.' },
+      { name: 'icon', type: 'IconSource', description: 'Leading icon, such as a Lucide Code, File, or Folder icon. Drawn at 14px in the muted color and hidden from assistive technology.' },
+      { name: 'detail', type: 'ReactNode', description: 'Muted text right after the label, such as ":319–330". It keeps its width while the label truncates. Include any separator; leading spaces are kept.' },
+      { name: 'title', type: 'string', description: 'Full text shown on hover as a native title on the body. On a link or button it is also the accessible description, such as "Open src/chat.py, lines 319–330". Defaults to the label and detail when both are text. Pass an empty string for none.' },
+      { name: 'href', type: 'string', description: 'Makes the chip body a link to this URL.' },
+      { name: 'onClick', type: '() => void', description: 'Makes the chip body a button. With href, it runs on the link click.' },
+      { name: 'label', type: 'string', description: 'Accessible name of the body link or button. Defaults to its visible text. When set, include that text, such as "Open chat.py:319–330", so people using speech input can say what they see.' },
+      { name: 'onRemove', type: '() => void', description: 'Shows a trailing remove button that calls this when pressed.' },
+      { name: 'removeLabel', type: 'string', description: 'Accessible name and title of the remove button. Defaults to "Remove" followed by the label and detail text.' },
+      { name: 'disabled', type: 'boolean', defaultValue: 'false', description: 'Disables the body link or button and the remove button, and fades the chip.' },
+      { name: 'className', type: 'string', description: 'Additional classes on the outer span.' },
+      { name: 'ref', type: 'Ref<HTMLSpanElement>', description: 'Native span ref.' },
+    ],
+    notes: [
+      'Three forms share one look. Without href or onClick the chip is static text. With either, its body is a link or button. With onRemove it ends in a remove button. A chip can be clickable and removable at once: the body and the remove button are two sibling Tab stops, never one control inside another.',
+      'Hovering a link or button body shades the whole chip. Hovering the remove button shades only that button, so it is always clear which one a click reaches.',
+      'The chip is 32px tall, the same as the other sm controls. The remove button is a 24px ghost IconButton set 4px inside the chip edge on the top, end, and bottom.',
+      'Long labels truncate with an ellipsis while the detail keeps its width. The native title carries the full text; set title when the label shortens a longer name, such as a file name for its full location.',
+      'A link or button body is named by its visible text, as WCAG label-in-name requires, and its title becomes the accessible description. Put the full location in title rather than in label; a label that leaves out the visible text fails for speech-input users.',
+      'Give the remove button a specific removeLabel, such as "Remove src/chat.py, lines 319–330 from message". After a chip is removed, move focus to the next chip, the previous one, or the message field, so keyboard focus is not lost.',
+      'Group chips in ChipGroup so they wrap with the standard gaps and assistive technology hears the group’s name. Use Badge for a status that people never act on, and ToggleChip for filters that turn on and off.',
+    ],
+  },
+  {
     name: 'ChipGroup', slug: 'chip-group',
-    summary: 'A labeled, wrapping group for ToggleChips.',
+    summary: 'A labeled, wrapping group for Chips and ToggleChips.',
     importCode: "import { ChipGroup, ToggleChip } from '@chartreuse/ui';\nimport '@chartreuse/ui/styles.css';",
     usageCode: `<ChipGroup label="Quick filters">
   <ToggleChip pressed={false}>Assigned to me</ToggleChip>
@@ -51,7 +110,7 @@ export const chipReferences: ComponentReference[] = [
     nativeProps: "Extends ComponentPropsWithRef<'div'> except role. Native attributes, events, and ref go to the div; className is merged.",
     props: [
       { name: 'label', type: 'string', required: true, description: 'Accessible name of the group, applied as aria-label.' },
-      { name: 'children', type: 'ReactNode', description: 'ToggleChip elements or other compact controls.' },
+      { name: 'children', type: 'ReactNode', description: 'Chip or ToggleChip elements, or other compact controls.' },
       { name: 'className', type: 'string', description: 'Additional classes on the group.' },
       { name: 'ref', type: 'Ref<HTMLDivElement>', description: 'Native div ref.' },
     ],

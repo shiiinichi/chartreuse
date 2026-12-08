@@ -32,6 +32,7 @@ export * from './CommentThread';
 export * from './RunStatus';
 export * from './Swimlane';
 export * from './ToggleChip';
+export * from './Chip';
 export * from './SegmentedProgress';
 export * from './Table';
 export * from './Pagination';

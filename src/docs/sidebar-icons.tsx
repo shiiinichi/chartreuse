@@ -46,6 +46,7 @@ export const componentSidebarIcons: Record<string, LucideIcon> = {
   FormLayout: componentIcon('FormLayout', <><rect x="2" y="3" width="20" height="18" rx="2" /><path d="M6 8h3m-3 8h3M12 3v18" /><rect x="15" y="6" width="4" height="4" rx=".5" /><rect x="15" y="14" width="4" height="4" rx=".5" /></>),
   SegmentedProgress: componentIcon('SegmentedProgress', <><rect x="2" y="9" width="20" height="6" rx="3" /><path d="M8 9v6m6-6v6" /><path d="M4.5 12h2" strokeWidth="3" /></>),
   SwimlaneGroup: componentIcon('SwimlaneGroup', <><rect x="2" y="3" width="20" height="18" rx="2" /><path d="M9 3v18m6-18v18M2 8h20" /><rect x="4" y="10" width="3" height="3" rx=".5" /><rect x="11" y="10" width="2" height="3" rx=".5" /></>),
+  Chip: componentIcon('Chip', <><rect x="2" y="7" width="20" height="10" rx="2" /><path d="M6 12h6" /><path d="m15.5 10.5 3 3m0-3-3 3" /></>),
   ToggleChip: componentIcon('ToggleChip', <><rect x="2" y="7" width="20" height="10" rx="5" /><circle cx="7" cy="12" r="1.5" fill="currentColor" stroke="none" /><path d="M11 12h4m3 0h.5" /></>),
   Tooltip: componentIcon('Tooltip', <><path d="M4 3h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-5l-3 5-3-5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" /><path d="M7 7h10M7 11h7" /></>),
   Grid: componentIcon('Grid', <><rect x="3" y="3" width="18" height="18" rx="1.5" /><path d="M9 3v18m6-18v18M3 9h18M3 15h18" /></>),
