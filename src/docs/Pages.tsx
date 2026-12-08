@@ -202,6 +202,20 @@ function GettingStarted({ navigate }: { navigate: Navigate }) {
 
 const releases = [
   {
+    version: '1.33.0',
+    date: '2026-12-08',
+    title: 'Layout and styling options for Navbar, Disclosure, Tabs, and more',
+    summary: 'Opt-in props and two styling hooks cover layouts that apps previously reached by overriding Chartreuse classes. Defaults are unchanged, except that an EmptyState in an empty Swimlane now takes the lane tint for its icon tile.',
+    changes: [
+      'Navbar wrap={false} keeps the bar on one line: the links and actions keep their width at the end and the brand shrinks and clips first. NavbarItemGroup weight="regular" draws every link, the current one included, at 400.',
+      'Disclosure trailing puts content such as a Badge and a Switch at the end of the summary row; using a control there leaves the item open or closed. titleWeight="semibold" sets the title to 600, and variant="plain" drops the border and background for a section in a sidebar or list.',
+      'Tabs inset gives the tab list and panels one inline gutter, panelPadding replaces the panel padding, and gap sets the space between tabs.',
+      'ButtonSelect and SplitButton accept panelPadding (a spacing step) and panelWidth for custom popover content. SplitButton truncate ends the action text with an ellipsis.',
+      'Badge wrap and ghost flush, Button wrap, and Checkbox and Switch hideLabel. List flush now also drops the end padding of divided lists.',
+      'SegmentedControl reads --cr-segmented-radius for its track, with options nested 4px inside, and EmptyState reads --cr-empty-state-icon-bg for its icon tile. Inside an empty Swimlane the tile falls back to the lane tint instead of the success tint.',
+    ],
+  },
+  {
     version: '1.32.0',
     date: '2026-12-08',
     title: 'Compact Button and ButtonSelect padding',
@@ -606,7 +620,7 @@ const releases = [
       'Navbar adds variant="workspace" with optional full-height sidebars. Use surface="white" or surface="evergreen" to set its color independently of the layout.',
       'Table supports typed columns, flat or grouped rows, and optional page controls. Use Pagination on its own for other collections.',
       'The task board adds a paginated List view with the same search, task creation, and status changes as the Board view.',
-      'ButtonSelect fits the trigger and popover to their own contents by default. Set matchTriggerWidth to match their widths or use panelClassName to set a custom popover width.',
+      'ButtonSelect fits the trigger and popover to their own contents by default. Set matchTriggerWidth to match their widths, or panelWidth and panelPadding to size a custom popover.',
     ],
   },
   {
