@@ -202,6 +202,18 @@ function GettingStarted({ navigate }: { navigate: Navigate }) {
 
 const releases = [
   {
+    version: '1.35.0',
+    date: '2026-12-08',
+    title: 'Composer actions, Conversation status lines, panel replies, and NavbarItem rows',
+    summary: 'Opt-in props for a composer with controls beside send that grows with its draft, a status in a message header, centred system notices, panel replies, and sidebar rows. A MessageComposer without a hint no longer reserves space for one.',
+    changes: [
+      'MessageComposer actions puts controls beside the send button, --cr-message-composer-gap sets the footer gap, and autoGrow with maxHeight sizes the field to its draft. Without a hint the footer reserves no space for it and the controls take the free width; the footer is a size container named cr-message-composer-footer.',
+      'ConversationMessage status shows content such as a Badge and a Retry button between the sender and the time, and Conversation systemMessages="divider" centres system messages under a full-width rule.',
+      'CommentThread replyStyle="panel" puts each reply on a surface panel over a lightened band.',
+      'NavbarItem variant="row" draws a full-width sidebar row with leading and trailing content and an evergreen current row marked by a chartreuse bar, tuned with --cr-navbar-row-* hooks; variant="plain" is a link that reads as the surrounding text.',
+    ],
+  },
+  {
     version: '1.34.0',
     date: '2026-12-08',
     title: 'Content-height PagePanel, filling layouts, status tiles, and edge-to-edge list rows',
