@@ -781,10 +781,12 @@ export interface EmptyStateProps {
   action?: ReactNode;
   variant?: 'default' | 'dashed';
   align?: 'start' | 'center' | 'end';
+  /** Grow to fill the free space of a flex or grid container, such as an empty conversation, with the content centred in it. Defaults to false. */
+  fill?: boolean;
 }
 
-export function EmptyState({ title, description, icon = Circle, action, variant = 'default', align = 'center' }: EmptyStateProps) {
-  return <div className="cr-empty-state" data-variant={variant} data-align={align}>
+export function EmptyState({ title, description, icon = Circle, action, variant = 'default', align = 'center', fill = false }: EmptyStateProps) {
+  return <div className="cr-empty-state" data-variant={variant} data-align={align} data-fill={fill || undefined}>
     <span className="cr-empty-state-icon">{renderIcon(icon, { size: 26 })}</span>
     <Text size="heading-3">{title}</Text>
     <Text size="body">{description}</Text>

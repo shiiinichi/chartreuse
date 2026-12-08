@@ -1,9 +1,10 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { createContext, useContext, useEffect, useId, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { ChevronUp, CornerDownRight } from 'lucide-react';
 import { Badge, Button, Card } from './components';
 import type { CardProps, Tone } from './components';
 import { MarkdownRenderer } from './MarkdownRenderer';
+import type { MarkdownLinkInfo } from './MarkdownRenderer';
 import { Text } from './Text';
 import './comment-thread.css';
 
@@ -75,6 +76,8 @@ export interface ThreadComment {
 
 export interface CommentThreadProps extends Omit<CardProps, 'header' | 'children' | 'divided'> {
   comment: ThreadComment;
+  /** Classes for links in Markdown bodies and asks, as on MarkdownRenderer, such as a chip style for links to other comments. */
+  linkClassName?: (link: MarkdownLinkInfo) => string | undefined;
   replies?: readonly ThreadComment[];
   /** Replies shown before "Show N earlier replies". Defaults to 2. */
   visibleReplies?: number;
@@ -123,16 +126,20 @@ function CommentHeader({ comment }: { comment: ThreadComment }) {
   </header>;
 }
 
+const LinkClassNameContext = createContext<((link: MarkdownLinkInfo) => string | undefined) | undefined>(undefined);
+
 function CommentBody({ comment }: { comment: ThreadComment }) {
+  const linkClassName = useContext(LinkClassNameContext);
   const { body } = comment;
   if (body === undefined || body === null) return null;
   if (typeof body !== 'string') return <div className="cr-comment-body">{body}</div>;
   return <div className="cr-comment-body">{comment.format === 'text'
     ? <Text size="body" className="cr-comment-plain">{body}</Text>
-    : <MarkdownRenderer maxLines={comment.maxLines} expandLabel={comment.expandLabel} collapseLabel={comment.collapseLabel}>{body}</MarkdownRenderer>}</div>;
+    : <MarkdownRenderer maxLines={comment.maxLines} expandLabel={comment.expandLabel} collapseLabel={comment.collapseLabel} linkClassName={linkClassName}>{body}</MarkdownRenderer>}</div>;
 }
 
 function AskLine({ ask }: { ask: CommentAsk }) {
+  const linkClassName = useContext(LinkClassNameContext);
   const { body } = ask;
   return <div role="group" aria-label={ask.label} id={ask.anchorId} data-comment-id={ask.id} tabIndex={-1} className="cr-comment-ask">
     <div className="cr-comment-ask-line">
@@ -146,7 +153,7 @@ function AskLine({ ask }: { ask: CommentAsk }) {
       {ask.actions !== undefined && ask.actions !== null && <span className="cr-comment-ask-actions">{ask.actions}</span>}
     </div>
     <div className="cr-comment-ask-text">{typeof body === 'string'
-      ? <MarkdownRenderer maxLines={ask.maxLines ?? 2} expandLabel={ask.expandLabel} collapseLabel={ask.collapseLabel}>{body}</MarkdownRenderer>
+      ? <MarkdownRenderer maxLines={ask.maxLines ?? 2} expandLabel={ask.expandLabel} collapseLabel={ask.collapseLabel} linkClassName={linkClassName}>{body}</MarkdownRenderer>
       : body}</div>
   </div>;
 }
@@ -165,7 +172,7 @@ function CommentContent({ comment }: { comment: ThreadComment }) {
 /** A comment in a Card with its replies in a tinted band below, a collapsed summary, and a composer. */
 export function CommentThread({ comment, replies = [], visibleReplies = 2, composer, collapsed: controlledCollapsed, defaultCollapsed = false,
   onCollapsedChange, repliesLabel = 'Replies', showEarlierLabel = hidden => `Show ${hidden} earlier ${hidden === 1 ? 'reply' : 'replies'}`,
-  collapseLabel = 'Collapse', expandLabel = 'Expand', summary = defaultSummary, footer, className, 'aria-label': ariaLabel, ...props }: CommentThreadProps) {
+  collapseLabel = 'Collapse', expandLabel = 'Expand', summary = defaultSummary, footer, linkClassName, className, 'aria-label': ariaLabel, ...props }: CommentThreadProps) {
   const id = useId();
   const [ownCollapsed, setOwnCollapsed] = useState(defaultCollapsed);
   const [showAll, setShowAll] = useState(false);
@@ -194,7 +201,7 @@ export function CommentThread({ comment, replies = [], visibleReplies = 2, compo
 
   const latest = replies.at(-1);
 
-  return <Card {...props} className={['cr-comment-thread', className].filter(Boolean).join(' ')} aria-label={ariaLabel ?? comment.label}>
+  return <LinkClassNameContext.Provider value={linkClassName}><Card {...props} className={['cr-comment-thread', className].filter(Boolean).join(' ')} aria-label={ariaLabel ?? comment.label}>
     <div className="cr-card-region cr-comment-thread-main" data-comment-id={comment.id}>
       <CommentContent comment={comment} />
       {hasComposer && !hasReplies && <div className="cr-comment-thread-composer">{composer}</div>}
@@ -218,5 +225,5 @@ export function CommentThread({ comment, replies = [], visibleReplies = 2, compo
       {hasComposer && <div className="cr-comment-thread-composer">{composer}</div>}
     </section>}
     {footer !== undefined && footer !== null && footer !== false && <footer className="cr-card-region cr-comment-thread-footer">{footer}</footer>}
-  </Card>;
+  </Card></LinkClassNameContext.Provider>;
 }

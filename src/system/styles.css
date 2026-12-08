@@ -302,6 +302,12 @@
     overflow-wrap: anywhere;
   }
   .cr-card > .cr-card-region:empty { display: none; }
+  /* A section that starts or ends with a bleeding List drops its padding there, so the row's hover meets the card's
+     edge or the rule above; the card clips it to its corners. */
+  .cr-card:has(> .cr-card-region .cr-list[data-bleed]) { overflow: clip; }
+  .cr-card > .cr-card-region:has(> .cr-list[data-bleed]:first-child, > .cr-flex > .cr-flex-layout > .cr-list[data-bleed]:first-child) { padding-block-start: 0; }
+  .cr-card > .cr-card-region:has(> .cr-list[data-bleed]:last-child, > .cr-flex > .cr-flex-layout > .cr-list[data-bleed]:last-child,
+    > .cr-flex > .cr-flex-layout > :last-child .cr-list[data-bleed]:last-child) { padding-block-end: 0; }
   .cr-card:not([data-divided='true']) > .cr-card-region:not(:empty) ~ .cr-card-region {
     border-block-start: 1px solid var(--cr-color-border);
   }
@@ -490,6 +496,7 @@
   .cr-agent-card[aria-pressed='true'] :where(.cr-agent-task, .cr-agent-facts) { color: inherit; }
   .cr-agent-facts > span { display: inline-flex; align-items: center; gap: .375rem; }
   .cr-empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .75rem; text-align: center; padding: 3rem 1.5rem; font-family: var(--cr-font-sans); color: var(--cr-color-text); }
+  .cr-empty-state[data-fill] { flex: 1 0 auto; align-self: stretch; }
   .cr-empty-state[data-align='start'] { align-items: flex-start; text-align: start; }
   .cr-empty-state[data-align='end'] { align-items: flex-end; text-align: end; }
   .cr-empty-state > .cr-empty-state-icon { display: grid; place-items: center; inline-size: 58px; block-size: 58px; border-radius: var(--cr-radius-md); background: var(--cr-empty-state-icon-bg, var(--cr-color-success-bg)); margin-block-end: .5rem; }

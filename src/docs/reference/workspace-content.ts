@@ -37,6 +37,7 @@ export const workspaceContentReferences: ComponentReference[] = [{
   nativeProps: 'Native attributes, events, className, style, and the React 19 ref target the outer element.',
   props: [
     { name: 'width', type: "'comfortable' | 'full'", defaultValue: "'comfortable'", description: 'Comfortable centers the content within the shared cap. Full uses all the width allocated to the content area.' },
+    { name: 'fill', type: "boolean | 'grow'", defaultValue: 'false', description: 'Lays the content out as a column as tall as the region, for a page whose parts scroll inside it. true fills the region exactly: give the part that scrolls flex: 1 and min-block-size: 0, such as a conversation between a header and a composer. grow fills at least the region and extends with taller content, such as a board whose lanes reach the bottom of the window. Needs a region with a definite height, such as a WorkspaceLayout in a full-height shell; set it only where the region scrolls on its own.' },
     { name: 'as', type: "'main' | 'section'", defaultValue: "'main'", description: 'Use main for the page landmark or section to embed the layout inside an existing main.' },
     { name: 'children', type: 'ReactNode', description: 'The body of the workspace.' },
   ],

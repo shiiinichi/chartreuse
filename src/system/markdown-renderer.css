@@ -1,5 +1,7 @@
 @layer cr-components {
   .cr-markdown { min-inline-size: 0; color: var(--cr-color-text); font: 400 .875rem/1.85 var(--cr-font-sans); overflow-wrap: break-word; }
+  /* inherit: the surrounding text's color and font, such as a muted description. */
+  .cr-markdown[data-inherit] { color: inherit; font: inherit; }
   .cr-markdown > :first-child { margin-block-start: 0; }
   .cr-markdown > :last-child { margin-block-end: 0; }
   .cr-markdown :is(h1, h2, h3, h4, h5, h6) { margin-block: 1.5em .65em; color: var(--cr-color-text); font-weight: 550; line-height: 1.35; letter-spacing: -.035em; text-wrap: balance; }

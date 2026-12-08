@@ -11,6 +11,18 @@
   .cr-page-panel-body { flex: 1 1 auto; min-inline-size: 0; min-block-size: 0; padding: var(--cr-space-6); overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; }
   .cr-page-panel-footer { display: flex; align-items: center; justify-content: flex-end; flex-shrink: 0; flex-wrap: wrap; gap: var(--cr-space-3); min-inline-size: 0; padding: var(--cr-space-6); border-block-start: 1px solid var(--cr-color-border); border-end-start-radius: calc(var(--cr-radius-md) - 1px); border-end-end-radius: calc(var(--cr-radius-md) - 1px); background: var(--cr-color-subtle); }
   .cr-page-panel-footer[data-sticky] { position: sticky; bottom: 0; z-index: 1; }
+  /* height="content": as tall as the content; the page scrolls, and the sticky footer docks on the scroller's edge. */
+  .cr-page-panel[data-height='content'] { block-size: auto; max-block-size: none; }
+  .cr-page-panel[data-height='content'] > .cr-page-panel-body { overflow: visible; }
+  .cr-page-panel[data-height='content'] > .cr-page-panel-footer[data-sticky] { bottom: calc(-1 * var(--_cr-page-panel-dock-padding, 0px)); }
+  /* Spacing props, in order: the gutter, then each section's own padding. */
+  .cr-page-panel[data-gutter] > :is(.cr-page-panel-header, .cr-page-panel-body, .cr-page-panel-footer) { padding-inline: var(--cr-page-panel-gutter); }
+  .cr-page-panel[data-header-padding] > .cr-page-panel-header { padding-block: var(--cr-page-panel-header-padding); }
+  .cr-page-panel[data-footer-padding] > .cr-page-panel-footer { padding-block: var(--cr-page-panel-footer-padding); }
+  .cr-page-panel[data-body-padding] > .cr-page-panel-body { padding: var(--cr-page-panel-body-padding); }
+  /* headingSize="lg": a page-level title, with the description spanning the header. */
+  .cr-page-panel[data-heading-size='lg'] .cr-page-panel-heading > h2 { font-size: 1.6875rem; font-weight: 650; line-height: 1.3; letter-spacing: -.03em; }
+  .cr-page-panel[data-heading-size='lg'] .cr-page-panel-description { max-inline-size: none; }
   .cr-page-panel:has(> .cr-page-panel-footer[data-sticky]) > .cr-page-panel-body { isolation: isolate; }
   .cr-page-panel:has(> .cr-page-panel-footer[data-stuck]) > .cr-page-panel-body { overscroll-behavior-y: auto; }
   .cr-page-panel-footer-edge { display: none; }

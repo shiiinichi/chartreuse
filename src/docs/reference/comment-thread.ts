@@ -50,6 +50,7 @@ export function CommentExample() {
     { name: 'summary', type: '(count: number, latest: ThreadComment) => ReactNode', defaultValue: '"3 replies · latest from Agent, 5:40 PM"', description: 'Shown at the start of the replies bar while collapsed, in place of "Show N earlier replies".' },
     { name: 'highlighted', type: 'boolean', defaultValue: 'false', description: 'Rings the card in the focus colour, such as a comment opened from a #reference.' },
     { name: 'footer', type: 'ReactNode', description: 'A last region, such as an inline delete confirmation.' },
+    { name: 'linkClassName', type: '(link: MarkdownLinkInfo) => string | undefined', description: 'Adds classes to links in the Markdown bodies and asks, as MarkdownRenderer’s linkClassName does, such as a chip style for links to other comments or cards.' },
     { name: 'footerTone', type: "'neutral' | 'danger'", defaultValue: "'neutral'", description: "Tints the footer; 'danger' suits a delete confirmation." },
   ],
   notes: [

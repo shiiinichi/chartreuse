@@ -269,6 +269,14 @@ export const extendedTokenDocs: ComponentTokenDoc[] = [
   },
   {
     component: 'PagePanel', componentTokens: [], globalTokens: names('color-border radius-md color-surface color-text font-sans space-4 space-6 color-muted space-2 space-3 color-subtle').sort(),
+    runtimeVariables: [
+      ...['gutter', 'header-padding', 'body-padding', 'footer-padding'].map(name => ({
+        name: `--cr-page-panel-${name}`, description: `The ${name.replace('-', ' ')} prop as a CSS value.`,
+        source: { file: systemFile('PagePanel.tsx'), detail: `The root inline style assigns it, with data-${name}, when the prop is set.` },
+        notes: [`page-panel.css reads it only under .cr-page-panel[data-${name}]. Use the prop.`],
+      })),
+      { name: '--_cr-page-panel-dock-padding', description: 'The bottom padding of the scrolling container a content-height panel’s sticky footer docks in.', source: { file: systemFile('PagePanel.tsx'), detail: 'The footer edge observer assigns it on the footer when height is content and the scroller is an element.' }, notes: ['The docked footer’s bottom inset is its negative, so the footer meets the scroller’s edge.'] },
+    ],
     notes: ['No component-owned CSS variables are declared. page-panel.css consumes shared spacing for header/body/footer and the large panel radius; its footer uses the subtle surface.', 'The heading size and description spacing are literals. Navigation, leading content, header actions, and footer actions are slots; their child components have separate token contracts.'],
   },
   {
@@ -299,6 +307,9 @@ export const extendedTokenDocs: ComponentTokenDoc[] = [
   },
   {
     component: 'List', componentTokens: [], globalTokens: names('space-1 space-2 space-3 color-text font-sans color-border color-muted radius-full color-success').sort(),
+    runtimeVariables: [
+      { name: '--cr-list-bleed', description: 'The bleed prop as a CSS length.', source: { file: systemFile('List.tsx'), detail: 'The list inline style assigns it, with data-bleed, for a divided default list.' }, notes: ['list.css uses it as each row’s negative inline margin and its padding. Use the bleed prop.'] },
+    ],
     notes: ['No component-owned custom properties are declared. list.css uses shared spacing for item gaps and divided padding, --cr-color-border for dividers, --cr-color-muted for markers and descriptions, and shared link colors.', 'Item tones color the bullet, number, or icon through the shared data-tone foreground colors (--cr-color-success, --cr-color-info, --cr-color-warning, --cr-color-danger). Text keeps --cr-color-text.', 'Type sizes, the 5px bullet, and marker widths are literal CSS. Trailing Badge or Button content keeps its own component token contract.'],
   },
   {
@@ -432,7 +443,7 @@ export const extendedTokenDocs: ComponentTokenDoc[] = [
   {
     component: 'Stat', componentTokens: statHooks,
     globalTokens: names('color-text font-sans space-2 color-muted space-1 space-3 space-4 color-info color-success color-warning color-danger color-border').sort(),
-    runtimeVariables: [{ name: '--cr-stat-tone-color', description: 'Internal neutral/info/success/warning/danger color selected by the tone prop.', source: { file: systemFile('stat.css'), selector: ".cr-stat[data-tone='neutral']", detail: 'The neutral selector assigns --cr-color-text; additional data-tone=info/success/warning/danger selectors assign their matching shared semantic colors.' }, notes: ['Use tone, or the explicit public --cr-stat-value-color hook for a value-color override.'] }],
+    runtimeVariables: [{ name: '--cr-stat-tone-color', description: 'Internal neutral/info/success/warning/danger color selected by the tone prop.', source: { file: systemFile('stat.css'), selector: ".cr-stat[data-tone='neutral']", detail: 'The neutral selector assigns --cr-color-text; additional data-tone=info/success/warning/danger selectors assign their matching shared semantic colors.' }, notes: ['Use tone, or the explicit public --cr-stat-value-color hook for a value-color override.'] }, { name: '--_cr-stat-tile-accent', description: 'Top edge and value color of a tile: the tone or accent color, or muted for a neutral tile.', source: { file: systemFile('stat.css'), selector: ".cr-stat[data-layout='tile']" }, notes: ['Set by layout, tone, and accent; use --cr-stat-value-color to recolor only the value.'] }, { name: '--_cr-stat-tile-tint', description: 'Fill of a tile: the tone or accent tint, or an 8% muted tint for a neutral tile.', source: { file: systemFile('stat.css'), selector: ".cr-stat[data-layout='tile']" }, notes: ['Set by layout, tone, and accent.'] }],
     notes: ['stat.css explicitly consumes four public styling hooks with fallbacks, so ancestor/Stat-root custom properties can flow into them without a local declaration. The value-color hook is checked before the internal tone-selected color.', 'The rendered Skeleton consumes --cr-color-border for its loading background and owns its literal pulse/reduced-motion behavior in styles.css. Stat’s prefix/suffix sizing and value typography beyond the size hook are literal CSS.'],
   },
   {

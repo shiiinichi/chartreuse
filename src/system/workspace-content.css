@@ -15,4 +15,9 @@
   }
 
   .cr-workspace-content[data-width='full'] > .cr-workspace-content-inner { max-inline-size: none; }
+
+  /* fill: a column as tall as the region; 'grow' lets taller content extend it. */
+  .cr-workspace-content[data-fill] > .cr-workspace-content-inner { display: flex; flex-direction: column; }
+  .cr-workspace-content[data-fill='true'] > .cr-workspace-content-inner { block-size: 100%; }
+  .cr-workspace-content[data-fill='grow'] > .cr-workspace-content-inner { min-block-size: 100%; }
 }

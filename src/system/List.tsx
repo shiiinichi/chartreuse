@@ -64,6 +64,18 @@ export interface ListProps extends ListSizeProps, Omit<HTMLAttributes<HTMLElemen
    * stay between items only. Defaults to false.
    */
   flush?: boolean;
+  /**
+   * With dividers, rows reach this far past the list on both sides, such as the padding of the Card section around it,
+   * so the rules and each linked row's hover run edge to edge. Each row gets the same padding on every side, measured
+   * to the text's cap height and baseline, with trailing content on the title's baseline. A Card section that starts or
+   * ends with the list drops its padding there. Numbers are pixels; strings are CSS lengths.
+   */
+  bleed?: ListLength;
+  /**
+   * How each item's title and trailing content line up. 'start' aligns their tops; 'baseline' puts trailing text, such
+   * as a Badge, on the title's first baseline. Default-variant lists only; bleed rows always use 'baseline'. Defaults to 'start'.
+   */
+  align?: 'start' | 'baseline';
   /** The selected item (controlled). Pass null for none. */
   selectedId?: string | null;
   /** The initially selected item when selectedId is not set. */
@@ -85,7 +97,7 @@ const sizeStyle = ({ minWidth, maxWidth, minHeight, maxHeight }: ListSizeProps):
 };
 
 /** A semantic bulleted or numbered list, or a list of Tree-style rows that can be links, buttons, and a single selection. */
-export function List({ items, ordered = false, marker, start, size = 'md', dividers = false, variant = 'default', flush = false,
+export function List({ items, ordered = false, marker, start, size = 'md', dividers = false, variant = 'default', flush = false, bleed, align = 'start',
   selectedId, defaultSelectedId = null, onSelectionChange, minWidth, maxWidth, minHeight, maxHeight, className, style, ref, ...props }: ListProps) {
   const instance = useId();
   const [internalSelected, setInternalSelected] = useState<string | null>(defaultSelectedId);
@@ -94,7 +106,9 @@ export function List({ items, ordered = false, marker, start, size = 'md', divid
   const markerMode = marker ?? (rows ? 'none' : 'auto');
   const Element = ordered ? 'ol' : 'ul';
   const counterStyle = ordered && start !== undefined && Number.isFinite(start) ? { counterReset: `cr-list ${Math.trunc(start) - 1}` } as CSSProperties : undefined;
-  const listStyle = { ...counterStyle, ...sizeStyle({ minWidth, maxWidth, minHeight, maxHeight }), ...style };
+  const bleeds = !rows && dividers && bleed !== undefined;
+  const bleedStyle = bleeds ? { '--cr-list-bleed': length(bleed) } as CSSProperties : undefined;
+  const listStyle = { ...counterStyle, ...bleedStyle, ...sizeStyle({ minWidth, maxWidth, minHeight, maxHeight }), ...style };
   return <Element
     {...props}
     ref={ref as Ref<HTMLUListElement & HTMLOListElement>}
@@ -109,6 +123,8 @@ export function List({ items, ordered = false, marker, start, size = 'md', divid
     data-dividers={!rows && dividers || undefined}
     data-variant={rows ? variant : undefined}
     data-flush={(rows || dividers) && flush || undefined}
+    data-bleed={bleeds || undefined}
+    data-align={!rows && align === 'baseline' ? 'baseline' : undefined}
     data-max-height={maxHeight !== undefined || undefined}
   >
     {items.map((item, index) => {

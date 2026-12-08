@@ -720,6 +720,7 @@ export function ToastExample() {
       { name: 'action', type: 'ReactNode', description: 'Optional interactive content, such as a Button with a real callback.' },
       { name: 'variant', type: "'default' | 'dashed'", defaultValue: "'default'", description: 'Use dashed for a compact panel with a dashed border, tighter padding, and a smaller heading. Both variants show the icon in the same 58px tile.' },
       { name: 'align', type: "'start' | 'center' | 'end'", defaultValue: "'center'", description: 'Aligns the icon, heading, description, and action in either variant. Start and end follow the writing direction.' },
+      { name: 'fill', type: 'boolean', defaultValue: 'false', description: 'Grows to fill the free space of a flex or grid container, such as an empty conversation between a header and a composer, with its content centred in the space. Without it the empty state is as tall as its content.' },
     ],
     notes: ['Use action for the next step; the component does not create data or navigate by itself.'],
   },

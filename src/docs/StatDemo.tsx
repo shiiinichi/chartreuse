@@ -45,6 +45,14 @@ export function StatDemo() {
         <Card className="stat-demo-card"><Stat label="Items awaiting review" value={9} loading={loading} description="A local loading preview; no request is sent." /></Card>
       </StatGroup></div>
     </Showcase>
+    <Showcase title="Status tiles" description="layout=tile draws a 96px square with the value above the label, a 3px top edge in the tone or accent color, and a matching tint. A neutral tile is muted." code={tileCode}>
+      <ul style={{ display: 'flex', flexWrap: 'wrap', gap: 8, margin: 0, padding: 0, listStyle: 'none' }}>
+        <li><Stat layout="tile" tone="warning" label="In progress" value={1} /></li>
+        <li><Stat layout="tile" accent="cat-3" label="Planning" value={2} /></li>
+        <li><Stat layout="tile" label="To do" value={4} /></li>
+        <li><Stat layout="tile" tone="success" label="Done" value={3} /></li>
+      </ul>
+    </Showcase>
   </ExampleGallery>;
 }
 
@@ -71,3 +79,12 @@ export function StatGroupDemo() {
     </Showcase>
   </ExampleGallery>;
 }
+
+const tileCode = `import { Stat } from '@chartreuse/ui';
+
+<ul style={{ display: 'flex', flexWrap: 'wrap', gap: 8, margin: 0, padding: 0, listStyle: 'none' }}>
+  <li><Stat layout="tile" tone="warning" label="In progress" value={1} /></li>
+  <li><Stat layout="tile" accent="cat-3" label="Planning" value={2} /></li>
+  <li><Stat layout="tile" label="To do" value={4} /></li>
+  <li><Stat layout="tile" tone="success" label="Done" value={3} /></li>
+</ul>`;

@@ -23,6 +23,21 @@ export interface MarkdownRendererProps {
   expandLabel?: string;
   /** Text of the toggle that clamps the content again. Defaults to 'Show less'. */
   collapseLabel?: string;
+  /** Take the surrounding text's color, font size, weight, and line height instead of the 14px body style. Defaults to false. */
+  inherit?: boolean;
+  /**
+   * Classes for a link, from its destination, title, and text, such as a chip style for links to comments. Return
+   * undefined for the default link. Chartreuse still renders the link, with its safe URL and new-tab handling.
+   */
+  linkClassName?: (link: MarkdownLinkInfo) => string | undefined;
+}
+
+/** What linkClassName receives for each link. */
+export interface MarkdownLinkInfo {
+  href: string;
+  title?: string;
+  /** The link's visible text. */
+  text: string;
 }
 
 function nodeText(node: unknown): string {
@@ -240,12 +255,14 @@ function MarkdownCodeBlock({ node, children, ...props }: ComponentPropsWithoutRe
     }} /></div>{body}</div>;
 }
 
-function MarkdownLink({ node: _node, href, children, footnoteLabelId, ...props }: ComponentPropsWithoutRef<'a'> & ExtraProps & { footnoteLabelId: string }) {
+function MarkdownLink({ node, href, children, footnoteLabelId, linkClassName, ...props }: ComponentPropsWithoutRef<'a'> & ExtraProps & { footnoteLabelId: string; linkClassName?: (link: MarkdownLinkInfo) => string | undefined }) {
   // A rejected protocol is displayed as ordinary text, never as an empty link.
   if (!href) return <span className="cr-markdown-unavailable-link">{children}</span>;
   const external = /^(?:https?:)?\/\//i.test(href);
   const describedBy = props['aria-describedby']?.split(' ').map(id => id === 'footnote-label' ? footnoteLabelId : id).join(' ');
-  return <a {...props} href={href} aria-describedby={describedBy} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>{children}</a>;
+  const extra = linkClassName?.({ href, title: props.title, text: nodeText(node) });
+  const className = [props.className, extra].filter(Boolean).join(' ') || undefined;
+  return <a {...props} className={className} href={href} aria-describedby={describedBy} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>{children}</a>;
 }
 
 function markdownText(format: Pick<TextProps, 'size' | 'bold' | 'italic' | 'strikethrough'>) {
@@ -290,7 +307,7 @@ function useOverflow(content: HTMLDivElement | null, maxLines: number | undefine
 }
 
 /** Renders CommonMark and GFM with raw HTML skipped and URL schemes filtered. */
-export function MarkdownRenderer({ children, className, maxLines, expandLabel = 'Show more', collapseLabel = 'Show less' }: MarkdownRendererProps) {
+export function MarkdownRenderer({ children, className, maxLines, expandLabel = 'Show more', collapseLabel = 'Show less', inherit = false, linkClassName }: MarkdownRendererProps) {
   const id = useId();
   const prefix = `cr-markdown-${id.replace(/[^a-zA-Z0-9_-]/g, '')}-`;
   const footnoteLabelId = `${prefix}footnotes`;
@@ -299,7 +316,7 @@ export function MarkdownRenderer({ children, className, maxLines, expandLabel = 
   const [expanded, setExpanded] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   const overflowing = useOverflow(content, clamp, children);
-  const markdown = renderMarkdown(children, className, prefix, footnoteLabelId, clamp ? {
+  const markdown = renderMarkdown(children, className, prefix, footnoteLabelId, { inherit, linkClassName }, clamp ? {
     ref: setContent,
     id: `${prefix}content`,
     'data-clamped': overflowing && !expanded ? '' : undefined,
@@ -326,15 +343,16 @@ export function MarkdownRenderer({ children, className, maxLines, expandLabel = 
 }
 
 function renderMarkdown(children: string, className: string | undefined, prefix: string, footnoteLabelId: string,
+  options: { inherit: boolean; linkClassName?: (link: MarkdownLinkInfo) => string | undefined },
   clampProps?: { ref: (element: HTMLDivElement | null) => void; id: string; style: CSSProperties; onFocus: (event: FocusEvent<HTMLDivElement>) => void; 'data-clamped'?: string }) {
-  return <div {...clampProps} className={['cr-markdown', className].filter(Boolean).join(' ')}><Markdown
+  return <div {...clampProps} className={['cr-markdown', className].filter(Boolean).join(' ')} data-inherit={options.inherit || undefined}><Markdown
     remarkPlugins={[remarkGfm]}
     remarkRehypeOptions={{ clobberPrefix: prefix, footnoteLabelProperties: { className: ['cr-sr-only'] } }}
     skipHtml
     urlTransform={url => defaultUrlTransform(url) || undefined}
     components={{
       ...baseComponents,
-      a: props => <MarkdownLink {...props} footnoteLabelId={footnoteLabelId} />,
+      a: props => <MarkdownLink {...props} footnoteLabelId={footnoteLabelId} linkClassName={options.linkClassName} />,
       h2: ({ node: _node, id: headingId, ...props }) => <Text {...props} size="heading-2" id={headingId === 'footnote-label' ? footnoteLabelId : headingId} />,
     }}
   >{children}</Markdown></div>;

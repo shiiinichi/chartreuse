@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Activity, BookOpen, FolderOpen, LayoutDashboard, Search, Settings } from 'lucide-react';
+import { Activity, BookOpen, FolderOpen, LayoutDashboard, MessagesSquare, Search, Settings } from 'lucide-react';
 import { Breadcrumbs, Button, Card, EmptyState, Progress, Select, Skeleton, Spinner, Switch, Tabs, TextField } from '../system/components';
 import type { EmptyStateProps } from '../system/components';
 import { SegmentedControl } from '../system/SegmentedControl';
@@ -199,6 +199,15 @@ export function EmptyStateScenarios() {
       '    action={<Button onClick={() => setCreated(true)}>Create task</Button>} />;',
       '}',
     )}><div className="core-example-stack core-example-field core-empty-state-stack">{created ? <><Card className="core-example-card"><Text size="heading-3">Review branch settings</Text><Text size="body" style={{ margin: 0 }}>Confirm the target branch before merging.</Text></Card><Button variant="secondary" onClick={() => setCreated(false)}>Reset example</Button></> : <EmptyState icon={FolderOpen} title="No tasks yet" description="Create a task to start tracking work in this workspace." action={<Button onClick={() => setCreated(true)}>Create task</Button>} />}</div></Showcase>
+    <Showcase title="Fill an empty conversation" description="fill grows the empty state into the free space of a flex column, such as a conversation between its header and composer, with its content centred." code={[
+      "import { MessagesSquare } from 'lucide-react';",
+      "import { EmptyState } from '@chartreuse/ui';",
+      '',
+      "<div style={{ display: 'flex', flexDirection: 'column', blockSize: 320 }}>",
+      '  <strong>Thread</strong>',
+      '  <EmptyState variant="dashed" fill icon={MessagesSquare} title="Start a conversation" description="Ask the orchestrator to plan the work." />',
+      '</div>',
+    ].join('\n')}><div style={{ display: 'flex', flexDirection: 'column', gap: 12, blockSize: 320, inlineSize: '100%' }}><Text size="body" bold>Thread</Text><EmptyState variant="dashed" fill icon={MessagesSquare} title="Start a conversation" description="Ask the orchestrator to plan the work." /></div></Showcase>
   </ExampleGallery>;
 }
 

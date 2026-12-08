@@ -1,6 +1,6 @@
 import { useId, useState } from 'react';
 import { BookOpen, Braces, CheckCircle2, CircleAlert, CircleX, FileText, GitBranch, Grid2X2, History, Palette, Ruler, ShieldCheck, Type, Users } from 'lucide-react';
-import { Avatar, Badge, Button, Switch } from '../system/components';
+import { Avatar, Badge, Button, Card, Switch } from '../system/components';
 import { List } from '../system/List';
 import type { ListItem } from '../system/List';
 import { SegmentedControl } from '../system/SegmentedControl';
@@ -226,6 +226,16 @@ export function ListDemo() {
           ]} />
         </div>
       </Showcase>
+      <Showcase title="Edge-to-edge rows in a card" description="bleed runs a divided list's rows and their hover from one edge of the Card to the other. Each row pads itself by the same 16px, measured to its text, and the card section drops its padding where the list starts and ends." code={bleedCode}>
+        <div style={{ inlineSize: 'min(100%, 28rem)' }}>
+          <Card header={<Text size="heading-3">Checks</Text>}>
+            <List aria-label="Checks needing attention" marker="none" dividers bleed="var(--cr-space-4)" items={[
+              { id: 'lint', title: 'lint', description: 'Mock CI', trailing: <Badge variant="ghost" tone="danger">Failure</Badge>, href: '#lint' },
+              { id: 'test', title: 'unit tests', description: 'Mock CI', trailing: <Badge variant="ghost" tone="warning">Running</Badge>, href: '#test' },
+            ]} />
+          </Card>
+        </div>
+      </Showcase>
       <Showcase title="Sidebar navigation" description="Grouped lists of icon links with a trailing tag inside a nav landmark. Example styles add hover and current-page row highlights like the documentation sidebar." code={navigationCode}>
         <nav aria-label="Documentation example" className="list-demo-nav">
           {navigationGroups.map(group => <section key={group.id}>
@@ -252,3 +262,12 @@ import { List } from '@chartreuse/ui';
     { id: 'b', icon: ShieldCheck, tone: 'success', title: 'Handlers never write to another thread.' },
   ]} />
 </div>`;
+
+const bleedCode = `import { Badge, Card, List, Text } from '@chartreuse/ui';
+
+<Card header={<Text size="heading-3">Checks</Text>}>
+  <List aria-label="Checks needing attention" marker="none" dividers bleed="var(--cr-space-4)" items={[
+    { id: 'lint', title: 'lint', description: 'Mock CI', trailing: <Badge variant="ghost" tone="danger">Failure</Badge>, href: '#lint' },
+    { id: 'test', title: 'unit tests', description: 'Mock CI', trailing: <Badge variant="ghost" tone="warning">Running</Badge>, href: '#test' },
+  ]} />
+</Card>`;

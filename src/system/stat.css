@@ -18,5 +18,13 @@
   .cr-stat[data-tone='success'] { --cr-stat-tone-color: var(--cr-color-success); }
   .cr-stat[data-tone='warning'] { --cr-stat-tone-color: var(--cr-color-warning); }
   .cr-stat[data-tone='danger'] { --cr-stat-tone-color: var(--cr-color-danger); }
+  .cr-stat[data-accent] { --cr-stat-tone-color: var(--tone-fg); }
+  /* layout="tile": a 96px square, value above label, with a 3px top edge in the tone or accent color over its tint.
+     A neutral tile uses the muted color and an 8% muted tint. */
+  .cr-stat[data-layout='tile'] { --_cr-stat-tile-accent: var(--cr-color-muted); --_cr-stat-tile-tint: color-mix(in srgb, var(--cr-color-muted) 8%, var(--cr-color-surface)); inline-size: 6rem; block-size: 6rem; border: 1px solid var(--cr-color-border); border-block-start: 3px solid var(--_cr-stat-tile-accent); border-radius: var(--cr-radius-md); background: var(--_cr-stat-tile-tint); box-shadow: var(--cr-shadow-sm); }
+  .cr-stat[data-layout='tile']:is([data-tone='info'], [data-tone='success'], [data-tone='warning'], [data-tone='danger'], [data-accent]) { --_cr-stat-tile-accent: var(--tone-fg); --_cr-stat-tile-tint: var(--tone-bg); }
+  .cr-stat[data-layout='tile'] > .cr-stat-content { box-sizing: border-box; flex-direction: column-reverse; justify-content: space-between; block-size: 100%; padding: var(--cr-space-3); }
+  .cr-stat[data-layout='tile'] .cr-stat-label { color: var(--cr-stat-label-color, var(--cr-color-text)); font-size: .75rem; font-weight: 600; }
+  .cr-stat[data-layout='tile'] .cr-stat-value { color: var(--cr-stat-value-color, var(--_cr-stat-tile-accent)); font-size: var(--cr-stat-value-size, 1.75rem); line-height: 1; }
   @media (forced-colors: active) { .cr-stat-value { color: CanvasText; } }
 }
