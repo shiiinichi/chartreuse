@@ -202,6 +202,16 @@ function GettingStarted({ navigate }: { navigate: Navigate }) {
 
 const releases = [
   {
+    version: '1.32.0',
+    date: '2026-12-08',
+    title: 'Compact Button and ButtonSelect padding',
+    summary: 'Button and ButtonSelect accept an opt-in compact prop that trims 4px from each side of the inline padding. Existing buttons are unchanged.',
+    changes: [
+      'compact sets the inline padding to 8px, 12px, and 16px at sm, md, and lg instead of 12px, 16px, and 20px. Height, gap, font size, and icon size stay the same.',
+      'ButtonSelect passes compact to its trigger, for an icon, label, and chevron picker in a dense row such as a MessageComposer footer. IconButton, SplitButton, and Menu do not take it, and the link variant keeps no padding.',
+    ],
+  },
+  {
     version: '1.31.0',
     date: '2026-12-08',
     title: 'Chip for code, file, and folder references',
