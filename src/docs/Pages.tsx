@@ -202,6 +202,17 @@ function GettingStarted({ navigate }: { navigate: Navigate }) {
 
 const releases = [
   {
+    version: '1.37.0',
+    date: '2026-12-09',
+    title: 'Radio',
+    summary: 'Radio is a native radio with a label and an optional hint, for one of several exclusive choices that each need a line of explanation, such as options a person reads before choosing.',
+    changes: [
+      'Radio matches Checkbox: a 16px circle in the active colour, 10px from a .75rem label with a muted hint, and hideLabel. Give the radios of one choice the same name inside a Fieldset.',
+      'The circle never shrinks beside a long label, even in a flex row, and sits on the label’s first line however far the hint wraps; a single-line radio lines up with a Checkbox.',
+      'The label alone names each radio and the hint describes it, so a screen reader reads the hint once.',
+    ],
+  },
+  {
     version: '1.36.0',
     date: '2026-12-08',
     title: 'Nested activity groups',
