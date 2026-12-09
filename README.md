@@ -195,7 +195,7 @@ GitHub manages the repository and npm package visibility separately. Review what
 
 The library exports 71 components. [Latest GitHub release](https://github.com/shiiinichi/chartreuse/releases/latest) · [Release history](https://shiiinichi.github.io/chartreuse/#changelog)
 
-ActivityItem, AgentActivity, AgentCard, Alert, Autocomplete, Avatar, AvatarGroup, Badge, Blockquote, BrandMark, Breadcrumbs, Button, ButtonSelect, CalloutBanner, Card, Checkbox, Chip, ChipGroup, CommentThread, Conversation, Dialog, Disclosure, Divider, Drawer, EmptyState, Fieldset, FilePicker, Flex, Form, FormLayout, Grid, GridItem, GridSpacer, IconButton, List, MarkdownRenderer, Masonry, MasonryItem, MasonrySpacer, Menu, MessageComposer, Navbar, NavbarItem, NavbarItemGroup, NumberInput, PagePanel, Pagination, PathSelector, Progress, RunStatus, SegmentedControl, SegmentedProgress, Select, Sidebar, Skeleton, Slider, Spinner, SplitButton, Stat, StatGroup, Steps, Swimlane, SwimlaneGroup, Switch, Table, Tabs, TaskCard, Text, TextArea, TextField, Timeline, ToastProvider, ToggleChip, Tooltip, Tree, WorkspaceContent, and WorkspaceLayout. `useToast` is the notification hook.
+ActivityItem, AgentActivity, AgentCard, Alert, Autocomplete, Avatar, AvatarGroup, Badge, Blockquote, BrandMark, Breadcrumbs, Button, ButtonSelect, CalloutBanner, Card, Checkbox, Chip, ChipGroup, CommentThread, Conversation, Dialog, Disclosure, Divider, Drawer, EmptyState, Fieldset, FilePicker, Flex, Form, FormLayout, Grid, GridItem, GridSpacer, IconButton, List, MarkdownRenderer, Masonry, MasonryItem, MasonrySpacer, Menu, MessageComposer, Navbar, NavbarItem, NavbarItemGroup, NumberInput, PagePanel, Pagination, PathSelector, Progress, Radio, RunStatus, SegmentedControl, SegmentedProgress, Select, Sidebar, Skeleton, Slider, Spinner, SplitButton, Stat, StatGroup, Steps, Swimlane, SwimlaneGroup, Switch, Table, Tabs, TaskCard, Text, TextArea, TextField, Timeline, ToastProvider, ToggleChip, Tooltip, Tree, WorkspaceContent, and WorkspaceLayout. `useToast` is the notification hook.
 
 The gallery groups related components and includes workspace, task-board, and agent-monitor examples. Task and agent data is local to the documentation. The task board shares search, task creation, and status changes between the Board and paginated List views.
 
@@ -231,7 +231,9 @@ Set `inset` on `Tabs` to give the tab list and the panels a shared inline gutter
 
 `TextField`, `TextArea`, `Select`, `Slider`, and `SegmentedControl` accept `hideLabel`. It hides the label visually but keeps it as the control's accessible name. Keep nearby context, such as a heading, that shows what the field is for; a placeholder alone is not a label.
 
-`Checkbox` and `Switch` accept `hideLabel` too, for a control that stands alone in a row, such as a checklist editor or a Disclosure's `trailing` slot. The label and hint stay its accessible name and description.
+`Radio` is a native radio with a label and an optional hint, like `Checkbox`, for one of several exclusive choices: give the radios of a choice the same `name` inside a `Fieldset`. Its 16px circle never shrinks beside a long label and stays on the label's first line when the hint wraps.
+
+`Checkbox`, `Radio` and `Switch` accept `hideLabel` too, for a control that stands alone in a row, such as a checklist editor or a Disclosure's `trailing` slot. The label and hint stay its accessible name and description.
 
 Set `collapsible` on a `TextField` with an `icon`, such as a toolbar search, to show it as a square icon control while it is empty and unfocused. It expands to the free space in a flex row, or the full width of a block container, on focus; it stays open while it has a value and collapses on blur or on Escape while empty. The label is always visually hidden. [TextField examples](https://shiiinichi.github.io/chartreuse/#components/text-field)
 

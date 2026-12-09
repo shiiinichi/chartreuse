@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import {
-  Badge, Button, ButtonSelect, Checkbox, Disclosure, List, Navbar, NavbarItem, NavbarItemGroup, SplitButton, Switch, Tabs,
+  Badge, Button, ButtonSelect, Checkbox, Disclosure, List, Navbar, NavbarItem, NavbarItemGroup, Radio, SplitButton, Switch, Tabs,
 } from '@chartreuse/ui';
 
 const h = React.createElement;
@@ -65,18 +65,18 @@ test('List flush drops the end padding of divided default lists', () => {
   assert.match(prop('List', 'flush').description, /With dividers/);
 });
 
-test('Badge wrap and ghost flush, Button wrap, and hidden Checkbox and Switch labels', () => {
+test('Badge wrap and ghost flush, Button wrap, and hidden Checkbox, Radio and Switch labels', () => {
   assert.match(renderToStaticMarkup(h(Badge, { wrap: true }, 'Waiting')), /data-wrap="true"/);
   assert.match(renderToStaticMarkup(h(Badge, { variant: 'ghost', flush: true }, 'Working')), /data-flush="true"/);
   assert.doesNotMatch(renderToStaticMarkup(h(Badge, { flush: true }, 'Soft')), /data-flush/, 'soft badges keep their padding');
   assert.match(renderToStaticMarkup(h(Button, { variant: 'link', wrap: true }, 'A long title')), /data-wrap="true"/);
   assert.doesNotMatch(renderToStaticMarkup(h(Button, null, 'Save')), /data-wrap/);
-  for (const Control of [Checkbox, Switch]) {
+  for (const Control of [Checkbox, Radio, Switch]) {
     const markup = renderToStaticMarkup(h(Control, { label: 'Complete item 1', hideLabel: true }));
     assert.match(markup, /<label[^>]*data-hide-label="true"/);
     assert.match(markup, /Complete item 1/, 'the label text stays in the DOM as the accessible name');
   }
-  for (const [component, name] of [['Badge', 'wrap'], ['Badge', 'flush'], ['Button', 'wrap'], ['Checkbox', 'hideLabel'], ['Switch', 'hideLabel']]) {
+  for (const [component, name] of [['Badge', 'wrap'], ['Badge', 'flush'], ['Button', 'wrap'], ['Checkbox', 'hideLabel'], ['Radio', 'hideLabel'], ['Switch', 'hideLabel']]) {
     assert.equal(prop(component, name).defaultValue, 'false');
   }
 });

@@ -121,6 +121,15 @@ export function Checkbox({ label, hint, hideLabel = false, className, id: suppli
   return <label htmlFor={id} className={cx('cr-checkbox', className)} data-hide-label={hideLabel || undefined}><input {...props} type="checkbox" id={id} aria-describedby={hint ? `${id}-hint` : undefined} /><span>{label}{hint && <Text size="small" id={`${id}-hint`}>{hint}</Text>}</span></label>;
 }
 
+export type RadioProps = CheckboxProps;
+/** A native radio for one of several exclusive choices; give every radio of a choice the same name. Its label
+ * alone names it and the hint describes it, so a screen reader does not read the hint twice. */
+export function Radio({ label, hint, hideLabel = false, className, id: suppliedId, ...props }: RadioProps) {
+  const generatedId = useId();
+  const id = suppliedId || generatedId;
+  return <label htmlFor={id} className={cx('cr-radio', className)} data-hide-label={hideLabel || undefined}><input {...props} type="radio" id={id} aria-labelledby={`${id}-label`} aria-describedby={hint ? `${id}-hint` : undefined} /><span><span id={`${id}-label`}>{label}</span>{hint && <Text size="small" id={`${id}-hint`}>{hint}</Text>}</span></label>;
+}
+
 export function Switch({ label, hint, hideLabel = false, className, id: suppliedId, ...props }: CheckboxProps) {
   const generatedId = useId();
   const id = suppliedId || generatedId;

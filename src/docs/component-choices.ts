@@ -24,12 +24,13 @@ export const componentChoices: readonly ComponentChoice[] = [
     ],
   },
   {
-    label: 'Select vs Autocomplete vs ButtonSelect vs SegmentedControl',
+    label: 'Select vs Autocomplete vs ButtonSelect vs SegmentedControl vs Radio',
     options: [
       { name: 'Select', reason: 'Use Select for a labeled native select in a form; single choices use the shared option popup, and multiple or a size greater than one gives an inline native listbox.' },
       { name: 'Autocomplete', reason: 'Use Autocomplete when people type to search the options before selecting one value.' },
       { name: 'ButtonSelect', reason: 'Use ButtonSelect for a Button that opens an anchored option picker or custom popover content; it has no label, hint, or error props.' },
       { name: 'SegmentedControl', reason: 'Use SegmentedControl for a small set of mutually exclusive choices that stay visible as a native radio group.' },
+      { name: 'Radio', reason: 'Use Radio when exclusive choices need longer labels or a hint each, which a segmented control or a dropdown option cannot show.' },
     ],
   },
   {
@@ -107,10 +108,11 @@ export const componentChoices: readonly ComponentChoice[] = [
     ],
   },
   {
-    label: 'Switch vs Checkbox',
+    label: 'Switch vs Checkbox vs Radio',
     options: [
       { name: 'Switch', reason: 'Use Switch for a setting with on and off states, drawn as a switch track over a native checkbox.' },
       { name: 'Checkbox', reason: 'Use Checkbox for an independent choice with a text label, often one of several related options in a Fieldset; it has no indeterminate prop, so set indeterminate on the input through the forwarded ref.' },
+      { name: 'Radio', reason: 'Use Radio for one of several exclusive choices that each need a label and a hint, such as options a person reads before choosing; give the radios one name inside a Fieldset.' },
     ],
   },
   {

@@ -173,6 +173,10 @@ export const coreTokenDocs: ComponentTokenDoc[] = [
     notes: ['Consumption: styles.css .cr-checkbox typography and its native input accent-color.', 'The checkbox and hint inherit the component text color. Hint type size, checkbox dimensions, and coarse-pointer hit-area minimum are literal CSS, not spacing/size tokens.'],
   },
   {
+    component: 'Radio', componentTokens: [], globalTokens: globals('font-sans', 'color-text', 'color-active'),
+    notes: ['Consumption: styles.css .cr-radio typography and its native input accent-color, like Checkbox.', 'The circle sits on the label’s first line: its top margin is half the 1.5 line height of the .75rem label minus half the 16px circle. Circle size, hint type size, and the coarse-pointer hit-area minimum are literal CSS, not spacing/size tokens.'],
+  },
+  {
     component: 'Switch', componentTokens: [], globalTokens: globals('font-sans', 'color-text', 'color-muted', 'paper', 'color-active', 'color-on-active', 'color-active-border', 'radius-full', 'duration-fast'),
     notes: ['The checked track uses the active fill and border. The unchecked thumb uses --cr-paper and the checked thumb uses --cr-color-on-active.', 'Track/thumb dimensions and travel distance are literal CSS. --cr-duration-fast controls thumb transition. Reduced-motion disables it without changing the token.'],
   },

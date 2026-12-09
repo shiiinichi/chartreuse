@@ -87,6 +87,7 @@ function ComponentPlaygroundContent({ name }: { name: string }) {
     case 'TextArea':
     case 'Select':
     case 'Checkbox':
+    case 'Radio':
     case 'Switch':
     case 'Autocomplete':
     case 'FilePicker':

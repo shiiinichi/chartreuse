@@ -321,7 +321,7 @@ test('foundation guide claims match the library CSS', () => {
   const coarse = styles.match(/@media \(pointer: coarse\) \{([^@]*?)\n  \}/)[1];
   assert.match(coarse, /\.cr-button, \.cr-input, \.cr-tab-list > button \{ min-block-size: 44px; \}/);
   assert.match(coarse, /\.cr-icon-button \{ min-inline-size: 44px; \}/);
-  assert.match(coarse, /\.cr-checkbox, \.cr-switch \{ min-block-size: 44px; \}/);
+  assert.match(coarse, /\.cr-checkbox, \.cr-switch, \.cr-radio \{ min-block-size: 44px; \}/);
   assert.doesNotMatch(coarse, /data-size='sm'/);
   assert.match(css, /pointer: coarse\) \{ \.cr-segmented-label, \.cr-segmented-control\[data-size='sm'\] \.cr-segmented-label \{ min-block-size: 44px;/);
   assert.match(css, /pointer: coarse\) \{\s+\.cr-pagination-controls > \.cr-button\[data-size='sm'\] \{\s+min-inline-size: 44px;\s+min-block-size: 44px;/);
@@ -446,7 +446,7 @@ test('the choosing guide and info seeAlso share one decision table', () => {
   assert.deepEqual(guide.choices, componentChoices);
   assert.equal(guide.notes.length, componentChoices.length);
   for (const set of [['Dialog', 'Drawer', 'Sidebar', 'Navbar'], ['Select', 'Autocomplete', 'ButtonSelect', 'SegmentedControl'], ['PathSelector', 'FilePicker'],
-    ['Alert', 'CalloutBanner', 'ToastProvider', 'EmptyState'], ['Grid', 'Flex', 'Masonry'], ['Progress', 'Spinner', 'Skeleton'], ['Switch', 'Checkbox'],
+    ['Alert', 'CalloutBanner', 'ToastProvider', 'EmptyState'], ['Grid', 'Flex', 'Masonry'], ['Progress', 'Spinner', 'Skeleton'], ['Switch', 'Checkbox', 'Radio'], ['SegmentedControl', 'Radio'],
     ['Tabs', 'SegmentedControl', 'Navbar'], ['Card', 'TaskCard', 'AgentCard'], ['Stat', 'StatGroup'], ['Timeline', 'Steps', 'ActivityItem'],
     ['TextField', 'TextArea', 'NumberInput', 'Slider'], ['Navbar', 'NavbarItem', 'Breadcrumbs', 'Pagination', 'Tabs'], ['Form', 'FormLayout', 'Fieldset', 'Grid'],
     ['Tooltip', 'Disclosure', 'ButtonSelect'], ['Button', 'ButtonSelect', 'SplitButton', 'Menu'], ['Conversation', 'CommentThread'], ['Timeline', 'ActivityItem', 'Conversation', 'AgentActivity'], ['Text', 'Blockquote', 'MarkdownRenderer'],

@@ -32,6 +32,7 @@ export const componentSidebarIcons: Record<string, LucideIcon> = {
   CalloutBanner: componentIcon('CalloutBanner', <><rect x="2" y="5" width="20" height="14" rx="2" /><path d="M6 5v14M10 10h8m-8 4h6" /></>),
   Card: componentIcon('Card', <><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 8h18M7 12h10M7 16h6" /></>),
   Checkbox: componentIcon('Checkbox', <><rect x="3" y="3" width="18" height="18" rx="3" /><path d="m7 12 3 3 7-7" /></>),
+  Radio: componentIcon('Radio', <><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none" /></>),
   CommentThread: componentIcon('CommentThread', <><rect x="3" y="3" width="18" height="18" rx="3" /><path d="M7 8h10M3 12h18M8 15v3M11 16h6" /></>),
   RunStatus: componentIcon('RunStatus', <><rect x="2" y="6" width="20" height="12" rx="3" /><path d="M6 10a2 2 0 1 0 2 2M11 12h5" /><rect x="17.5" y="10.5" width="3" height="3" /></>),
   Menu: componentIcon('Menu', <><circle cx="5" cy="12" r="1" /><circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /></>),

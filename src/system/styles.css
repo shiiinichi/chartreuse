@@ -95,7 +95,7 @@
 @layer cr-components {
   :where(.cr-button, .cr-input, .cr-tab-list button, .cr-dialog, .cr-task-button, .cr-agent-card) { font-family: var(--cr-font-sans); font-size: .8125rem; color: var(--cr-color-text); }
   :where(
-    [class^='cr-'], [class*=' cr-'], .cr-switch input, .cr-checkbox input, .cr-tab-list button,
+    [class^='cr-'], [class*=' cr-'], .cr-switch input, .cr-checkbox input, .cr-radio input, .cr-tab-list button,
     .cr-tabs > [role='tabpanel'], .cr-dialog-pane-switcher button, .cr-dialog a, .cr-breadcrumbs a, .cr-navbar a,
     .cr-autocomplete-actions button, .cr-markdown :is(a, pre), .cr-agent-activity :is(summary, pre),
     .cr-agent-activity-list-footer a, :is(.cr-blockquote, .cr-activity-item) a
@@ -225,17 +225,23 @@
   .cr-field-error > svg { display: block; flex-shrink: 0; translate: 0 calc((12px - 1cap) / 2 - .02em); }
   .cr-field-error > span { min-inline-size: 0; overflow-wrap: anywhere; }
   :where(.cr-checkbox, .cr-switch) { display: inline-flex; align-items: center; gap: .625rem; min-block-size: 28px; cursor: pointer; color: var(--cr-color-text); font: 450 .75rem/1.5 var(--cr-font-sans); }
-  :where(.cr-checkbox, .cr-switch) small { display: block; margin-block-start: .125rem; color: var(--cr-color-muted); font-size: .6875rem; }
+  :where(.cr-checkbox, .cr-switch, .cr-radio) small { display: block; margin-block-start: .125rem; color: var(--cr-color-muted); font-size: .6875rem; }
   .cr-checkbox input { inline-size: 16px; block-size: 16px; margin: 0; accent-color: var(--cr-color-active); flex-shrink: 0; }
+  /* Radio matches Checkbox, but its circle sits on the label's first line, so a hint that wraps over several lines
+     leaves it beside the label; a single line still centres in the row. */
+  :where(.cr-radio) { display: inline-grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; align-content: center; column-gap: .625rem; min-block-size: 28px; cursor: pointer; color: var(--cr-color-text); font: 450 .75rem/1.5 var(--cr-font-sans); }
+  .cr-radio input { inline-size: 16px; block-size: 16px; margin: calc(.75rem * 1.5 / 2 - 8px) 0 0; accent-color: var(--cr-color-active); }
   .cr-switch { position: relative; }
   .cr-switch input { position: absolute; inline-size: 1px; block-size: 1px; clip-path: inset(50%); padding: 0; border: 0; }
   .cr-switch-track { display: flex; align-items: center; inline-size: 32px; block-size: 19px; padding: 2px; box-sizing: border-box; background: var(--cr-color-muted); border: 1px solid var(--cr-color-muted); border-radius: var(--cr-radius-full); flex-shrink: 0; }
   .cr-switch-track > span { inline-size: 13px; block-size: 13px; background: var(--cr-paper); border-radius: 50%; transition: translate var(--cr-duration-fast); }
   .cr-switch input:checked + .cr-switch-track { background: var(--cr-color-active); border-color: var(--cr-color-active-border); }
   .cr-switch input:checked + .cr-switch-track > span { translate: 13px 0; background: var(--cr-color-on-active); }
-  :where(.cr-switch, .cr-checkbox):has(input:disabled) { opacity: .5; cursor: not-allowed; }
+  :where(.cr-switch, .cr-checkbox, .cr-radio):has(input:disabled) { opacity: .5; cursor: not-allowed; }
   /* hideLabel: the label and hint stay the accessible name and description but take no space. */
-  :is(.cr-switch, .cr-checkbox)[data-hide-label] > span:last-child { position: absolute; inline-size: 1px; block-size: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+  /* A hidden label leaves the radio's grid one column, with no gap beside the circle. */
+  :where(.cr-radio)[data-hide-label] { grid-template-columns: auto; column-gap: 0; }
+  :is(.cr-switch, .cr-checkbox, .cr-radio)[data-hide-label] > span:last-child { position: absolute; inline-size: 1px; block-size: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
   .cr-avatar { display: inline-flex; align-items: center; justify-content: center; inline-size: 32px; block-size: 32px; border: 2px solid var(--cr-color-surface); box-sizing: border-box; border-radius: 50%; background: #deebce; color: #355c41; font: 600 .625rem/1 var(--cr-font-sans); flex-shrink: 0; }
   .cr-avatar[data-color='peach'] { background: #efdcc8; color: #795333; }
   .cr-avatar[data-color='blue'] { background: #dae5f0; color: #43627f; }
@@ -526,7 +532,7 @@
     .cr-icon-button { min-inline-size: 44px; }
     /* Coarse pointers raise md inputs to 44px (sm and lg keep their own heights), so a collapsed md field widens to stay square. */
     .cr-field[data-collapsible]:has(> [data-cr-input-size='md']) { --cr-collapsed-size: 44px; }
-    .cr-checkbox, .cr-switch { min-block-size: 44px; }
+    .cr-checkbox, .cr-switch, .cr-radio { min-block-size: 44px; }
     .cr-input, [data-cr-input-size] > .cr-input { font-size: 1rem; }
     [data-cr-input-size='sm'] > .cr-input { padding-block: .125rem; }
   }

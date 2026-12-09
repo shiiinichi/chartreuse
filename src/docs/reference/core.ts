@@ -289,6 +289,33 @@ export const coreReferences: ComponentReference[] = [
       'Space toggles the focused native checkbox. This component does not expose an indeterminate prop.'],
   },
   {
+    name: 'Radio',
+    slug: 'radio',
+    summary: 'A native radio with an associated text label and optional hint, for one of several exclusive choices.',
+    importCode: "import { Radio } from '@chartreuse/ui';",
+    usageCode: `<Radio name="reviewDepth" value="full" label="Full review"
+  hint="Run the checks again before approving." />`,
+    nativeElement: 'input[type="radio"]',
+    nativeProps: "Extends ComponentPropsWithRef<'input'> except type, which is fixed to radio. Native name, value, checked/defaultChecked, disabled, required, events, and ref are forwarded. The component derives aria-describedby from hint; className styles the wrapping label.",
+    props: [
+      { name: 'label', type: 'string', required: true, description: 'The visible, clickable label associated with the radio.' },
+      { name: 'hint', type: 'string', description: 'Optional supporting text under the label, linked with aria-describedby. It may wrap over several lines; the circle stays beside the label’s first line.' },
+      { name: 'hideLabel', type: 'boolean', defaultValue: 'false', description: 'Visually hides the label and hint, which stay the radio’s accessible name and description, so the circle stands alone, such as in a table row. The circle keeps its size and the label takes no space.' },
+      { name: 'name', type: 'string', description: 'The group name. Radios with the same name form one exclusive choice and submit the checked value.' },
+      { name: 'value', type: 'string', description: 'The value FormData holds for the group when this radio is checked.' },
+      { name: 'checked', type: 'boolean', description: 'Controls the checked state; pair with onChange.' },
+      { name: 'defaultChecked', type: 'boolean', description: 'The initial checked state for uncontrolled usage.' },
+      { name: 'onChange', type: '(event: ChangeEvent<HTMLInputElement>) => void', description: 'The native change callback, fired on the radio that becomes checked.' },
+      { name: 'id', type: 'string', defaultValue: 'Generated with useId()', description: 'A custom radio ID used by its label.' },
+      { name: 'className', type: 'string', description: 'Additional classes on the wrapping label.' },
+    ],
+    notes: [
+      "Put the radios of one choice inside a Fieldset whose legend names the choice, and give them the same name. Arrange each whole control in a GridItem, such as Grid columns={1} gap={3}.",
+      'The 16px circle matches Checkbox and never shrinks beside a long label. It sits on the label’s first line; a single-line label centres in the 28px row like Checkbox.',
+      'The label text alone is the radio’s accessible name and the hint its description, so the hint is read once.',
+      'Arrow keys move the checked state within the group, as with any native radio group; Tab enters the group at the checked radio.'],
+  },
+  {
     name: 'Switch',
     slug: 'switch',
     summary: 'A switch-style native checkbox for a setting with on and off states.',

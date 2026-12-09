@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Checkbox, Select, Switch, TextField } from '../../system/components';
+import { Button, Checkbox, Radio, Select, Switch, TextField } from '../../system/components';
 import { Fieldset } from '../../system/Fieldset';
 import { Grid, GridItem } from '../../system/Grid';
 import { ExampleGallery, FormActions, FormScenario, ScenarioForm, formCode } from './shared';
@@ -214,6 +214,76 @@ function CheckboxForm() {
       <Text size="body" className="form-scenario-feedback" role="status">{saved === null ? 'No preferences saved yet.' : 'Saved: ' + (saved.join(', ') || 'none')}</Text>
     </ScenarioForm>
   </FormScenario>;
+}
+
+function RadioForm() {
+  const [saved, setSaved] = useState<string | null>(null);
+  return <FormScenario title="Radio group in a native form" description="Give the radios of one choice the same name in a Fieldset. FormData holds the checked value. Each circle stays on its label's first line, however far the hint wraps." wide span="full"
+    code={formCode("Button, Fieldset, Grid, GridItem, Radio, Text", `export function ReviewDepthExample() {
+  const [saved, setSaved] = useState<string | null>(null);
+  return <form onReset={() => setSaved(null)} onSubmit={event => {
+    event.preventDefault();
+    setSaved(String(new FormData(event.currentTarget).get('reviewDepth') ?? ''));
+  }}>
+    <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+      <Fieldset legend="Review depth">
+        <Grid columns={1} gap={3}>
+          <GridItem>
+            <Radio label="Quick pass" name="reviewDepth" value="quick" defaultChecked
+              hint="Read the diff and the checks that ran." />
+          </GridItem>
+          <GridItem>
+            <Radio label="Full review" name="reviewDepth" value="full"
+              hint="Read the diff, run the checks again, and compare the behavior with the task's acceptance criteria before approving." />
+          </GridItem>
+        </Grid>
+      </Fieldset>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
+        <Button type="submit">Save review depth</Button>
+        <Button type="reset" variant="secondary">Reset review depth</Button>
+      </div>
+      <Text size="body" role="status" style={{ margin: 0 }}>{saved === null ? 'No depth saved yet.' : 'Saved: ' + saved}</Text>
+    </div>
+  </form>;
+}`, 'useState')}>
+    <ScenarioForm className="form-scenario-form" aria-label="Review depth example" onReset={() => setSaved(null)} onSubmit={event => { event.preventDefault(); setSaved(String(new FormData(event.currentTarget).get('reviewDepth') ?? '')); }}>
+      <Fieldset legend="Review depth"><Grid columns={1} gap={3}><GridItem><Radio label="Quick pass" name="reviewDepth" value="quick" defaultChecked hint="Read the diff and the checks that ran." /></GridItem><GridItem><Radio label="Full review" name="reviewDepth" value="full" hint="Read the diff, run the checks again, and compare the behavior with the task's acceptance criteria before approving." /></GridItem></Grid></Fieldset>
+      <FormActions><Button type="submit">Save review depth</Button><Button type="reset" variant="secondary">Reset review depth</Button></FormActions>
+      <Text size="body" className="form-scenario-feedback" role="status">{saved === null ? 'No depth saved yet.' : 'Saved: ' + saved}</Text>
+    </ScenarioForm>
+  </FormScenario>;
+}
+
+function ControlledRadio() {
+  const [target, setTarget] = useState('new');
+  return <FormScenario title="Controlled radios" description="Store the chosen value in React; each radio is checked when its value matches."
+    code={formCode("Grid, GridItem, Radio, Text", `export function TargetExample() {
+  const [target, setTarget] = useState('new');
+  return <Grid columns={1} gap={3}>
+    {[['new', 'Create a new card'], ['current', 'Add to the current card']].map(([value, label]) =>
+      <GridItem key={value}>
+        <Radio label={label} name="target" value={value} checked={target === value}
+          onChange={() => setTarget(value)} />
+      </GridItem>)}
+    <Text size="body" style={{ margin: 0 }}>Chosen: {target}</Text>
+  </Grid>;
+}`, 'useState')}>
+    <Grid columns={1} gap={3}>{[['new', 'Create a new card'], ['current', 'Add to the current card']].map(([value, label]) => <GridItem key={value}><Radio label={label} name="target" value={value} checked={target === value} onChange={() => setTarget(value)} /></GridItem>)}<Text size="body" className="form-scenario-feedback">Chosen: {target}</Text></Grid>
+  </FormScenario>;
+}
+
+export function RadioScenarios() {
+  return <ExampleGallery className="form-scenarios" maxColumns={3}>
+    <ControlledRadio />
+    <FormScenario title="Disabled radio" description="A disabled radio keeps its label and hint but cannot be chosen."
+      code={formCode('Grid, GridItem, Radio', `<Grid columns={1} gap={3}>
+  <GridItem><Radio label="Local workspace" name="host" value="local" defaultChecked /></GridItem>
+  <GridItem><Radio label="Remote workspace" name="host" value="remote" disabled hint="No remote host is set up." /></GridItem>
+</Grid>`)}>
+      <Grid columns={1} gap={3}><GridItem><Radio label="Local workspace" name="host" value="local" defaultChecked /></GridItem><GridItem><Radio label="Remote workspace" name="host" value="remote" disabled hint="No remote host is set up." /></GridItem></Grid>
+    </FormScenario>
+    <RadioForm />
+  </ExampleGallery>;
 }
 
 export function CheckboxScenarios() {

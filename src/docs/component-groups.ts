@@ -11,7 +11,7 @@ export const componentGroups: readonly ComponentGroup[] = [
   {
     name: 'Forms',
     // SegmentedControl is a native radio group with a label, hint, error, and form submission, so it sits with the inputs.
-    components: ['TextField', 'TextArea', 'Select', 'Autocomplete', 'SegmentedControl', 'Checkbox', 'Switch', 'NumberInput', 'Slider',
+    components: ['TextField', 'TextArea', 'Select', 'Autocomplete', 'SegmentedControl', 'Checkbox', 'Radio', 'Switch', 'NumberInput', 'Slider',
       'PathSelector', 'FilePicker', 'Form', 'FormLayout', 'Fieldset', 'MessageComposer'],
   },
   { name: 'Feedback', components: ['Alert', 'CalloutBanner', 'Badge', 'Progress', 'SegmentedProgress', 'Spinner', 'Skeleton', 'EmptyState', 'ToastProvider'] },
