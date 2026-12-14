@@ -202,6 +202,16 @@ function GettingStarted({ navigate }: { navigate: Navigate }) {
 
 const releases = [
   {
+    version: '1.38.1',
+    date: '2026-12-14',
+    title: 'Aligned Tree menu groups',
+    summary: 'With togglePosition="none", a child’s text now lines up with its parent’s text after the parent’s icon.',
+    changes: [
+      'Each level indents by one icon and its gap (24px) at every tree width, instead of 21px in narrow trees and 33px in wide ones.',
+      'Rows keep their height, padding and selected surface, and the start and end chevron positions are unchanged.',
+    ],
+  },
+  {
     version: '1.38.0',
     date: '2026-12-14',
     title: 'Tree navigation menus',
