@@ -27,6 +27,10 @@
   .cr-tree[data-variant='plain'] .cr-tree-item + .cr-tree-item { margin-block-start: 4px; }
   .cr-tree[data-variant='plain'] .cr-tree-group { margin-block-start: 4px; }
   .cr-tree[data-variant='plain'] .cr-tree-group > .cr-tree-item::before { inset-block-start: 18px; }
+  /* Without chevrons, as in a navigation menu, each level indents by one icon and its gap (24px) at every width, so a
+     child's text lines up with its parent's text after the parent's icon. */
+  .cr-tree[data-toggle-position='none'] .cr-tree-group { margin-inline-start: 12px; padding-inline-start: 11px; }
+  .cr-tree[data-toggle-position='none'] .cr-tree-group > .cr-tree-item::before { inset-inline-start: -11px; inline-size: 8px; }
   .cr-tree-empty { padding: 16px; color: var(--cr-color-muted); }
   @container cr-tree (max-width: 400px) {
     .cr-tree-row { gap: 4px; }

@@ -141,3 +141,17 @@ test('Menu tree: with togglePosition="none" a branch row toggles on click, Enter
   await expect(child).toHaveAttribute('aria-selected', 'true');
   expect(await calls(page)).toEqual(['menu-expanded:parent', 'menu-selected:child']);
 });
+
+test('Menu tree: a child\'s text lines up with its parent\'s text after the icon, in narrow and wide trees', async ({ page }) => {
+  await page.goto('/test/browser/tree-fixture.html');
+  const tree = page.getByRole('tree', { name: 'Menu tree', exact: true });
+  const parent = tree.getByRole('treeitem', { name: 'Coordinator' });
+  await parent.locator(':scope > .cr-tree-row').click();
+  const text = (name: string) => tree.getByRole('treeitem', { name }).locator(':scope > .cr-tree-row .cr-tree-label > span')
+    .evaluate(element => element.getBoundingClientRect().left);
+  for (const width of [372, 600]) {
+    await tree.evaluate((element, width) => { element.style.inlineSize = width + 'px'; }, width);
+    await expect.poll(() => tree.evaluate(element => element.getBoundingClientRect().width)).toBe(width);
+    expect(await text('Reviewer')).toBeCloseTo(await text('Coordinator'), 1);
+  }
+});

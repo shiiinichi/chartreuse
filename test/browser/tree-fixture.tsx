@@ -1,5 +1,6 @@
 import { StrictMode, useState } from 'react';
 import { createRoot } from 'react-dom/client';
+import { Folder } from 'lucide-react';
 import { Tree, Text } from '../../src/system';
 import type { TreeNode } from '../../src/system';
 import '../../src/system/styles.css';
@@ -18,10 +19,12 @@ function ControlledTree() {
     renderNode={(node, state) => <Text bold>{node.label}{state.toggle}</Text>} />;
 }
 
+const menuNodes: TreeNode[] = [{ ...nodes[0], icon: Folder }, nodes[1]];
+
 /** A navigation menu: no chevrons, so each group row opens and closes its group and only leaves are selected. */
 function MenuTree() {
   const [selectedId, setSelectedId] = useState<string | null>('other');
-  return <Tree label="Menu tree" nodes={nodes} variant="plain" togglePosition="none" selectedId={selectedId}
+  return <Tree label="Menu tree" nodes={menuNodes} variant="plain" togglePosition="none" selectedId={selectedId}
     onExpandedChange={ids => calls.push(`menu-expanded:${ids.join(',')}`)}
     onSelectionChange={id => { calls.push(`menu-selected:${id}`); setSelectedId(id); }} />;
 }
