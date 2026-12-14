@@ -44,6 +44,16 @@ test('flush marks the tree so its outer padding drops; the default keeps it', ()
   assert.ok(!renderToStaticMarkup(h(Tree, { label: 'Calls', nodes })).includes('data-flush'));
 });
 
+test('togglePosition="trailing" ends each branch row with a chevron that is not a control, and leaves with none', () => {
+  const markup = renderToStaticMarkup(h(Tree, { label: 'Calls', nodes, defaultExpandedIds: ['parent'], togglePosition: 'trailing' }));
+  assert.match(markup, /data-toggle-position="trailing"/);
+  assert.equal(markup.match(/class="cr-tree-toggle"/g)?.length, 1);
+  assert.match(markup, /<li [^>]*data-cr-tree-node="parent"[^>]*><div class="cr-tree-row"><div class="cr-tree-content"><div class="cr-tree-label"><span>Parent<\/span><\/div><\/div><span class="cr-tree-toggle" data-position="trailing" aria-hidden="true"><svg/);
+  assert.match(markup, /<li [^>]*data-cr-tree-node="leaf"[^>]*><div class="cr-tree-row"><div class="cr-tree-content"><div class="cr-tree-label"><span>Leaf<\/span><\/div><\/div><\/div>/);
+  const state = renderToStaticMarkup(h(Tree, { label: 'Calls', nodes, togglePosition: 'trailing', renderNode: (node, state) => h('p', null, node.label, String(state.toggle)) }));
+  assert.match(state, /<p>Parentundefined<\/p><\/div><span class="cr-tree-toggle" data-position="trailing"/, 'the row places the chevron after custom content');
+});
+
 test('togglePosition="none" shows no chevron and reserves no leaf slot', () => {
   const markup = renderToStaticMarkup(h(Tree, { label: 'Calls', nodes, defaultExpandedIds: ['parent'], togglePosition: 'none' }));
   assert.match(markup, /data-toggle-position="none"/);

@@ -112,13 +112,13 @@ test('the end chevron follows the title and leaves reserve no space', async ({ p
   expect((await leafText.boundingBox())!.x - (await leafRow.boundingBox())!.x).toBeLessThan(20);
 });
 
-test('Menu tree: with togglePosition="none" a branch row toggles on click, Enter, and Space, and never selects', async ({ page }) => {
+for (const [name, position, chevrons] of [['Menu tree', 'none', 0], ['Trailing menu tree', 'trailing', 1]] as const) test(`${name}: with togglePosition="${position}" a branch row toggles on click, Enter, and Space, and never selects`, async ({ page }) => {
   await page.goto('/test/browser/tree-fixture.html');
-  const tree = page.getByRole('tree', { name: 'Menu tree', exact: true });
+  const tree = page.getByRole('tree', { name, exact: true });
   const parent = tree.getByRole('treeitem', { name: 'Coordinator' });
   const row = parent.locator(':scope > .cr-tree-row');
   const child = tree.getByRole('treeitem', { name: 'Reviewer' });
-  await expect(tree.locator('.cr-tree-toggle')).toHaveCount(0);
+  await expect(tree.locator('.cr-tree-toggle')).toHaveCount(chevrons);
   await calls(page);
 
   await row.click();
@@ -142,9 +142,41 @@ test('Menu tree: with togglePosition="none" a branch row toggles on click, Enter
   expect(await calls(page)).toEqual(['menu-expanded:parent', 'menu-selected:child']);
 });
 
-test('Menu tree: a child\'s text lines up with its parent\'s text after the icon, in narrow and wide trees', async ({ page }) => {
+test('Trailing menu tree: the chevron ends the row like the icon starts it, turns as the group opens, and is not a control', async ({ page }) => {
   await page.goto('/test/browser/tree-fixture.html');
-  const tree = page.getByRole('tree', { name: 'Menu tree', exact: true });
+  const tree = page.getByRole('tree', { name: 'Trailing menu tree', exact: true });
+  const parent = tree.getByRole('treeitem', { name: 'Coordinator' });
+  const row = parent.locator(':scope > .cr-tree-row');
+  const chevron = row.locator('.cr-tree-toggle');
+  const box = async (locator: typeof row) => (await locator.boundingBox())!;
+  const [rowBox, chevronBox, iconBox, labelBox] = [await box(row), await box(chevron), await box(row.locator('.cr-tree-label > svg')),
+    await box(row.locator('.cr-tree-label'))];
+  // As wide as the icon, with the same inset from the row's trailing edge as the icon has from its leading edge.
+  expect(chevronBox.width).toBeCloseTo(iconBox.width, 1);
+  expect(rowBox.x + rowBox.width - (chevronBox.x + chevronBox.width)).toBeCloseTo(iconBox.x - rowBox.x, 1);
+  expect(chevronBox.y + chevronBox.height / 2).toBeCloseTo(labelBox.y + labelBox.height / 2, 1);
+  // It leaves the row as tall as a leaf row.
+  expect(rowBox.height).toBeCloseTo((await box(tree.getByRole('treeitem', { name: 'Other' }).locator(':scope > .cr-tree-row'))).height, 1);
+  const rotation = () => chevron.locator('svg').evaluate(element => getComputedStyle(element).rotate);
+  expect(await rotation()).toBe('-90deg');
+  // A click on the chevron is a click on the row, and hovering it leaves the row's hover alone.
+  await chevron.click();
+  await expect(parent).toHaveAttribute('aria-expanded', 'true');
+  await expect.poll(rotation).toBe('0deg');
+  const background = (locator: typeof row) => locator.evaluate(element => getComputedStyle(element).backgroundColor);
+  await row.locator('.cr-tree-label').hover();
+  const rowHover = await background(row);
+  expect(rowHover).not.toBe('rgba(0, 0, 0, 0)');
+  await chevron.hover();
+  expect(await background(row)).toBe(rowHover);
+  expect(await chevron.evaluate(element => [getComputedStyle(element).backgroundColor, getComputedStyle(element).cursor]))
+    .toEqual(['rgba(0, 0, 0, 0)', 'pointer']);
+  await expect(parent).toHaveAttribute('aria-selected', 'false');
+});
+
+for (const name of ['Menu tree', 'Trailing menu tree']) test(`${name}: a child's text lines up with its parent's text after the icon, in narrow and wide trees`, async ({ page }) => {
+  await page.goto('/test/browser/tree-fixture.html');
+  const tree = page.getByRole('tree', { name, exact: true });
   const parent = tree.getByRole('treeitem', { name: 'Coordinator' });
   await parent.locator(':scope > .cr-tree-row').click();
   const text = (name: string) => tree.getByRole('treeitem', { name }).locator(':scope > .cr-tree-row .cr-tree-label > span')

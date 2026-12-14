@@ -21,10 +21,10 @@ function ControlledTree() {
 
 const menuNodes: TreeNode[] = [{ ...nodes[0], icon: Folder }, nodes[1]];
 
-/** A navigation menu: no chevrons, so each group row opens and closes its group and only leaves are selected. */
-function MenuTree() {
+/** A navigation menu: each group row opens and closes its group and only leaves are selected. */
+function MenuTree({ label, togglePosition }: { label: string; togglePosition: 'none' | 'trailing' }) {
   const [selectedId, setSelectedId] = useState<string | null>('other');
-  return <Tree label="Menu tree" nodes={menuNodes} variant="plain" togglePosition="none" selectedId={selectedId}
+  return <Tree label={label} nodes={menuNodes} variant="plain" togglePosition={togglePosition} selectedId={selectedId}
     onExpandedChange={ids => calls.push(`menu-expanded:${ids.join(',')}`)}
     onSelectionChange={id => { calls.push(`menu-selected:${id}`); setSelectedId(id); }} />;
 }
@@ -37,6 +37,7 @@ createRoot(document.getElementById('root')!).render(<StrictMode>
       renderNode={(node, state) => <Text bold>{node.label}{state.toggle}</Text>} />
     <Tree label="Plain end tree" nodes={nodes} variant="plain" togglePosition="end" />
     <ControlledTree />
-    <MenuTree />
+    <MenuTree label="Menu tree" togglePosition="none" />
+    <MenuTree label="Trailing menu tree" togglePosition="trailing" />
   </main>
 </StrictMode>);

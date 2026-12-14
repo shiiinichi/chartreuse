@@ -24,7 +24,7 @@ export interface TreeNodeState {
   /**
    * With togglePosition="end", the expand chevron for a node with children, to place beside the
    * title (null for leaves). Left unused, the chevron goes at the end of the row's first line.
-   * Undefined with the default start position.
+   * Undefined at the other positions.
    */
   toggle?: ReactNode;
 }
@@ -43,9 +43,10 @@ export interface TreeProps extends Omit<ComponentPropsWithRef<'ul'>, 'children' 
   /**
    * Where the expand chevron goes: before the content (default) or after the title. Leaves reserve no space at the end.
    * none shows no chevron: a click, Enter, or Space on a branch row expands or collapses it instead of selecting it, as
-   * for the groups of a navigation menu. Leaves reserve no space.
+   * for the groups of a navigation menu. Leaves reserve no space. trailing works like none, with a chevron at the row's
+   * trailing edge that shows whether the branch is open; it is not a control of its own.
    */
-  togglePosition?: 'start' | 'end' | 'none';
+  togglePosition?: 'start' | 'end' | 'trailing' | 'none';
   /** With the start position, leaves keep an empty chevron slot so sibling text lines up. Set false to start leaf content at the row padding. */
   alignLeaves?: boolean;
   /** Drop the tree's 4px outer padding, so row borders sit on the container's content edge. Defaults to false. */
@@ -139,8 +140,8 @@ export function Tree({ nodes, label, selectedId, defaultSelectedId = null, onSel
     if (expandedIds === undefined) setInternalExpanded([...nextExpanded]);
     onExpandedChange?.([...nextExpanded]);
   };
-  // Without a chevron, a branch row is the toggle: activating it expands or collapses it and never selects it.
-  const rowToggles = togglePosition === 'none';
+  // Without a chevron control, a branch row is the toggle: activating it expands or collapses it and never selects it.
+  const rowToggles = togglePosition === 'none' || togglePosition === 'trailing';
   const activate = (node: TreeNode) => {
     if (rowToggles && node.children?.length) toggle(node);
     else select(node);
@@ -193,10 +194,14 @@ export function Tree({ nodes, label, selectedId, defaultSelectedId = null, onSel
     const isSelected = selected === node.id;
     const descriptionId = node.description ? `${item.domId}-description` : undefined;
     const atEnd = togglePosition === 'end';
+    const trailing = togglePosition === 'trailing';
     // A pointer shortcut for the arrow keys: it toggles this branch without selecting it. It stays out of the
     // tab order and hidden from assistive technology, since the treeitem's aria-expanded carries the state.
-    const chevron = hasChildren && !rowToggles ? <span className="cr-tree-toggle" data-position={atEnd ? 'end' : undefined} aria-hidden="true"
-      onClick={event => { event.stopPropagation(); focus(node.id); toggle(node); }}><ChevronDown size={16} focusable="false" /></span> : null;
+    // At the trailing edge the chevron only shows the state: the row itself opens and closes the branch.
+    const chevron = !hasChildren || togglePosition === 'none' ? null : trailing
+      ? <span className="cr-tree-toggle" data-position="trailing" aria-hidden="true"><ChevronDown size={16} focusable="false" /></span>
+      : <span className="cr-tree-toggle" data-position={atEnd ? 'end' : undefined} aria-hidden="true"
+        onClick={event => { event.stopPropagation(); focus(node.id); toggle(node); }}><ChevronDown size={16} focusable="false" /></span>;
     // renderNode reads state.toggle when it places the chevron itself; otherwise the row places it.
     let togglePlaced = false;
     const state: TreeNodeState = { selected: isSelected, expanded: isExpanded, level: item.level };
@@ -220,6 +225,7 @@ export function Tree({ nodes, label, selectedId, defaultSelectedId = null, onSel
           {node.description && <Text size="body" id={descriptionId} className="cr-tree-description">{node.description}</Text>}
         </>}</div>
         {atEnd && renderNode && !togglePlaced && chevron}
+        {trailing && chevron}
       </div>
       {hasChildren && <ul className="cr-tree-group" role="group" hidden={!isExpanded}>{renderItems(node.children!)}</ul>}
     </li>;

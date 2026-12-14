@@ -164,8 +164,8 @@ const nodes: TreeNode[] = [
 
 export function SettingsMenu() {
   const [selected, setSelected] = useState(${JSON.stringify(selectedPage)});
-  // No chevrons: a group row opens and closes its group, and only pages are selected.
-  return <Tree label="Settings pages" nodes={nodes} variant="plain" flush connectors={false} togglePosition="none"
+  // A group row opens and closes its group, and only pages are selected. The trailing chevron shows the group's state.
+  return <Tree label="Settings pages" nodes={nodes} variant="plain" flush connectors={false} togglePosition="trailing"
     selectedId={selected} onSelectionChange={setSelected} defaultExpandedIds={['account']} />;
 }`;
   return <div className="tree-demo">
@@ -182,7 +182,7 @@ export function SettingsMenu() {
       <div className="tree-demo-detail" role="status" aria-live="polite" aria-atomic="true"><Text bold>{call ? `${call.name} · ${call.call}` : 'Select a call'}</Text><Text size="body">{call?.result ?? 'The selected call’s result appears here.'}</Text></div>
     </section></Showcase>
     <Showcase title="Plain file hierarchy" description="The plain variant uses the same selection, expansion, and keyboard controls as the outlined tree." code={filesCode}><section className="tree-demo-files" aria-labelledby="tree-demo-files-title"><header className="tree-demo-heading"><div><Text size="heading-3" id="tree-demo-files-title">Plain file hierarchy</Text><Text size="body">The plain variant renders file and folder labels without card borders.</Text></div></header><Tree label="Example workspace files" nodes={files} variant="plain" selectedId={selectedFile} onSelectionChange={setSelectedFile} defaultExpandedIds={['workspace', 'source', 'system']} /><Text size="body" className="tree-demo-selection">Selected: <code>{findNodeLabel(files, selectedFile)}</code></Text></section></Showcase>
-    <Showcase title="Navigation menu" description="togglePosition=&quot;none&quot; hides the chevrons: a click, Enter, or Space on a group row opens or closes it and never selects it, so only pages are selected." code={menuCode}><section className="tree-demo-menu" aria-labelledby="tree-demo-menu-title"><header className="tree-demo-heading"><div><Text size="heading-3" id="tree-demo-menu-title">Settings menu</Text><Text size="body">Groups hold their pages without arrows; the row itself opens and closes them.</Text></div></header><Tree label="Settings pages" nodes={menu} variant="plain" flush connectors={false} togglePosition="none" selectedId={selectedPage} onSelectionChange={setSelectedPage} defaultExpandedIds={['account']} /><Text size="body" className="tree-demo-selection">Selected: <code>{findNodeLabel(menu, selectedPage)}</code></Text></section></Showcase>
+    <Showcase title="Navigation menu" description="togglePosition=&quot;trailing&quot; makes each group row its own toggle: a click, Enter, or Space opens or closes it and never selects it, so only pages are selected. The chevron at the trailing edge shows the group's state and is not a control; togglePosition=&quot;none&quot; hides it." code={menuCode}><section className="tree-demo-menu" aria-labelledby="tree-demo-menu-title"><header className="tree-demo-heading"><div><Text size="heading-3" id="tree-demo-menu-title">Settings menu</Text><Text size="body">Groups hold their pages; the row itself opens and closes them.</Text></div></header><Tree label="Settings pages" nodes={menu} variant="plain" flush connectors={false} togglePosition="trailing" selectedId={selectedPage} onSelectionChange={setSelectedPage} defaultExpandedIds={['account']} /><Text size="body" className="tree-demo-selection">Selected: <code>{findNodeLabel(menu, selectedPage)}</code></Text></section></Showcase>
     </ExampleGallery>
     <Text size="body" className="tree-demo-keyboard">Tab enters each tree once. Use ↑ ↓ to move, → ← to open branches or return to their parent, and Enter or Space to select. Type a name to jump to it.</Text>
   </div>;

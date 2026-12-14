@@ -6,16 +6,20 @@
   /* The row surface, padding, hover, and selection are shared with List rows in row.css. */
   .cr-tree-row { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; }
   .cr-tree-toggle { display: grid; flex: 0 0 24px; place-items: center; inline-size: 24px; block-size: 24px; margin-block-start: -1px; border-radius: var(--cr-radius-md); color: var(--cr-color-muted); }
-  /* The chevron is a small ghost control: while it is hovered, it takes the hover instead of its row. */
-  .cr-tree-toggle:not([data-empty]) { cursor: pointer; }
-  .cr-tree-toggle:not([data-empty]):hover { background: var(--cr-color-subtle); color: var(--cr-color-text); }
-  .cr-tree-item[aria-selected='true'] > .cr-tree-row .cr-tree-toggle:not([data-empty]):hover { background: color-mix(in srgb, var(--cr-paper) 10%, transparent); color: var(--cr-color-on-active); }
+  /* The chevron is a small ghost control: while it is hovered, it takes the hover instead of its row. At the trailing
+     edge it only shows the state, so the row keeps the hover. */
+  .cr-tree-toggle:not([data-empty], [data-position='trailing']) { cursor: pointer; }
+  .cr-tree-toggle:not([data-empty], [data-position='trailing']):hover { background: var(--cr-color-subtle); color: var(--cr-color-text); }
+  .cr-tree-item[aria-selected='true'] > .cr-tree-row .cr-tree-toggle:not([data-empty], [data-position='trailing']):hover { background: color-mix(in srgb, var(--cr-paper) 10%, transparent); color: var(--cr-color-on-active); }
   .cr-tree-toggle > svg { rotate: var(--cr-tree-closed-rotation, -90deg); pointer-events: none; }
   .cr-tree:dir(rtl) { --cr-tree-closed-rotation: 90deg; }
   .cr-tree-item[aria-expanded='true'] > .cr-tree-row .cr-tree-toggle > svg { rotate: 0deg; }
   .cr-tree-content { min-inline-size: 0; flex: 1; overflow-wrap: anywhere; }
   /* At the end, the chevron sits in a text line without making it taller. */
   .cr-tree-toggle[data-position='end'] { display: inline-grid; flex: none; vertical-align: middle; margin-block: -4px; }
+  /* At the trailing edge the chevron is as wide as an icon, so the row padding frames it as it frames the leading icon,
+     and it is centred on the first line without making it taller. */
+  .cr-tree-toggle[data-position='trailing'] { flex: 0 0 16px; inline-size: 16px; block-size: 1lh; margin-block: 0; }
   .cr-tree-label { display: flex; align-items: center; gap: 8px; font-weight: 550; }
   .cr-tree-label > svg { flex: 0 0 auto; }
   .cr-tree-description { margin: 8px 0 0; color: var(--cr-color-muted); font: inherit; }
@@ -27,10 +31,10 @@
   .cr-tree[data-variant='plain'] .cr-tree-item + .cr-tree-item { margin-block-start: 4px; }
   .cr-tree[data-variant='plain'] .cr-tree-group { margin-block-start: 4px; }
   .cr-tree[data-variant='plain'] .cr-tree-group > .cr-tree-item::before { inset-block-start: 18px; }
-  /* Without chevrons, as in a navigation menu, each level indents by one icon and its gap (24px) at every width, so a
-     child's text lines up with its parent's text after the parent's icon. */
-  .cr-tree[data-toggle-position='none'] .cr-tree-group { margin-inline-start: 12px; padding-inline-start: 11px; }
-  .cr-tree[data-toggle-position='none'] .cr-tree-group > .cr-tree-item::before { inset-inline-start: -11px; inline-size: 8px; }
+  /* Without a leading chevron, as in a navigation menu, each level indents by one icon and its gap (24px) at every width,
+     so a child's text lines up with its parent's text after the parent's icon. */
+  .cr-tree:is([data-toggle-position='none'], [data-toggle-position='trailing']) .cr-tree-group { margin-inline-start: 12px; padding-inline-start: 11px; }
+  .cr-tree:is([data-toggle-position='none'], [data-toggle-position='trailing']) .cr-tree-group > .cr-tree-item::before { inset-inline-start: -11px; inline-size: 8px; }
   .cr-tree-empty { padding: 16px; color: var(--cr-color-muted); }
   @container cr-tree (max-width: 400px) {
     .cr-tree-row { gap: 4px; }
@@ -39,7 +43,7 @@
   }
   @media (pointer: coarse) {
     .cr-tree[data-variant='plain'] .cr-tree-row { align-items: center; }
-    .cr-tree-toggle:not([data-position='end']) { flex-basis: 28px; inline-size: 28px; min-block-size: 28px; }
+    .cr-tree-toggle:not([data-position]) { flex-basis: 28px; inline-size: 28px; min-block-size: 28px; }
   }
   @media (forced-colors: active) {
     .cr-tree-group, .cr-tree-group > .cr-tree-item::before { border-color: CanvasText; }
