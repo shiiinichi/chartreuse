@@ -3,6 +3,7 @@ import type { ComponentPropsWithoutRef, CSSProperties, FocusEvent, SyntheticEven
 import { createPortal } from 'react-dom';
 import Markdown, { defaultUrlTransform } from 'react-markdown';
 import type { Components, ExtraProps } from 'react-markdown';
+import type { Parent, Root } from 'mdast';
 import remarkGfm from 'remark-gfm';
 import { Check, Code, Copy, Maximize2, Scan, Workflow, ZoomIn, ZoomOut } from 'lucide-react';
 import { Button, Dialog, IconButton, Skeleton } from './components';
@@ -306,7 +307,24 @@ function useOverflow(content: HTMLDivElement | null, maxLines: number | undefine
   return overflowing;
 }
 
-/** Renders CommonMark and GFM with raw HTML skipped and URL schemes filtered. */
+const tableBreaks = new Set(['<br>', '<br/>', '<br />']);
+
+// Convert only parsed HTML nodes inside GFM cells. Code and escaped tags stay literal,
+// and skipHtml still filters every other raw HTML node.
+function remarkTableBreaks() {
+  function visit(parent: Parent, inCell: boolean) {
+    parent.children.forEach((child, index) => {
+      if (inCell && child.type === 'html' && tableBreaks.has(child.value)) {
+        parent.children[index] = { type: 'break', position: child.position };
+      } else if ('children' in child) {
+        visit(child, inCell || child.type === 'tableCell');
+      }
+    });
+  }
+  return (tree: Root) => visit(tree, false);
+}
+
+/** Renders CommonMark and GFM with explicit table breaks, raw HTML skipped and URL schemes filtered. */
 export function MarkdownRenderer({ children, className, maxLines, expandLabel = 'Show more', collapseLabel = 'Show less', inherit = false, linkClassName }: MarkdownRendererProps) {
   const id = useId();
   const prefix = `cr-markdown-${id.replace(/[^a-zA-Z0-9_-]/g, '')}-`;
@@ -346,7 +364,7 @@ function renderMarkdown(children: string, className: string | undefined, prefix:
   options: { inherit: boolean; linkClassName?: (link: MarkdownLinkInfo) => string | undefined },
   clampProps?: { ref: (element: HTMLDivElement | null) => void; id: string; style: CSSProperties; onFocus: (event: FocusEvent<HTMLDivElement>) => void; 'data-clamped'?: string }) {
   return <div {...clampProps} className={['cr-markdown', className].filter(Boolean).join(' ')} data-inherit={options.inherit || undefined}><Markdown
-    remarkPlugins={[remarkGfm]}
+    remarkPlugins={[remarkGfm, remarkTableBreaks]}
     remarkRehypeOptions={{ clobberPrefix: prefix, footnoteLabelProperties: { className: ['cr-sr-only'] } }}
     skipHtml
     urlTransform={url => defaultUrlTransform(url) || undefined}

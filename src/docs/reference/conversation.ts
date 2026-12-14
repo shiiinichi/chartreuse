@@ -50,7 +50,7 @@ function sendMessage(body: string) {
   notes: [
     'ConversationMessage is { id, role, body, sender?, timeLabel?, dateTime?, format?, activity?, status? }. status puts content such as a Badge and a Retry button in the header between the sender and the time; the activity’s parts and the body then each span the message below that row, 8px apart. Pass status: null to keep that layout while a message has no status. Roles are user, agent, and system. Default sender labels are You, Agent, and System. Keep IDs stable while a message streams.',
     'Agent bodies use MarkdownRenderer by default; user and system bodies remain plain text with preserved line breaks. Set format to text or markdown explicitly when a turn needs a different treatment.',
-    'MarkdownRenderer skips raw HTML and applies react-markdown’s default URL filter. Code blocks and wide tables scroll within their containers. Message bodies are strings.',
+    'MarkdownRenderer supports explicit breaks in table cells, skips other raw HTML and applies react-markdown’s default URL filter. Code blocks and wide tables scroll within their containers. Message bodies are strings.',
     'The activity slot appears between the message header and body. Compose AgentActivity there and supply recorded work in chronological order.',
     'Supply timeLabel for human-readable time and dateTime for an optional native time value. The component does not parse dates, infer a timezone, or generate changing relative labels.',
     'Conversation displays the transcript; MessageComposer, Drawer, and application state own sending, hosting, and scrolling. New messages never force focus or scroll. Only enable announcements for the active transcript when its host does not already announce new turns.',
