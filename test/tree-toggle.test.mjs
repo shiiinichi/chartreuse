@@ -43,3 +43,13 @@ test('flush marks the tree so its outer padding drops; the default keeps it', ()
   assert.match(renderToStaticMarkup(h(Tree, { label: 'Calls', nodes, flush: true })), /data-toggle-position="start" data-flush="true"/);
   assert.ok(!renderToStaticMarkup(h(Tree, { label: 'Calls', nodes })).includes('data-flush'));
 });
+
+test('togglePosition="none" shows no chevron and reserves no leaf slot', () => {
+  const markup = renderToStaticMarkup(h(Tree, { label: 'Calls', nodes, defaultExpandedIds: ['parent'], togglePosition: 'none' }));
+  assert.match(markup, /data-toggle-position="none"/);
+  assert.ok(!markup.includes('cr-tree-toggle'));
+  assert.match(markup, /<li [^>]*data-cr-tree-node="parent"[^>]*><div class="cr-tree-row"><div class="cr-tree-content"><div class="cr-tree-label"><span>Parent<\/span><\/div>/);
+  assert.match(markup, /aria-expanded="true"/);
+  const state = renderToStaticMarkup(h(Tree, { label: 'Calls', nodes, togglePosition: 'none', renderNode: (node, state) => h('p', null, node.label, String(state.toggle)) }));
+  assert.match(state, /<p>Parentundefined<\/p>/, 'toggle is undefined without a chevron');
+});

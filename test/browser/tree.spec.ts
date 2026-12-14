@@ -111,3 +111,33 @@ test('the end chevron follows the title and leaves reserve no space', async ({ p
   const leafText = leafRow.locator('strong');
   expect((await leafText.boundingBox())!.x - (await leafRow.boundingBox())!.x).toBeLessThan(20);
 });
+
+test('Menu tree: with togglePosition="none" a branch row toggles on click, Enter, and Space, and never selects', async ({ page }) => {
+  await page.goto('/test/browser/tree-fixture.html');
+  const tree = page.getByRole('tree', { name: 'Menu tree', exact: true });
+  const parent = tree.getByRole('treeitem', { name: 'Coordinator' });
+  const row = parent.locator(':scope > .cr-tree-row');
+  const child = tree.getByRole('treeitem', { name: 'Reviewer' });
+  await expect(tree.locator('.cr-tree-toggle')).toHaveCount(0);
+  await calls(page);
+
+  await row.click();
+  await expect(parent).toHaveAttribute('aria-expanded', 'true');
+  await expect(child).toBeVisible();
+  await row.click();
+  await expect(parent).toHaveAttribute('aria-expanded', 'false');
+  await expect(child).toBeHidden();
+  await parent.press('Enter');
+  await expect(parent).toHaveAttribute('aria-expanded', 'true');
+  await parent.press(' ');
+  await expect(parent).toHaveAttribute('aria-expanded', 'false');
+  await expect(parent).toHaveAttribute('aria-selected', 'false');
+  expect(await calls(page)).toEqual(['menu-expanded:parent', 'menu-expanded:', 'menu-expanded:parent', 'menu-expanded:']);
+
+  // Leaves are still selected, and the arrow keys still open the group.
+  await parent.press('ArrowRight');
+  await expect(parent).toHaveAttribute('aria-expanded', 'true');
+  await child.locator(':scope > .cr-tree-row').click();
+  await expect(child).toHaveAttribute('aria-selected', 'true');
+  expect(await calls(page)).toEqual(['menu-expanded:parent', 'menu-selected:child']);
+});

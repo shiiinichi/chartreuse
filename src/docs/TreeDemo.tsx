@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FileCode2, FileText, Folder, FolderOpen, GitBranch, RotateCcw, Terminal } from 'lucide-react';
+import { Bell, FileCode2, FileText, Folder, FolderOpen, GitBranch, RotateCcw, SlidersHorizontal, Terminal, UserRound } from 'lucide-react';
 import { Badge, Button, Switch } from '../system/components';
 import { Tree } from '../system/Tree';
 import type { TreeNode } from '../system/Tree';
@@ -30,6 +30,14 @@ const files: TreeNode[] = [
     { id: 'readme', label: 'README.md', icon: FileText },
   ] },
 ];
+const menu: TreeNode[] = [
+  { id: 'general', label: 'General', icon: SlidersHorizontal },
+  { id: 'account', label: 'Account', icon: UserRound, children: [
+    { id: 'profile', label: 'Profile' },
+    { id: 'security', label: 'Security' },
+  ] },
+  { id: 'notifications', label: 'Notifications', icon: Bell },
+];
 function findNodeLabel(nodes: readonly TreeNode[], id: string): string | undefined {
   for (const node of nodes) {
     if (node.id === id) return node.label;
@@ -45,6 +53,7 @@ export function TreeDemo() {
   const [chevronAfter, setChevronAfter] = useState(false);
   const [flush, setFlush] = useState(false);
   const [selectedFile, setSelectedFile] = useState('tree-file');
+  const [selectedPage, setSelectedPage] = useState('profile');
   const call = calls.find(item => item.id === selected);
   const hierarchyCode = `import { useState } from 'react';
 import { GitBranch, RotateCcw, Terminal } from 'lucide-react';
@@ -139,6 +148,26 @@ export function WorkspaceFiles() {
     <Text size="body" className="tree-demo-selection">Selected: <code>{findNodeLabel(nodes, selected)}</code></Text>
   </section>;
 }`;
+  const menuCode = `import { useState } from 'react';
+import { Bell, SlidersHorizontal, UserRound } from 'lucide-react';
+import { Tree } from '@chartreuse/ui';
+import type { TreeNode } from '@chartreuse/ui';
+
+const nodes: TreeNode[] = [
+  { id: 'general', label: 'General', icon: SlidersHorizontal },
+  { id: 'account', label: 'Account', icon: UserRound, children: [
+    { id: 'profile', label: 'Profile' },
+    { id: 'security', label: 'Security' },
+  ] },
+  { id: 'notifications', label: 'Notifications', icon: Bell },
+];
+
+export function SettingsMenu() {
+  const [selected, setSelected] = useState(${JSON.stringify(selectedPage)});
+  // No chevrons: a group row opens and closes its group, and only pages are selected.
+  return <Tree label="Settings pages" nodes={nodes} variant="plain" flush connectors={false} togglePosition="none"
+    selectedId={selected} onSelectionChange={setSelected} defaultExpandedIds={['account']} />;
+}`;
   return <div className="tree-demo">
     <ExampleGallery >
     <Showcase title="Controlled call hierarchy" description="Control selectedId and expandedIds to manage call selection and expansion. Connectors show parent-child relationships. togglePosition=&quot;end&quot; moves each chevron beside its title, and leaves reserve no chevron space." code={hierarchyCode}><section className="tree-demo-hierarchy" aria-labelledby="tree-demo-hierarchy-title">
@@ -153,6 +182,7 @@ export function WorkspaceFiles() {
       <div className="tree-demo-detail" role="status" aria-live="polite" aria-atomic="true"><Text bold>{call ? `${call.name} · ${call.call}` : 'Select a call'}</Text><Text size="body">{call?.result ?? 'The selected call’s result appears here.'}</Text></div>
     </section></Showcase>
     <Showcase title="Plain file hierarchy" description="The plain variant uses the same selection, expansion, and keyboard controls as the outlined tree." code={filesCode}><section className="tree-demo-files" aria-labelledby="tree-demo-files-title"><header className="tree-demo-heading"><div><Text size="heading-3" id="tree-demo-files-title">Plain file hierarchy</Text><Text size="body">The plain variant renders file and folder labels without card borders.</Text></div></header><Tree label="Example workspace files" nodes={files} variant="plain" selectedId={selectedFile} onSelectionChange={setSelectedFile} defaultExpandedIds={['workspace', 'source', 'system']} /><Text size="body" className="tree-demo-selection">Selected: <code>{findNodeLabel(files, selectedFile)}</code></Text></section></Showcase>
+    <Showcase title="Navigation menu" description="togglePosition=&quot;none&quot; hides the chevrons: a click, Enter, or Space on a group row opens or closes it and never selects it, so only pages are selected." code={menuCode}><section className="tree-demo-menu" aria-labelledby="tree-demo-menu-title"><header className="tree-demo-heading"><div><Text size="heading-3" id="tree-demo-menu-title">Settings menu</Text><Text size="body">Groups hold their pages without arrows; the row itself opens and closes them.</Text></div></header><Tree label="Settings pages" nodes={menu} variant="plain" flush connectors={false} togglePosition="none" selectedId={selectedPage} onSelectionChange={setSelectedPage} defaultExpandedIds={['account']} /><Text size="body" className="tree-demo-selection">Selected: <code>{findNodeLabel(menu, selectedPage)}</code></Text></section></Showcase>
     </ExampleGallery>
     <Text size="body" className="tree-demo-keyboard">Tab enters each tree once. Use ↑ ↓ to move, → ← to open branches or return to their parent, and Enter or Space to select. Type a name to jump to it.</Text>
   </div>;

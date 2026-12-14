@@ -18,6 +18,14 @@ function ControlledTree() {
     renderNode={(node, state) => <Text bold>{node.label}{state.toggle}</Text>} />;
 }
 
+/** A navigation menu: no chevrons, so each group row opens and closes its group and only leaves are selected. */
+function MenuTree() {
+  const [selectedId, setSelectedId] = useState<string | null>('other');
+  return <Tree label="Menu tree" nodes={nodes} variant="plain" togglePosition="none" selectedId={selectedId}
+    onExpandedChange={ids => calls.push(`menu-expanded:${ids.join(',')}`)}
+    onSelectionChange={id => { calls.push(`menu-selected:${id}`); setSelectedId(id); }} />;
+}
+
 createRoot(document.getElementById('root')!).render(<StrictMode>
   <main style={{ display: 'grid', gap: 24, padding: 24, inlineSize: 420 }}>
     <h1>Tree fixture</h1>
@@ -26,5 +34,6 @@ createRoot(document.getElementById('root')!).render(<StrictMode>
       renderNode={(node, state) => <Text bold>{node.label}{state.toggle}</Text>} />
     <Tree label="Plain end tree" nodes={nodes} variant="plain" togglePosition="end" />
     <ControlledTree />
+    <MenuTree />
   </main>
 </StrictMode>);

@@ -40,8 +40,12 @@ export interface TreeProps extends Omit<ComponentPropsWithRef<'ul'>, 'children' 
   onExpandedChange?: (ids: string[]) => void;
   variant?: 'outline' | 'plain';
   connectors?: boolean;
-  /** Where the expand chevron goes: before the content (default) or after the title. Leaves reserve no space at the end. */
-  togglePosition?: 'start' | 'end';
+  /**
+   * Where the expand chevron goes: before the content (default) or after the title. Leaves reserve no space at the end.
+   * none shows no chevron: a click, Enter, or Space on a branch row expands or collapses it instead of selecting it, as
+   * for the groups of a navigation menu. Leaves reserve no space.
+   */
+  togglePosition?: 'start' | 'end' | 'none';
   /** With the start position, leaves keep an empty chevron slot so sibling text lines up. Set false to start leaf content at the row padding. */
   alignLeaves?: boolean;
   /** Drop the tree's 4px outer padding, so row borders sit on the container's content edge. Defaults to false. */
@@ -135,6 +139,12 @@ export function Tree({ nodes, label, selectedId, defaultSelectedId = null, onSel
     if (expandedIds === undefined) setInternalExpanded([...nextExpanded]);
     onExpandedChange?.([...nextExpanded]);
   };
+  // Without a chevron, a branch row is the toggle: activating it expands or collapses it and never selects it.
+  const rowToggles = togglePosition === 'none';
+  const activate = (node: TreeNode) => {
+    if (rowToggles && node.children?.length) toggle(node);
+    else select(node);
+  };
   const itemFromEvent = (event: KeyboardEvent<HTMLUListElement>) => {
     const target = event.target;
     if (!(target instanceof Element)) return undefined;
@@ -162,7 +172,7 @@ export function Tree({ nodes, label, selectedId, defaultSelectedId = null, onSel
     } else if (event.key === closeKey) {
       if (expanded.has(item.node.id) && item.node.children?.length) toggle(item.node, false);
       else focus(item.parentId);
-    } else if (event.key === 'Enter') select(item.node);
+    } else if (event.key === 'Enter') activate(item.node);
     else if (event.key === ' ') { /* Selection happens on keyup; prevent page scrolling now. */ }
     else if (event.key.length === 1) {
       const key = event.key.toLocaleLowerCase();
@@ -185,7 +195,7 @@ export function Tree({ nodes, label, selectedId, defaultSelectedId = null, onSel
     const atEnd = togglePosition === 'end';
     // A pointer shortcut for the arrow keys: it toggles this branch without selecting it. It stays out of the
     // tab order and hidden from assistive technology, since the treeitem's aria-expanded carries the state.
-    const chevron = hasChildren ? <span className="cr-tree-toggle" data-position={atEnd ? 'end' : undefined} aria-hidden="true"
+    const chevron = hasChildren && !rowToggles ? <span className="cr-tree-toggle" data-position={atEnd ? 'end' : undefined} aria-hidden="true"
       onClick={event => { event.stopPropagation(); focus(node.id); toggle(node); }}><ChevronDown size={16} focusable="false" /></span> : null;
     // renderNode reads state.toggle when it places the chevron itself; otherwise the row places it.
     let togglePlaced = false;
@@ -202,9 +212,9 @@ export function Tree({ nodes, label, selectedId, defaultSelectedId = null, onSel
         focus(node.id);
         // The first click selects, and a click on the selected branch toggles it. The chevron toggles directly.
         if (hasChildren && isSelected) toggle(node);
-        else select(node);
+        else activate(node);
       }}>
-        {!atEnd && (chevron ?? (alignLeaves && <span className="cr-tree-toggle" data-empty aria-hidden="true" />))}
+        {togglePosition === 'start' && (chevron ?? (alignLeaves && <span className="cr-tree-toggle" data-empty aria-hidden="true" />))}
         <div className="cr-tree-content">{renderNode ? <>{content}{node.description && <span id={descriptionId} className="cr-sr-only">{node.description}</span>}</> : <>
           <div className="cr-tree-label">{renderIcon(node.icon, { size: 16 })}<span>{node.label}</span>{atEnd && chevron}</div>
           {node.description && <Text size="body" id={descriptionId} className="cr-tree-description">{node.description}</Text>}
@@ -221,7 +231,7 @@ export function Tree({ nodes, label, selectedId, defaultSelectedId = null, onSel
       onKeyUp?.(event);
       if (event.defaultPrevented || event.nativeEvent.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.key !== ' ') return;
       const item = itemFromEvent(event);
-      if (item) { event.preventDefault(); select(item.node); }
+      if (item) { event.preventDefault(); activate(item.node); }
     }} onFocus={event => {
       const item = event.target.closest<HTMLElement>('[data-cr-tree-node]');
       focusInside.current = true;
