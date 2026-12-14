@@ -202,6 +202,17 @@ function GettingStarted({ navigate }: { navigate: Navigate }) {
 
 const releases = [
   {
+    version: '1.38.0',
+    date: '2026-12-14',
+    title: 'Tree navigation menus',
+    summary: 'Tree togglePosition="none" hides the expand chevrons, so a branch row opens and closes its group, as in a settings or navigation menu whose groups only hold their pages.',
+    changes: [
+      'A click, Enter, or Space on a branch row expands or collapses it and never selects it; leaves are selected as before.',
+      'Right and Left still open and close branches, and leaf rows reserve no chevron space, so their text starts at the row padding.',
+      'Other positions are unchanged: the chevron still toggles a branch without selecting it, and the first click on a row selects it.',
+    ],
+  },
+  {
     version: '1.37.1',
     date: '2026-12-14',
     title: 'Line breaks in Markdown tables',
