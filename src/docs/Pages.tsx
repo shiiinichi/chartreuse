@@ -202,6 +202,16 @@ function GettingStarted({ navigate }: { navigate: Navigate }) {
 
 const releases = [
   {
+    version: '1.39.0',
+    date: '2026-12-14',
+    title: 'Trailing Tree menu chevrons',
+    summary: 'togglePosition="trailing" shows each group’s state with a chevron at the row’s trailing edge, while the row itself opens and closes the group.',
+    changes: [
+      'Branch rows behave as with togglePosition="none": a click, Enter, or Space expands or collapses them and never selects them, and each level indents by one icon and its gap.',
+      'The chevron is as wide as an icon, sits as far from the trailing edge as the icon does from the leading edge, and turns as the group opens. It is not a control: hovering it keeps the row’s hover, and rows keep their height.',
+    ],
+  },
+  {
     version: '1.38.1',
     date: '2026-12-14',
     title: 'Aligned Tree menu groups',
