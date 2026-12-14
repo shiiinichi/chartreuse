@@ -202,6 +202,16 @@ function GettingStarted({ navigate }: { navigate: Navigate }) {
 
 const releases = [
   {
+    version: '1.37.1',
+    date: '2026-12-14',
+    title: 'Line breaks in Markdown tables',
+    summary: 'MarkdownRenderer keeps separate lines in a table cell when the author uses <br>, <br/> or <br />.',
+    changes: [
+      'Each break starts a new line in a header or body cell, including inside emphasis and links.',
+      'Inline code and escaped tags stay literal. Other raw HTML is still skipped and URL filtering is unchanged.',
+    ],
+  },
+  {
     version: '1.37.0',
     date: '2026-12-09',
     title: 'Radio',
