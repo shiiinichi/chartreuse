@@ -305,3 +305,85 @@ test('a flush TextField is a full-width bar with a rule below, on its panel’s 
   expect(await style(formInput, 'border-bottom-color')).toBe(danger);
 });
 
+
+test('a disabled empty collapsible TextField stays collapsed with the disabled look; with a value it stays open', async ({ page }) => {
+  await open(page);
+  const enabled = page.getByTestId('collapsed-enabled');
+  const disabled = page.getByTestId('collapsed-disabled');
+  const filled = page.getByTestId('filled-disabled');
+  // Both empty fields are the sm square, with the icon centred in it.
+  for (const input of [enabled, disabled]) {
+    const field = await box(input);
+    expect([field.width, field.height]).toEqual([32, 32]);
+    const icon = await box(page.locator('.cr-input-wrap', { has: input }).locator('svg'));
+    expect([icon.x - field.x, icon.y - field.y]).toEqual([8, 8]);
+  }
+  expect((await box(filled)).width).toBeGreaterThan(32);
+  // The disabled square fades, keeps the muted icon, and has no pointer or hover fill.
+  expect(await style(disabled, 'opacity')).toBe('0.5');
+  expect(await style(disabled, 'cursor')).toBe('not-allowed');
+  const iconColor = (input: Locator) => style(page.locator('.cr-input-wrap', { has: input }).locator('svg'), 'color');
+  expect(await iconColor(disabled)).not.toBe(await iconColor(enabled));
+  const rest = await style(disabled, 'background-color');
+  await disabled.hover({ force: true });
+  expect(await style(disabled, 'background-color')).toBe(rest);
+  expect(await style(enabled, 'cursor')).toBe('pointer');
+});
+
+test('Tabs countLoading shows a count-sized placeholder in place of the count', async ({ page }) => {
+  await open(page);
+  const tabs = page.getByTestId('count-tabs');
+  const counted = tabs.getByRole('tab', { name: 'One' });
+  const loading = tabs.getByRole('tab', { name: 'Two' });
+  await expect(counted).toContainText('12');
+  await expect(loading).not.toContainText('12');
+  const count = await box(counted.locator('span').last());
+  const placeholder = loading.locator('.cr-skeleton');
+  expect(await placeholder.getAttribute('aria-hidden')).toBe('true');
+  const shape = await box(placeholder);
+  // The placeholder is about a two-digit count's size and sits on the label's centre line.
+  expect(Math.abs(shape.width - count.width)).toBeLessThanOrEqual(2);
+  expect(Math.abs(shape.height - count.height)).toBeLessThanOrEqual(1);
+  const label = await box(loading);
+  expect(Math.abs((shape.y + shape.height / 2) - (label.y + label.height / 2))).toBeLessThanOrEqual(1);
+});
+
+test('a loading Swimlane keeps the header height with title and count placeholders and no collapse controls', async ({ page }) => {
+  await open(page);
+  const loaded = page.getByTestId('lane-loaded');
+  const loading = page.getByTestId('lane-loading');
+  const header = (lane: Locator) => lane.locator('.cr-swimlane-header');
+  expect((await box(header(loading))).height).toBe((await box(header(loaded))).height);
+  expect(await loading.getAttribute('aria-busy')).toBe('true');
+  await expect(loading).toHaveAccessibleName('Loading lane');
+  // No collapse button, even though collapsible is set, and the placeholder content shows. The loading lane keeps
+  // the collapsible header's 32px row, so the header does not move once the lane loads.
+  await expect(loading.getByRole('button')).toHaveCount(0);
+  await expect(loaded.getByRole('button', { name: 'Collapse To do' })).toHaveCount(1);
+  await expect(loading).toContainText('Placeholder');
+  // The count placeholder takes the count's size and place; the title placeholder starts where the title does.
+  const count = await box(loaded.locator('.cr-swimlane-count'));
+  const countShape = await box(loading.locator('.cr-swimlane-count-skeleton'));
+  expect([countShape.width, countShape.height]).toEqual([count.width, count.height]);
+  expect(countShape.y - (await box(loading)).y).toBe(count.y - (await box(loaded)).y);
+  const title = await box(loaded.locator('.cr-swimlane-title'));
+  const titleShape = await box(loading.locator('.cr-swimlane-title-skeleton'));
+  expect(titleShape.x - (await box(loading)).x).toBe(title.x - (await box(loaded)).x);
+  expect(Math.abs((titleShape.y + titleShape.height / 2) - (title.y + title.height / 2))).toBeLessThanOrEqual(1);
+  // A tag-style loading lane keeps the tag header's height. A titled loading lane keeps its title and shows only the
+  // count placeholder, and no empty state while it loads.
+  const tag = page.getByTestId('lane-loading-tag');
+  expect((await box(header(tag))).height).toBe((await box(header(page.getByTestId('lane-loaded-tag')))).height);
+  // Its title placeholder is the badge's box with no text, dot or tone, hidden from assistive technology.
+  const tagShape = tag.locator('.cr-swimlane-tag-skeleton');
+  expect(await tagShape.getAttribute('aria-hidden')).toBe('true');
+  await expect(tagShape.locator('.cr-status-dot')).toHaveCount(0);
+  expect(await style(tagShape, 'color')).toBe('rgba(0, 0, 0, 0)');
+  expect((await box(tagShape)).height).toBe((await box(page.getByTestId('lane-loaded-tag').locator('.cr-swimlane-tag'))).height);
+  await expect(tag).toHaveAccessibleName('Loading lane');
+  const titled = page.getByTestId('lane-loading-titled');
+  await expect(titled).toHaveAccessibleName('In review');
+  await expect(titled.locator('.cr-swimlane-title-skeleton')).toHaveCount(0);
+  await expect(titled.locator('.cr-swimlane-count-skeleton')).toHaveCount(1);
+  await expect(titled.locator('.cr-swimlane-empty')).toHaveCount(0);
+});

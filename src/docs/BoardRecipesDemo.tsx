@@ -3,10 +3,12 @@ import { ChipGroup, SegmentedProgress, ToggleChip } from '../system';
 import { CompactBoardRecipe } from './board-recipes/CompactBoardRecipe';
 import { FixedWidthBoardRecipe } from './board-recipes/FixedWidthBoardRecipe';
 import { KanbanBoardRecipe } from './board-recipes/KanbanBoardRecipe';
+import { LoadingBoardRecipe } from './board-recipes/LoadingBoardRecipe';
 import { RemLaneWidthRecipe } from './board-recipes/RemLaneWidthRecipe';
 import compactBoardSource from './board-recipes/CompactBoardRecipe.tsx?raw';
 import fixedWidthBoardSource from './board-recipes/FixedWidthBoardRecipe.tsx?raw';
 import kanbanBoardSource from './board-recipes/KanbanBoardRecipe.tsx?raw';
+import loadingBoardSource from './board-recipes/LoadingBoardRecipe.tsx?raw';
 import remLaneWidthSource from './board-recipes/RemLaneWidthRecipe.tsx?raw';
 import { ExampleGallery, Showcase } from './shared';
 
@@ -14,7 +16,7 @@ export function recipeCode(source: string) {
   return source.replace("} from '../../system';", "} from '@chartreuse/ui';\nimport '@chartreuse/ui/styles.css';").trim();
 }
 
-/** Board recipes: the classic kanban board, the compact single-surface board, and fixed lane widths. */
+/** Board recipes: the classic kanban board, the compact single-surface board, fixed lane widths, and a loading board. */
 export function SwimlaneGroupDemo() {
   return <ExampleGallery maxColumns={1}>
     <Showcase span="full" title="Kanban board" description="Seven stages in separate lanes with category accents, stage filters, a summary bar, collapsible lanes, and dashed add actions. Collapse a lane to keep its add action and count in a 48px rail."
@@ -25,6 +27,8 @@ export function SwimlaneGroupDemo() {
       code={recipeCode(fixedWidthBoardSource)}><FixedWidthBoardRecipe /></Showcase>
     <Showcase span="full" title="Lane width as a CSS length" description='laneWidth also takes any CSS length. laneWidth="18rem" sizes lanes with the root font size, so they widen when text is enlarged.'
       code={recipeCode(remLaneWidthSource)}><RemLaneWidthRecipe /></Showcase>
+    <Showcase span="full" title="Loading board" description="Before a board's stages arrive, loading lanes keep the board's frame: placeholders stand in for each title and count, and placeholder task cards fill the lanes. Loading lanes have no collapse controls or empty state."
+      code={recipeCode(loadingBoardSource)}><LoadingBoardRecipe /></Showcase>
   </ExampleGallery>;
 }
 

@@ -214,10 +214,13 @@
   .cr-field[data-collapsible]:has(> [data-cr-input-size='sm']) { --cr-collapsed-size: 32px; }
   .cr-field[data-collapsible]:has(> [data-cr-input-size='lg']) { --cr-collapsed-size: 46px; }
   .cr-field[data-collapsible] > .cr-input-wrap > svg { transition: inset-inline-start var(--cr-duration-fast) ease-out; }
-  .cr-field[data-collapsible]:not(:focus-within):has(> .cr-input-wrap > .cr-input:placeholder-shown:enabled) { flex-grow: 0; flex-shrink: 0; inline-size: var(--cr-collapsed-size); }
-  .cr-field[data-collapsible]:not(:focus-within) > .cr-input-wrap:has(> .cr-input:placeholder-shown:enabled) > svg { inset-inline-start: calc((var(--cr-collapsed-size) - 16px) / 2); color: var(--cr-color-text); }
-  .cr-field[data-collapsible]:not(:focus-within) > .cr-input-wrap > .cr-input:placeholder-shown:enabled { padding-inline: 0; color: transparent; cursor: pointer; }
-  .cr-field[data-collapsible]:not(:focus-within) > .cr-input-wrap > .cr-input:placeholder-shown:enabled::placeholder { color: transparent; }
+  /* A disabled empty field collapses too, with the disabled look: muted icon, faded box, no hover. */
+  .cr-field[data-collapsible]:not(:focus-within):has(> .cr-input-wrap > .cr-input:placeholder-shown) { flex-grow: 0; flex-shrink: 0; inline-size: var(--cr-collapsed-size); }
+  .cr-field[data-collapsible]:not(:focus-within) > .cr-input-wrap:has(> .cr-input:placeholder-shown) > svg { inset-inline-start: calc((var(--cr-collapsed-size) - 16px) / 2); }
+  .cr-field[data-collapsible]:not(:focus-within) > .cr-input-wrap:has(> .cr-input:placeholder-shown:enabled) > svg { color: var(--cr-color-text); }
+  .cr-field[data-collapsible]:not(:focus-within) > .cr-input-wrap > .cr-input:placeholder-shown { padding-inline: 0; color: transparent; }
+  .cr-field[data-collapsible]:not(:focus-within) > .cr-input-wrap > .cr-input:placeholder-shown:enabled { cursor: pointer; }
+  .cr-field[data-collapsible]:not(:focus-within) > .cr-input-wrap > .cr-input:placeholder-shown::placeholder { color: transparent; }
   .cr-field[data-collapsible]:not(:focus-within) > .cr-input-wrap > .cr-input:placeholder-shown:enabled:hover { background: var(--cr-color-subtle); }
   @media (prefers-reduced-motion: reduce) { .cr-field[data-collapsible], .cr-field[data-collapsible] > .cr-input-wrap > svg { transition: none; } }
   .cr-select-wrap { position: relative; }
@@ -290,6 +293,8 @@
   .cr-tab-list > button[aria-selected='true'] { color: var(--cr-color-text); }
   .cr-tab-list > button[aria-selected='true']::after { content: ''; position: absolute; inset: auto 0 -3px; border-block-end: 2px solid var(--cr-color-active); box-shadow: 0 -1px 0 light-dark(transparent, var(--cr-color-active-border)); }
   .cr-tab-list > button > span { padding: .0625rem .3125rem; border-radius: var(--cr-radius-md); background: var(--cr-color-subtle); font-size: .625rem; }
+  /* A count that is still loading: a placeholder the size of a two-digit count. */
+  .cr-tab-list > button > .cr-tab-count-skeleton.cr-skeleton { flex: 0 0 auto; inline-size: 1.25rem; block-size: 1rem; padding: 0; background: var(--cr-color-border); }
   .cr-tab-content { padding-block: 1.25rem; }
   .cr-tabs[data-variant='pill'] > .cr-tab-list { display: inline-flex; gap: 2px; border: 1px solid var(--cr-color-border); background: var(--cr-color-subtle); border-radius: calc(var(--cr-radius-md) + 4px); max-inline-size: 100%; box-sizing: border-box; }
   .cr-tabs[data-variant='pill'] > .cr-tab-list > button { padding-inline: .75rem; border-radius: var(--cr-radius-md); }

@@ -1,7 +1,7 @@
 import { Children, useEffect, useId, useRef, useState } from 'react';
 import type { ComponentPropsWithRef, CSSProperties, DragEvent, ReactNode } from 'react';
 import { ChevronsLeft } from 'lucide-react';
-import { Badge, IconButton } from './components';
+import { Badge, IconButton, Skeleton } from './components';
 import type { Tone } from './components';
 import type { CategoryColor } from './tokens';
 import { Text } from './Text';
@@ -12,9 +12,9 @@ export interface SwimlaneItemLabel {
   other: string;
 }
 
-export interface SwimlaneProps extends Omit<ComponentPropsWithRef<'section'>, 'title' | 'children'> {
-  title: string;
-  count: number;
+interface SwimlaneBaseProps extends Omit<ComponentPropsWithRef<'section'>, 'title' | 'children'> {
+  /** Accessible name of a loading lane that has no title. Defaults to 'Loading lane'. */
+  loadingLabel?: string;
   tone?: Tone;
   /** Categorical color for the lane accent, tag, and dot. Overrides tone for color only. */
   accent?: CategoryColor;
@@ -39,12 +39,22 @@ export interface SwimlaneProps extends Omit<ComponentPropsWithRef<'section'>, 't
   density?: 'default' | 'compact';
 }
 
+export type SwimlaneProps = SwimlaneBaseProps & (
+  | { title: string; count: number; loading?: boolean }
+  /**
+   * A lane whose header is not known yet: placeholders stand in for the count, and for the title when there is none.
+   * It shows no collapse controls and no empty state, and is marked busy.
+   */
+  | { title?: string; count?: number; loading: true }
+);
+
 const defaultItemLabel: SwimlaneItemLabel = { one: 'item', other: 'items' };
 
 /** A status column surface; card data and board actions remain with the consumer. */
 export function Swimlane({
-  title, count, tone = 'neutral', accent, description, action, children, emptyContent, collapsible, collapsed, defaultCollapsed,
-  onCollapsedChange, itemLabel = defaultItemLabel, headerStyle = 'tag', variant = 'card', density = 'default',
+  title = '', count = 0, loading = false, loadingLabel = 'Loading lane', tone = 'neutral', accent, description, action, children,
+  emptyContent, collapsible, collapsed, defaultCollapsed, onCollapsedChange, itemLabel = defaultItemLabel, headerStyle = 'tag',
+  variant = 'card', density = 'default',
   onDragOver, onDragLeave, onDrop, className, 'aria-label': ariaLabel, 'aria-labelledby': labelledBy, 'aria-describedby': describedBy, ...props
 }: SwimlaneProps) {
   const id = useId();
@@ -53,7 +63,10 @@ export function Swimlane({
   const focusAfterToggle = useRef(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const collapseRef = useRef<HTMLButtonElement>(null);
-  const isCollapsible = collapsible ?? (collapsed !== undefined || defaultCollapsed !== undefined || onCollapsedChange !== undefined);
+  const wantsCollapsible = collapsible ?? (collapsed !== undefined || defaultCollapsed !== undefined || onCollapsedChange !== undefined);
+  // A loading lane stays open, without collapse controls, until its header is known. It keeps the collapsible
+  // header's height, so the header does not move when the lane loads.
+  const isCollapsible = !loading && wantsCollapsible;
   const isCollapsed = isCollapsible && (collapsed ?? internalCollapsed);
   const itemCount = Number.isFinite(count) ? Math.max(0, Math.floor(count)) : 0;
   const hasDescription = description !== undefined && description !== null && description !== false;
@@ -92,9 +105,21 @@ export function Swimlane({
 
   const titleId = `${id}-title`;
   const itemNoun = itemCount === 1 ? itemLabel.one : itemLabel.other;
-  const heading = headerStyle === 'dot'
-    ? <><span className="cr-swimlane-dot" aria-hidden="true" /><Text size="heading-3" id={titleId} className="cr-swimlane-title">{title}</Text></>
-    : <Text size="heading-3" id={titleId}><Badge className="cr-swimlane-tag" tone={tone} accent={accent} dot><span className="cr-swimlane-title">{title}</span></Badge></Text>;
+  // A loading lane without a title shows a placeholder in its place and keeps a name for assistive technology. The
+  // tag placeholder is a badge-shaped box, so the heading keeps the badge's line height.
+  const placeholderTitle = loading && !title;
+  const loadingName = <span className="cr-sr-only">{loadingLabel}</span>;
+  const heading = placeholderTitle
+    ? headerStyle === 'dot'
+      ? <><span className="cr-swimlane-dot" aria-hidden="true" /><Text size="heading-3" id={titleId} className="cr-swimlane-title-loading">
+        <Skeleton className="cr-swimlane-title-skeleton" />{loadingName}
+      </Text></>
+      : <Text size="heading-3" id={titleId}><Badge className="cr-swimlane-tag cr-swimlane-tag-skeleton" aria-hidden="true">
+        <span className="cr-swimlane-tag-placeholder">{'\u00a0'}</span>
+      </Badge>{loadingName}</Text>
+    : headerStyle === 'dot'
+      ? <><span className="cr-swimlane-dot" aria-hidden="true" /><Text size="heading-3" id={titleId} className="cr-swimlane-title">{title}</Text></>
+      : <Text size="heading-3" id={titleId}><Badge className="cr-swimlane-tag" tone={tone} accent={accent} dot><span className="cr-swimlane-title">{title}</span></Badge></Text>;
   const showDescription = hasDescription && !isCollapsed;
 
   return <section
@@ -103,12 +128,14 @@ export function Swimlane({
     className={['cr-swimlane', className].filter(Boolean).join(' ')}
     data-tone={tone}
     data-accent={accent}
-    data-collapsible={isCollapsible || undefined}
+    data-collapsible={wantsCollapsible || undefined}
     data-collapsed={isCollapsed ? 'true' : undefined}
     data-drop-target={isCollapsed && dropTarget ? 'true' : undefined}
     data-header-style={headerStyle === 'tag' ? undefined : headerStyle}
     data-variant={variant === 'card' ? undefined : variant}
     data-density={density === 'default' ? undefined : density}
+    data-loading={loading || undefined}
+    aria-busy={loading || undefined}
     aria-label={ariaLabel}
     aria-labelledby={labelledBy || (ariaLabel ? undefined : titleId)}
     aria-describedby={[describedBy, showDescription && `${id}-description`].filter(Boolean).join(' ') || undefined}
@@ -130,7 +157,9 @@ export function Swimlane({
         <span className="cr-swimlane-count" aria-hidden="true">{itemCount}</span>
       </button>
     </div> : <header className="cr-swimlane-header">
-      <div className="cr-swimlane-heading">{heading}<span className="cr-swimlane-count">{itemCount}</span></div>
+      <div className="cr-swimlane-heading">{heading}{loading
+        ? <Skeleton className="cr-swimlane-count-skeleton" />
+        : <span className="cr-swimlane-count">{itemCount}</span>}</div>
       {(hasAction || isCollapsible) && <div className="cr-swimlane-action">
         {hasAction && action}
         {isCollapsible && <IconButton
@@ -146,7 +175,7 @@ export function Swimlane({
       </div>}
       {showDescription && <div className="cr-swimlane-description" id={`${id}-description`}>{description}</div>}
     </header>}
-    <div className="cr-swimlane-body" id={isCollapsible ? bodyId : undefined} hidden={isCollapsed || undefined}>{hasContent ? children : <div className="cr-swimlane-empty">{emptyContent !== undefined ? emptyContent : <Text size="body">No items in this lane.</Text>}</div>}</div>
+    <div className="cr-swimlane-body" id={isCollapsible ? bodyId : undefined} hidden={isCollapsed || undefined}>{hasContent || loading ? children : <div className="cr-swimlane-empty">{emptyContent !== undefined ? emptyContent : <Text size="body">No items in this lane.</Text>}</div>}</div>
   </section>;
 }
 

@@ -221,6 +221,8 @@ Set `fill` on an `EmptyState` to grow it into the free space of a flex or grid c
 
 Set `inset` on `Tabs` to give the tab list and the panels a shared inline gutter, such as a full-width page's padding, `panelPadding` to replace the panels' padding (0 for content that pads itself), and `gap` for the space between tabs, such as a fluid `clamp()` in a narrow sidebar.
 
+Set `countLoading` on a `Tabs` item to show a placeholder where its count goes while the count loads, so the tab keeps its width when the count arrives.
+
 `Button` variants are `primary` (the default), `secondary`, `accent`, `ghost`, `danger`, and `link`. A `variant="link"` button looks like link text: it uses the link color with no underline, inherits the surrounding font size and line height, and has no padding, border, or hover background, so it can sit inside a sentence, as in `Task archived. <Button variant="link" onClick={undo}>Undo</Button>`. It is still a native button, so use it for actions and a real `<a href>` for navigation. [Button examples](https://shiiinichi.github.io/chartreuse/#components/button)
 
 `Button`, `ButtonSelect`, `TextField`, `TextArea`, `Select`, `Autocomplete`, `NumberInput`, and `Slider` accept `fullWidth`. It stretches the control to the full width of its container. In a flex row, a field is otherwise only as wide as its control, so set `fullWidth` to fill the remaining space.
@@ -235,7 +237,7 @@ Set `inset` on `Tabs` to give the tab list and the panels a shared inline gutter
 
 `Checkbox`, `Radio` and `Switch` accept `hideLabel` too, for a control that stands alone in a row, such as a checklist editor or a Disclosure's `trailing` slot. The label and hint stay its accessible name and description.
 
-Set `collapsible` on a `TextField` with an `icon`, such as a toolbar search, to show it as a square icon control while it is empty and unfocused. It expands to the free space in a flex row, or the full width of a block container, on focus; it stays open while it has a value and collapses on blur or on Escape while empty. The label is always visually hidden. [TextField examples](https://shiiinichi.github.io/chartreuse/#components/text-field)
+Set `collapsible` on a `TextField` with an `icon`, such as a toolbar search, to show it as a square icon control while it is empty and unfocused. It expands to the free space in a flex row, or the full width of a block container, on focus; it stays open while it has a value and collapses on blur or on Escape while empty. A disabled empty field stays collapsed. The label is always visually hidden. [TextField examples](https://shiiinichi.github.io/chartreuse/#components/text-field)
 
 Set `variant="flush"` on a `TextField` for a search bar across the top of a panel, popover or list column. It drops the box for a full-width bar with a 1px rule below it, which doubles in the focus colour on focus, and keeps its own layout inside a `Form`. Pair it with `hideLabel` and an `icon`, and a flush plain `List` below it; don't combine it with `collapsible`.
 
@@ -304,6 +306,8 @@ Set `replyStyle="panel"` on a `CommentThread` to put each reply, with its ask, o
 `RunStatus` is that running status: a bordered row with a spinner, the current step as `label` (truncated, with `title` as its tooltip), the `elapsed` time, and a Stop button when `onStop` is set. Only a hidden status summary of the step is announced, never the timer, and below 360px Stop shows only its icon.
 
 `Swimlane` displays task-board columns with a count beside the status tag and a header action on the right. The count uses the same 11px type size as `Badge`. Columns share surface styles, body insets, card spacing, and empty-state layouts. The caller supplies cards, counts, and actions. Lanes can collapse to a 48px rail, take a categorical `accent` (`cat-1` … `cat-8`), use a dot header, and sit flush and compact inside `SwimlaneGroup` for a single-surface board. Titles stay on one line and truncate in narrow lanes so header actions never wrap. Set `laneWidth` on `SwimlaneGroup` (a number in pixels or any CSS length) to give every expanded lane a fixed width; the group then scrolls horizontally, which keeps titles whole on boards with many stages.
+
+Set `loading` on a `Swimlane` whose header is not known yet, such as before a board's stages arrive. Placeholders stand in for the count, and for the title when none is given; the lane drops its collapse controls and empty state and is marked busy. Put placeholder cards in it, such as `TaskCard` shapes made from `Skeleton`.
 
 An `EmptyState` in an empty lane takes the lane's tint for its icon tile instead of the success tint. Set `--cr-empty-state-icon-bg` on a wrapper to choose another tile fill.
 

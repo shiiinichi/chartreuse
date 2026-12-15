@@ -49,6 +49,28 @@ test('a collapsible Swimlane names its collapse and expand buttons and keeps the
   assert.ok(!closed.includes('<header'), 'the collapsed lane has no header');
 });
 
+test('a loading Swimlane shows title and count placeholders, is busy, and has no collapse controls or empty state', () => {
+  const untitled = render(Swimlane, { loading: true, collapsible: true, headerStyle: 'dot' });
+  assert.match(untitled, /aria-busy="true"/);
+  assert.match(untitled, /data-loading="true"/);
+  assert.match(untitled, /data-collapsible="true"/, 'keeps the collapsible header row');
+  assert.match(untitled, /cr-swimlane-title-skeleton/);
+  assert.match(untitled, /cr-swimlane-count-skeleton/);
+  assert.match(untitled, /<span class="cr-sr-only">Loading lane<\/span>/);
+  assert.ok(!untitled.includes('<button'), 'no collapse button');
+  assert.ok(!untitled.includes('cr-swimlane-empty'), 'no empty state');
+  assert.ok(!untitled.includes('class="cr-swimlane-count"'), 'no count');
+
+  const tag = render(Swimlane, { loading: true, loadingLabel: 'Loading stage' });
+  assert.match(tag, /<span aria-hidden="true" class="cr-badge cr-swimlane-tag cr-swimlane-tag-skeleton"/);
+  assert.match(tag, /Loading stage/);
+
+  const titled = render(Swimlane, { title: 'In review', count: 4, loading: true });
+  assert.match(titled, /cr-swimlane-title">In review/);
+  assert.ok(!titled.includes('cr-swimlane-title-skeleton') && !titled.includes('cr-swimlane-tag-skeleton'));
+  assert.match(titled, /cr-swimlane-count-skeleton/);
+});
+
 test('Swimlane itemLabel overrides the noun, and plurals follow the count', () => {
   assert.equal(toggleName(render(Swimlane, { title: 'Done', count: 0, defaultCollapsed: true })), 'Expand Done, 0 items');
   assert.equal(toggleName(render(Swimlane, { title: 'Done', count: 5, defaultCollapsed: true, itemLabel: { one: 'task', other: 'tasks' } })), 'Expand Done, 5 tasks');

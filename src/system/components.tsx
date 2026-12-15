@@ -179,7 +179,12 @@ export function Progress({ value, label, max = 100, size = 'sm', showLabel = fal
   return <div className="cr-progress-group">{(showLabel || hasValueText) && <div className="cr-progress-heading">{showLabel && <label className="cr-progress-label" htmlFor={id}>{label}</label>}{hasValueText && <span className="cr-progress-value">{valueText}</span>}</div>}{bar}{hasDescription && <div className="cr-progress-description" id={`${generatedId}-description`}>{description}</div>}</div>;
 }
 
-export interface TabItem { value: string; label: string; icon?: IconSource; count?: number; content: ReactNode }
+export interface TabItem {
+  value: string; label: string; icon?: IconSource; count?: number;
+  /** Shows a placeholder where the count goes, for a count that is still loading. Takes precedence over count. */
+  countLoading?: boolean;
+  content: ReactNode;
+}
 export interface TabsProps {
   items: TabItem[];
   label: string;
@@ -322,7 +327,7 @@ export function Tabs({ items, label, defaultValue, value, onValueChange, variant
       event.preventDefault();
       event.stopPropagation();
     }}>
-    {items.map(({ value: key, label: text, icon, count }, index) => <button key={key} type="button" role="tab" id={`${id}-tab-${key}`} aria-selected={selected === key} tabIndex={selected === key ? 0 : -1} onClick={() => change(key)} onKeyDown={event => {
+    {items.map(({ value: key, label: text, icon, count, countLoading }, index) => <button key={key} type="button" role="tab" id={`${id}-tab-${key}`} aria-selected={selected === key} tabIndex={selected === key ? 0 : -1} onClick={() => change(key)} onKeyDown={event => {
       const rtl = getComputedStyle(event.currentTarget).direction === 'rtl';
       const next = event.key === 'Home' ? 0 : event.key === 'End' ? items.length - 1 : event.key === 'ArrowRight' ? (index + (rtl ? -1 : 1) + items.length) % items.length : event.key === 'ArrowLeft' ? (index + (rtl ? 1 : -1) + items.length) % items.length : null;
       if (next === null) return;
@@ -331,7 +336,8 @@ export function Tabs({ items, label, defaultValue, value, onValueChange, variant
       const tab = event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('[role="tab"]')[next];
       tab?.focus();
       tab?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-    }}>{renderIcon(icon, { size: 15 })}{text}{count !== undefined && <span>{count}</span>}</button>)}
+    }}>{renderIcon(icon, { size: 15 })}{text}{countLoading ? <Skeleton className="cr-tab-count-skeleton" />
+      : count !== undefined && <span>{count}</span>}</button>)}
   </div>{items.map(item => <div key={item.value} role="tabpanel" aria-labelledby={`${id}-tab-${item.value}`} hidden={selected !== item.value} tabIndex={selected === item.value ? 0 : -1}><div className="cr-tab-content">{item.content}</div></div>)}</div>;
 }
 

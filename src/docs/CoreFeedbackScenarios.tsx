@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Activity, BookOpen, FolderOpen, LayoutDashboard, MessagesSquare, Search, Settings } from 'lucide-react';
+import { Activity, Archive, BookOpen, FolderOpen, LayoutDashboard, MessagesSquare, Search, Settings } from 'lucide-react';
 import { Breadcrumbs, Button, Card, EmptyState, Progress, Select, Skeleton, Spinner, Switch, Tabs, TextField } from '../system/components';
 import type { EmptyStateProps } from '../system/components';
 import { SegmentedControl } from '../system/SegmentedControl';
@@ -333,6 +333,17 @@ export function TabsScenarios() {
       '    content: <Text size="body">Configure workspace access and notifications.</Text> },',
       ']} />',
     )}><Tabs label="Counted workspace tabs" variant="pill" items={[{ value: 'board', label: 'Board', icon: LayoutDashboard, count: 4, content: <Text size="body" className="core-example-note">Four tasks in this workspace.</Text> }, { value: 'activity', label: 'Activity', icon: Activity, count: 2, content: <Text size="body" className="core-example-note">Two activity entries in this workspace.</Text> }, { value: 'settings', label: 'Settings', icon: Settings, content: <Text size="body" className="core-example-note">Configure workspace access and notifications.</Text> }]} /></Showcase>
+    <Showcase title="Loading counts" description="countLoading shows a placeholder where a count goes while it loads, so the tab keeps its width when the count arrives." code={snippet(
+      'import { Archive, LayoutDashboard } from "lucide-react";',
+      'import { Tabs, Text } from "@chartreuse/ui";',
+      '',
+      '<Tabs label="Loading workspace tabs" items={[',
+      '  { value: "board", label: "Board", icon: LayoutDashboard, countLoading: true,',
+      '    content: <Text size="body">Loading tasks.</Text> },',
+      '  { value: "archived", label: "Archived", icon: Archive, countLoading: true,',
+      '    content: <Text size="body">Loading archived tasks.</Text> },',
+      ']} />',
+    )}><Tabs label="Loading workspace tabs" items={[{ value: 'board', label: 'Board', icon: LayoutDashboard, countLoading: true, content: <Text size="body" className="core-example-note">Loading tasks.</Text> }, { value: 'archived', label: 'Archived', icon: Archive, countLoading: true, content: <Text size="body" className="core-example-note">Loading archived tasks.</Text> }]} /></Showcase>
     <Showcase title="Page gutter" description="inset gives the tab list and the panels one inline gutter, such as a full-width page’s padding. panelPadding replaces the panels’ padding, and gap the space between tabs." code={[
       "import { Tabs, Text } from '@chartreuse/ui';",
       '',

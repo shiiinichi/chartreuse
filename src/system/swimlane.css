@@ -25,6 +25,13 @@
   /* Accent: a categorical color overrides the tone for color only. */
   .cr-swimlane[data-accent] { --cr-swimlane-accent: var(--tone-fg); --cr-swimlane-tint: var(--tone-bg); }
 
+  /* Loading header: a title placeholder on the heading's line, and a count placeholder the size of the count. */
+  .cr-swimlane-heading > .cr-swimlane-title-loading { display: flex; align-items: center; min-block-size: 1.5em; }
+  .cr-swimlane-title-skeleton.cr-skeleton { flex: 0 1 6rem; inline-size: 6rem; min-inline-size: 0; block-size: .75em; }
+  .cr-swimlane-tag.cr-swimlane-tag-skeleton { background: var(--cr-color-border); color: transparent; animation: cr-pulse 1.8s ease-in-out infinite; }
+  .cr-swimlane-tag-placeholder { inline-size: 5rem; }
+  .cr-swimlane-count-skeleton.cr-skeleton { flex: 0 0 auto; inline-size: 24px; block-size: 24px; }
+  .cr-swimlane[data-header-style='dot'] .cr-swimlane-count-skeleton.cr-skeleton { border-radius: var(--cr-radius-full); }
   /* Dot header style. */
   .cr-swimlane-dot { flex: 0 0 auto; inline-size: 8px; block-size: 8px; border-radius: 50%; background: var(--cr-swimlane-accent); }
   .cr-swimlane[data-header-style='dot'] .cr-swimlane-heading > h3 { font-size: .875rem; font-weight: 650; line-height: 1.5; }
@@ -76,6 +83,7 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .cr-swimlane[data-collapsible] { transition: none; }
+    .cr-swimlane-tag-skeleton { animation: none; }
   }
   @media (forced-colors: active) {
     .cr-swimlane, .cr-swimlane-count, .cr-swimlane-empty { border-color: CanvasText; }

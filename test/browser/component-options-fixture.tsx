@@ -81,6 +81,9 @@ function Fixture() {
       <div style={{ inlineSize: 600 }}>
         <Tabs label="Default tabs" items={[{ value: 'one', label: 'One', content: <p data-testid="default-content">One</p> }, { value: 'two', label: 'Two', content: <p>Two</p> }]} />
       </div>
+      <div data-testid="count-tabs">
+        <Tabs label="Counted tabs" items={[{ value: 'one', label: 'One', count: 12, content: <p>One</p> }, { value: 'two', label: 'Two', countLoading: true, count: 12, content: <p>Two</p> }]} />
+      </div>
     </section>
 
     <section aria-label="Lists" style={{ display: 'grid', gap: 16, inlineSize: 400 }}>
@@ -137,6 +140,21 @@ function Fixture() {
         </div>
         <TextField data-testid="outline-form-input" label="Outline in a form" hideLabel />
       </Form>
+    </section>
+
+    <section aria-label="Collapsible fields" style={{ display: 'flex', gap: 12, alignItems: 'center', inlineSize: 400 }}>
+      <span style={{ marginInlineEnd: 'auto' }}>Toolbar</span>
+      <TextField data-testid="collapsed-enabled" label="Search enabled" collapsible size="sm" type="search" icon={Search} placeholder="Search" />
+      <TextField data-testid="collapsed-disabled" label="Search disabled" collapsible size="sm" type="search" icon={Search} placeholder="Search" disabled />
+      <TextField data-testid="filled-disabled" label="Search filled" collapsible size="sm" type="search" icon={Search} placeholder="Search" defaultValue="cards" disabled />
+    </section>
+
+    <section aria-label="Loading lanes" style={{ display: 'flex', gap: 12, alignItems: 'start' }}>
+      <Swimlane data-testid="lane-loaded" title="To do" count={3} headerStyle="dot" collapsible><p>Card</p></Swimlane>
+      <Swimlane data-testid="lane-loading" loading headerStyle="dot" collapsible><p>Placeholder</p></Swimlane>
+      <Swimlane data-testid="lane-loaded-tag" title="Doing" count={2}><p>Card</p></Swimlane>
+      <Swimlane data-testid="lane-loading-tag" loading><p>Placeholder</p></Swimlane>
+      <Swimlane data-testid="lane-loading-titled" title="In review" loading>{null}</Swimlane>
     </section>
 
     <section aria-label="Lanes" style={{ display: 'flex', gap: 12 }}>

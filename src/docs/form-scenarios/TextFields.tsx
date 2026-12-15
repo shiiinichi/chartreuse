@@ -330,6 +330,21 @@ function CollapsibleSearch() {
   </FormScenario>;
 }
 
+function DisabledCollapsibleSearch() {
+  const rowStyle = { display: 'flex', alignItems: 'center', gap: 'var(--cr-space-3)' };
+  return <FormScenario title="Disabled collapsible search" description="A disabled empty field stays collapsed, with the disabled look, such as while a list loads. It keeps the toolbar layout it will have once enabled."
+    code={formCode('Button, Text, TextField', `const rowStyle = { display: 'flex', alignItems: 'center', gap: 'var(--cr-space-3)' };
+
+<div style={rowStyle}>
+  <Text size="heading-3" style={{ marginInlineEnd: 'auto' }}>Tasks</Text>
+  <TextField label="Search tasks" collapsible name="taskSearch" type="search"
+    size="sm" icon={Search} placeholder="Search tasks…" disabled />
+  <Button size="sm" variant="secondary" disabled>New task</Button>
+</div>`, '', "import { Search } from 'lucide-react';")}>
+    <div style={rowStyle}><Text size="heading-3" style={{ marginInlineEnd: 'auto' }}>Tasks</Text><TextField label="Search tasks" collapsible name="taskSearch" type="search" size="sm" icon={Search} placeholder="Search tasks…" disabled /><Button size="sm" variant="secondary" disabled>New task</Button></div>
+  </FormScenario>;
+}
+
 export function TextFieldScenarios() {
   return <ExampleGallery className="form-scenarios">
     <TextFieldSizes />
@@ -355,6 +370,7 @@ export function TextFieldScenarios() {
     <FullWidthTextField />
     <HiddenLabelTextField />
     <CollapsibleSearch />
+    <DisabledCollapsibleSearch />
     <FlushSearch />
     <PrefixForm />
     <PasswordVisibility />

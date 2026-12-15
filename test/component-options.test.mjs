@@ -46,6 +46,16 @@ test('Disclosure renders trailing content in the summary, and titleWeight and va
   for (const name of ['trailing', 'titleWeight', 'variant']) prop('Disclosure', name);
 });
 
+test('Tabs countLoading replaces the count with a hidden placeholder', () => {
+  const markup = renderToStaticMarkup(h(Tabs, { label: 'Views', items: [
+    { value: 'one', label: 'One', count: 7, content: 'One' },
+    { value: 'two', label: 'Two', count: 9, countLoading: true, content: 'Two' },
+  ] }));
+  assert.match(markup, />One<span>7<\/span><\/button>/);
+  assert.match(markup, />Two<span class="cr-skeleton cr-tab-count-skeleton" aria-hidden="true"><\/span><\/button>/);
+  assert.ok(!markup.includes('<span>9</span>'));
+});
+
 test('Tabs inset, panelPadding, and gap become CSS variables on the root', () => {
   const items = [{ value: 'a', label: 'A', content: 'A' }];
   assert.doesNotMatch(renderToStaticMarkup(h(Tabs, { label: 'Views', items })), /style=|data-inset|data-gap|data-panel-padding/);
