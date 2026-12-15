@@ -3,6 +3,7 @@ import { Eye, EyeOff, Search, X } from 'lucide-react';
 import { Button, TextArea, TextField } from '../../system/components';
 import { Flex } from '../../system/Flex';
 import { Grid, GridItem } from '../../system/Grid';
+import { List } from '../../system/List';
 import { ExampleGallery, FormActions, FormScenario, ScenarioForm, formCode } from './shared';
 import { Text } from '../../system';
 import './text-field-examples.css';
@@ -289,6 +290,31 @@ function HiddenLabelTextField() {
   </FormScenario>;
 }
 
+const flushViews = ['Board', 'Calendar', 'List', 'Timeline'];
+
+function FlushSearch() {
+  const [query, setQuery] = useState('');
+  const shown = flushViews.filter(view => view.toLowerCase().includes(query.trim().toLowerCase()));
+  const panelStyle = { maxInlineSize: 320, border: '1px solid var(--cr-color-border)', borderRadius: 'var(--cr-radius-md)', background: 'var(--cr-color-surface)', overflow: 'hidden' };
+  return <FormScenario title="Flush search" description={'Set variant="flush" for a search bar across the top of a panel or popover. It drops the box for a rule below it and fills the panel’s width, with no padding around it.'}
+    code={formCode('List, TextField', `export function FlushSearchExample() {
+  const views = ['Board', 'Calendar', 'List', 'Timeline'];
+  const [query, setQuery] = useState('');
+  const shown = views.filter(view => view.toLowerCase().includes(query.trim().toLowerCase()));
+  return <div style={{ maxInlineSize: 320, border: '1px solid var(--cr-color-border)',
+    borderRadius: 'var(--cr-radius-md)', background: 'var(--cr-color-surface)', overflow: 'hidden' }}>
+    <TextField label="Search views" hideLabel variant="flush" type="search" icon={Search}
+      placeholder="Search views" value={query} onChange={event => setQuery(event.currentTarget.value)} />
+    <List variant="plain" flush aria-label="Views" items={shown.map(view => ({ id: view, title: view, onClick: () => {} }))} />
+  </div>;
+}`, 'useState', "import { Search } from 'lucide-react';")}>
+    <div style={panelStyle}>
+      <TextField label="Search views" hideLabel variant="flush" type="search" icon={Search} placeholder="Search views" value={query} onChange={event => setQuery(event.currentTarget.value)} />
+      <List variant="plain" flush aria-label="Views" items={shown.map(view => ({ id: view, title: view, onClick: () => {} }))} />
+    </div>
+  </FormScenario>;
+}
+
 function CollapsibleSearch() {
   const rowStyle = { display: 'flex', alignItems: 'center', gap: 'var(--cr-space-3)' };
   return <FormScenario title="Collapsible search" description="Set collapsible to show an empty field as a square icon control. It expands to the available width on focus and collapses again on blur or Escape while empty."
@@ -329,6 +355,7 @@ export function TextFieldScenarios() {
     <FullWidthTextField />
     <HiddenLabelTextField />
     <CollapsibleSearch />
+    <FlushSearch />
     <PrefixForm />
     <PasswordVisibility />
     <ClearableQuery />

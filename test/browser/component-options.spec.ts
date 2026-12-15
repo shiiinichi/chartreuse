@@ -255,3 +255,53 @@ test("an empty lane's EmptyState tile takes the lane tint; elsewhere it stays th
   expect(plain).toBe(success);
   expect(tile).not.toBe(plain);
 });
+
+test('a flush TextField is a full-width bar with a rule below, on its panel’s edges, in a Form too', async ({ page }) => {
+  await open(page);
+  const panel = await box(page.getByTestId('flush-panel'));
+  const input = page.getByTestId('flush-input');
+  const field = await box(input);
+  // Inside the panel's 1px border on every side but the bottom, where the list follows; md height.
+  expect([field.x - panel.x, field.y - panel.y, panel.x + panel.width - (field.x + field.width), field.height]).toEqual([1, 1, 1, 40]);
+  expect(await style(input, 'border-top-width')).toBe('0px');
+  expect(await style(input, 'border-left-width')).toBe('0px');
+  expect(await style(input, 'border-bottom-width')).toBe('1px');
+  expect(await style(input, 'border-bottom-left-radius')).toBe('0px');
+  expect(await style(input, 'background-color')).toBe('rgba(0, 0, 0, 0)');
+  const rule = await style(input, 'border-bottom-color');
+  expect(rule).toBe(await style(page.getByTestId('flush-panel'), 'border-top-color'));
+  // The icon sits 12px in, the text 36px in, and the list starts right below the rule.
+  const icon = await box(page.getByTestId('flush-panel').locator('.cr-input-wrap > svg'));
+  expect(icon.x - field.x).toBe(12);
+  expect(await style(input, 'padding-left')).toBe('36px');
+  expect((await box(page.getByTestId('flush-list'))).y).toBe(field.y + field.height);
+  // The rule keeps its colour on hover and is drawn twice as heavy, inside, in the focus colour on focus.
+  await input.hover();
+  expect(await style(input, 'border-bottom-color')).toBe(rule);
+  await input.focus();
+  const focus = await style(input, 'border-bottom-color');
+  expect(focus).not.toBe(rule);
+  expect(await style(input, 'box-shadow')).toBe(`${focus} 0px -1px 0px 0px inset`);
+  expect((await box(input)).height).toBe(40);
+
+  // In a Form the flush field still starts at its panel's top edge, with no hidden label row above it, while an
+  // outline field there keeps the form grid.
+  const formPanel = await box(page.getByTestId('flush-form-panel'));
+  const formInput = page.getByTestId('flush-form-input');
+  expect((await box(formInput)).y - formPanel.y).toBe(1);
+  expect(await style(page.locator('.cr-field', { has: formInput }), 'display')).toBe('flex');
+  expect(await style(page.locator('.cr-field', { has: page.getByTestId('outline-form-input') }), 'display')).toBe('grid');
+  // A required, empty flush field turns its rule red once the user has interacted with it.
+  await formInput.fill('x');
+  await formInput.fill('');
+  await formInput.blur();
+  const danger = await page.evaluate(() => {
+    const probe = document.body.appendChild(document.createElement('span'));
+    probe.style.color = 'var(--cr-color-danger)';
+    const color = getComputedStyle(probe).color;
+    probe.remove();
+    return color;
+  });
+  expect(await style(formInput, 'border-bottom-color')).toBe(danger);
+});
+

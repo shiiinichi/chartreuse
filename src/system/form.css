@@ -14,7 +14,8 @@
     display: flex; flex-direction: column; align-items: stretch; gap: var(--cr-space-4); min-inline-size: 0;
   }
   .cr-form-body > * { min-inline-size: 0; max-inline-size: 100%; }
-  .cr-form-body :is(.cr-field, .cr-file-picker, .cr-path-selector) {
+  /* A flush field is a bar on a panel's edge, not a form row, so it keeps its own layout, even in a popover in a form. */
+  .cr-form-body :is(.cr-field:not([data-variant='flush']), .cr-file-picker, .cr-path-selector) {
     display: grid; grid-template-columns: var(--cr-form-field-columns); align-items: start; row-gap: var(--cr-space-2); column-gap: var(--cr-space-4); min-inline-size: 0;
   }
   .cr-form-body :is(.cr-field, .cr-file-picker, .cr-path-selector) > :where(:not(label, .cr-slider-header, .cr-autocomplete-popup)) { grid-column: var(--cr-form-control-column); min-inline-size: 0; }

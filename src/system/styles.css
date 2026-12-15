@@ -200,6 +200,12 @@
     outline-offset: 0;
   }
   .cr-input:disabled { opacity: .5; cursor: not-allowed; }
+  /* Flush: a full-width bar with a rule below instead of a box, so it sits on a panel's edge. The rule keeps its colour
+     on hover, turns red when invalid, and doubles in the focus colour on focus, drawn inside so nothing moves. */
+  .cr-field[data-variant='flush'] { box-sizing: border-box; inline-size: 100%; }
+  .cr-field[data-variant='flush'] .cr-input { background: transparent; border-width: 0 0 1px; border-color: var(--cr-color-border); border-radius: 0; }
+  .cr-field[data-variant='flush'] .cr-input:is([aria-invalid='true'], :user-invalid) { border-color: var(--cr-color-danger); }
+  .cr-field[data-variant='flush'] .cr-input:focus { border-color: var(--cr-color-focus); box-shadow: inset 0 -1px 0 var(--cr-color-focus); }
   textarea.cr-input { min-block-size: 100px; resize: vertical; }
   /* Collapsible field: a square icon control while empty and unfocused; it grows to the available
      width on focus: flex-grow fills the free space in a flex row without squeezing siblings, and

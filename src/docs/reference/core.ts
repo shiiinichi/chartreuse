@@ -199,6 +199,7 @@ export const coreReferences: ComponentReference[] = [
       { name: 'id', type: 'string', defaultValue: 'Generated with useId()', description: 'The native input ID, also used for the label association and generated description IDs.' },
       { name: 'fullWidth', type: 'boolean', defaultValue: 'false', description: 'Stretches the field to the full width of its container, including inside flex rows.' },
       { name: 'collapsible', type: 'boolean', defaultValue: 'false', description: 'Shows the field as a square icon control, matching the size preset (44px for md on coarse pointers, matching its touch height), while it is empty and unfocused. It expands to the available width on focus, stays expanded while it has a value, and collapses on blur or on Escape while empty. Visually hides the label.' },
+      { name: 'variant', type: "'outline' | 'flush'", defaultValue: "'outline'", description: 'outline draws the input as a bordered box. flush draws a full-width bar with a rule below it and no box, for a search bar on the edge of a panel, popover or list: the field fills its container, and its focus shows as a heavier rule in the focus colour.' },
       { name: 'className', type: 'string', description: 'Additional classes on the outer field wrapper.' },
       { name: 'onChange', type: '(event: ChangeEvent<HTMLInputElement>) => void', description: 'The native input change callback. Use event.currentTarget.value for the text.' },
     ],
@@ -207,7 +208,8 @@ export const coreReferences: ComponentReference[] = [
       'The focus highlight fades outward from the fixed field border and appears instantly on focus.',
       'Controlled value and uncontrolled defaultValue follow React’s native input API.', 'Use native required, type, minLength, pattern, and autoComplete where appropriate. Native constraints and application logic own validation; error displays application-supplied feedback.',
       'When using hideLabel, retain visible context that identifies the field’s purpose. A placeholder alone is not a label.',
-      'Use collapsible with an icon, such as a search icon in a toolbar row. When expanded it fills the free space in a flex row, or the full width of a block or grid container. Collapsible fields always set a placeholder (a space when none is given) because the empty state is detected with :placeholder-shown.'],
+      'Use collapsible with an icon, such as a search icon in a toolbar row. When expanded it fills the free space in a flex row, or the full width of a block or grid container. Collapsible fields always set a placeholder (a space when none is given) because the empty state is detected with :placeholder-shown.',
+      'Use variant="flush" with hideLabel and an icon for a search bar across the top of a panel or popover, with no padding around it, above a flush plain List. Its icon and text use the input’s usual 12px and 36px insets, so they line up with narrow List rows. Inside a Form it keeps its own layout rather than the form’s label and control grid. Do not combine it with collapsible.'],
   },
   {
     name: 'TextArea',

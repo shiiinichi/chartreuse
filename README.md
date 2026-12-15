@@ -237,6 +237,8 @@ Set `inset` on `Tabs` to give the tab list and the panels a shared inline gutter
 
 Set `collapsible` on a `TextField` with an `icon`, such as a toolbar search, to show it as a square icon control while it is empty and unfocused. It expands to the free space in a flex row, or the full width of a block container, on focus; it stays open while it has a value and collapses on blur or on Escape while empty. The label is always visually hidden. [TextField examples](https://shiiinichi.github.io/chartreuse/#components/text-field)
 
+Set `variant="flush"` on a `TextField` for a search bar across the top of a panel, popover or list column. It drops the box for a full-width bar with a 1px rule below it, which doubles in the focus colour on focus, and keeps its own layout inside a `Form`. Pair it with `hideLabel` and an `icon`, and a flush plain `List` below it; don't combine it with `collapsible`.
+
 `Breadcrumbs` uses chevrons by default. Set `separator` to decorative text or JSX, or pass `null` to hide separators.
 
 `Dialog` uses a 10px gutter with a centered grip when `resizableSplit` is set. Drag the divider or use the arrow keys while it has keyboard focus.
@@ -387,7 +389,7 @@ Field helper text appears below its control, both inside and outside Form. This 
 
 The [Form examples](http://127.0.0.1:5173/#components/form) and [FormLayout examples](http://127.0.0.1:5173/#components/form-layout) include layout switching, long labels, inline filtering, mixed groups, independent feedback, and a nested-profile result stored within the example. Native form names are mapped into that result, and the example handles validation and saved values.
 
-The TextField and TextArea examples cover password visibility, clear/refocus, character limits and counts, local search, focus/select actions, and a limited multiline note. Each scenario has matching Preview/Code content.
+The TextField and TextArea examples cover password visibility, clear/refocus, character limits and counts, local search, a flush search bar, focus/select actions, and a limited multiline note. Each scenario has matching Preview/Code content.
 
 ## Tooltips
 

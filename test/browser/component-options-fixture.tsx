@@ -1,9 +1,9 @@
 import { StrictMode, useState } from 'react';
 import type { CSSProperties } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Bot, LayoutDashboard, MessagesSquare, Settings, SlidersHorizontal } from 'lucide-react';
+import { Bot, LayoutDashboard, MessagesSquare, Search, Settings, SlidersHorizontal } from 'lucide-react';
 import {
-  Badge, Button, ButtonSelect, Checkbox, Disclosure, EmptyState, List, Navbar, NavbarItem, NavbarItemGroup,
+  Badge, Button, ButtonSelect, Checkbox, Disclosure, EmptyState, Form, List, Navbar, NavbarItem, NavbarItemGroup,
   SegmentedControl, SplitButton, Swimlane, Switch, Tabs, TextField,
 } from '../../src/system';
 import '../../src/system/styles.css';
@@ -123,6 +123,20 @@ function Fixture() {
       <ButtonSelect variant="secondary" panelPadding={5} panelWidth="20rem" content={<p data-testid="panel-content">Filters</p>}>Filters</ButtonSelect>
       <ButtonSelect variant="secondary" content={<p>Default panel</p>}>Default panel</ButtonSelect>
       <SplitButton variant="secondary" menuLabel="Agent" panelPadding={4} panelWidth={240} content={<p>Agent panel</p>}>Ask agent</SplitButton>
+    </section>
+
+    <section aria-label="Flush fields" style={{ display: 'flex', gap: 12, alignItems: 'start' }}>
+      <div data-testid="flush-panel" style={{ inlineSize: 280, border: '1px solid var(--cr-color-border)' }}>
+        <TextField data-testid="flush-input" label="Search views" hideLabel variant="flush" icon={Search} placeholder="Search views" />
+        <List data-testid="flush-list" variant="plain" flush aria-label="Views" items={[{ id: 'board', title: 'Board', onClick: () => {} }]} />
+      </div>
+      {/* In a Form, a flush field keeps its own layout instead of the form's label and control grid. */}
+      <Form aria-label="Flush form" style={{ inlineSize: 280 }}>
+        <div data-testid="flush-form-panel" style={{ border: '1px solid var(--cr-color-border)' }}>
+          <TextField data-testid="flush-form-input" label="Search in a form" hideLabel variant="flush" icon={Search} required />
+        </div>
+        <TextField data-testid="outline-form-input" label="Outline in a form" hideLabel />
+      </Form>
     </section>
 
     <section aria-label="Lanes" style={{ display: 'flex', gap: 12 }}>
