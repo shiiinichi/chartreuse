@@ -202,6 +202,18 @@ function GettingStarted({ navigate }: { navigate: Navigate }) {
 
 const releases = [
   {
+    version: '1.41.0',
+    date: '2026-12-15',
+    title: 'Loading lanes and tab counts',
+    summary: 'Swimlane loading and Tabs countLoading show placeholders while a board loads, and a disabled empty collapsible TextField now stays collapsed.',
+    changes: [
+      'Swimlane adds loading for a lane whose header is not known yet. Placeholders stand in for the count, and for the title when none is given: a badge-shaped box for the tag header, a line for the dot header. The lane keeps its header height, shows no collapse controls or empty state, and is marked aria-busy. loadingLabel names an untitled loading lane. Set the collapse props the loaded lane will have to keep the 32px collapsible header row.',
+      'Tabs items add countLoading, which shows a placeholder the size of a two-digit count where the count goes.',
+      'A collapsible TextField that is disabled and empty stays a square icon control, faded like other disabled fields, with a muted icon and no hover or pointer. It expanded to its full width before.',
+      'The Swimlane page adds a Loading board recipe, the Tabs page a Loading counts example, and the TextField page a Disabled collapsible search example.',
+    ],
+  },
+  {
     version: '1.40.0',
     date: '2026-12-15',
     title: 'Flush search bars',
