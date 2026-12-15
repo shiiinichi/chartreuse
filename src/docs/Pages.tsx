@@ -202,6 +202,16 @@ function GettingStarted({ navigate }: { navigate: Navigate }) {
 
 const releases = [
   {
+    version: '1.40.0',
+    date: '2026-12-15',
+    title: 'Flush search bars',
+    summary: 'TextField variant="flush" draws a search bar across the top of a panel, popover or list column: no box, the full width, and a rule below it.',
+    changes: [
+      'The rule keeps its colour on hover, turns red when the field is invalid, and doubles in the focus colour on focus, drawn inside the field so its height never changes.',
+      'Inside a Form, a flush field keeps its own layout rather than the form’s label and control grid, so a hidden label adds no gap above it. The default variant="outline" is unchanged.',
+    ],
+  },
+  {
     version: '1.39.0',
     date: '2026-12-14',
     title: 'Trailing Tree menu chevrons',
