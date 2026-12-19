@@ -202,6 +202,17 @@ function GettingStarted({ navigate }: { navigate: Navigate }) {
 
 const releases = [
   {
+    version: '1.42.0',
+    date: '2026-12-19',
+    title: 'Mermaid 13',
+    summary: 'MarkdownRenderer draws its diagrams with Mermaid 13, which adds much less code to an app and no file over 500 kB.',
+    changes: [
+      'Mermaid moves from 12.3.0 to 13.0.0. Each diagram type loads on its own, and the large parser and ELK files are gone from an app\'s build.',
+      'Diagrams look a little different: edge labels sit in small boxes, some shapes are wider, and a Gantt chart draws 1200px wide and scrolls sideways.',
+      'A diagram that asks for an ELK layout is drawn with Mermaid\'s own layout instead, because Mermaid no longer includes ELK.',
+    ],
+  },
+  {
     version: '1.41.0',
     date: '2026-12-15',
     title: 'Loading lanes and tab counts',
