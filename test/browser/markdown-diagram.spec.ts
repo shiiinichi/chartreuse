@@ -106,24 +106,24 @@ test('the expanded diagram zooms with its buttons, keys and Ctrl+wheel, and pans
   await expect(zoomOut).toHaveAttribute('aria-disabled', 'true');
   await expect(fitButton).toHaveAttribute('aria-disabled', 'true');
 
-  // The buttons step through whole levels and keep the middle of the panel in place.
+  // The buttons step through whole levels and keep the middle of the panel in place. The first step is the
+  // next level above fit, which depends on the size Mermaid draws.
+  const [first, second, ...rest] = [1.1, 1.25, 1.5, 1.75, 2, 2.5, 3, 4].filter(zoom => zoom > fit.scale * 1.05);
   await zoomIn.click();
-  await expect(level).toHaveText('Zoom 125%');
+  await expect(level).toHaveText(`Zoom ${Math.round(first * 100)}%`);
   await zoomIn.click();
-  await expect(level).toHaveText('Zoom 150%');
-  expect((await state()).scale).toBeCloseTo(1.5, 3);
+  await expect(level).toHaveText(`Zoom ${Math.round(second * 100)}%`);
+  expect((await state()).scale).toBeCloseTo(second, 3);
   await expect(zoomOut).not.toHaveAttribute('aria-disabled');
   await zoomOut.click();
-  await expect(level).toHaveText('Zoom 125%');
+  await expect(level).toHaveText(`Zoom ${Math.round(first * 100)}%`);
 
   // Keys zoom the focused diagram: + and - step, 0 fits.
   await full.focus();
-  await page.keyboard.press('+');
-  await page.keyboard.press('+');
-  await page.keyboard.press('+');
-  await page.keyboard.press('+');
-  await page.keyboard.press('+');
-  await page.keyboard.press('+');
+  for (const zoom of [second, ...rest]) {
+    await page.keyboard.press('+');
+    await expect(level).toHaveText(`Zoom ${Math.round(zoom * 100)}%`);
+  }
   await expect(level).toHaveText('Zoom 400%');
   expect((await state()).overflows).toBe(true);
 
