@@ -202,6 +202,16 @@ function GettingStarted({ navigate }: { navigate: Navigate }) {
 
 const releases = [
   {
+    version: '1.43.0',
+    date: '2026-12-22',
+    title: 'Remembered split widths',
+    summary: 'Dialog defaultSideContentWidth and onSideContentWidthChange let an app save the width a user drags a split dialog\'s side pane to and open the next dialog at it.',
+    changes: [
+      'defaultSideContentWidth sets the side pane\'s starting width in pixels instead of 38% of the body. It is read when the dialog mounts and kept within the pane\'s minimum, maximum and the space the main pane needs.',
+      'onSideContentWidthChange is called with the new width once a drag ends and after each resize key. It is not called during a drag, for a press that does not move the divider, or when the pane only shrinks to fit a smaller window, so the saved width survives a narrow window.',
+    ],
+  },
+  {
     version: '1.42.0',
     date: '2026-12-19',
     title: 'Mermaid 13',
