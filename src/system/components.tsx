@@ -403,9 +403,11 @@ interface DialogSplitProps {
   resizable: boolean;
   minWidth: number;
   maxWidth: number;
+  defaultWidth?: number;
+  onWidthChange?: (width: number) => void;
 }
 
-function DialogSplit({ open, children, sideContent, contentLabel, sideContentLabel, resizable, minWidth, maxWidth }: DialogSplitProps) {
+function DialogSplit({ open, children, sideContent, contentLabel, sideContentLabel, resizable, minWidth, maxWidth, defaultWidth, onWidthChange }: DialogSplitProps) {
   const bodyRef = useRef<HTMLDivElement>(null);
   const sideId = useId();
   const [activePane, setActivePane] = useState<'main' | 'side'>('main');
@@ -418,8 +420,11 @@ function DialogSplit({ open, children, sideContent, contentLabel, sideContentLab
   const [bounds, setBounds] = useState({ min: configuredMin, max: configuredMax });
   const boundsRef = useRef(bounds);
   const measuredWidthRef = useRef<number | null>(null);
-  const preferredWidthRef = useRef<number | null>(null);
-  const dragRef = useRef<{ pointerId: number; startX: number; startWidth: number; rtl: boolean } | null>(null);
+  // The starting width is read once; later changes come from the user, who keeps it while the split stays mounted.
+  const preferredWidthRef = useRef<number | null>(defaultWidth !== undefined && Number.isFinite(defaultWidth) && defaultWidth > 0 ? Math.round(defaultWidth) : null);
+  const dragRef = useRef<{ pointerId: number; startX: number; startWidth: number; startPreferred: number | null; moved: boolean; rtl: boolean } | null>(null);
+  const onWidthChangeRef = useRef(onWidthChange);
+  useEffect(() => { onWidthChangeRef.current = onWidthChange; }, [onWidthChange]);
 
   const changeWidth = useCallback((requested: number) => {
     const limits = boundsRef.current;
@@ -428,6 +433,12 @@ function DialogSplit({ open, children, sideContent, contentLabel, sideContentLab
     measuredWidthRef.current = next;
     setPaneWidth(previous => previous === next ? previous : next);
   }, []);
+  // Reports a finished change only: once per drag and once per key press, never for a pane that only fits a resized
+  // body.
+  const reportWidth = (before: number | null) => {
+    const width = preferredWidthRef.current;
+    if (width !== null && width !== before) onWidthChangeRef.current?.(width);
+  };
 
   useEffect(() => {
     const body = bodyRef.current;
@@ -460,10 +471,12 @@ function DialogSplit({ open, children, sideContent, contentLabel, sideContentLab
   }, [open, resizable]);
 
   const finishDrag = (event?: ReactPointerEvent<HTMLDivElement>) => {
-    if (event && dragRef.current?.pointerId !== event.pointerId) return;
+    const drag = dragRef.current;
+    if (event && drag?.pointerId !== event.pointerId) return;
     if (event?.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
     dragRef.current = null;
     setDragging(false);
+    if (drag?.moved) reportWidth(drag.startPreferred);
   };
   const resizeWithKeyboard = (event: ReactKeyboardEvent<HTMLDivElement>) => {
     if (!resizable) return;
@@ -476,7 +489,9 @@ function DialogSplit({ open, children, sideContent, contentLabel, sideContentLab
           : event.key === 'ArrowLeft' ? current + (rtl ? -increment : increment) : null;
     if (next === null) return;
     event.preventDefault();
+    const before = preferredWidthRef.current;
     changeWidth(next);
+    reportWidth(before);
   };
   const splitStyle = {
     '--dialog-splitter-width': `${splitterWidth}px`,
@@ -495,12 +510,13 @@ function DialogSplit({ open, children, sideContent, contentLabel, sideContentLab
         event.preventDefault();
         event.currentTarget.focus();
         event.currentTarget.setPointerCapture(event.pointerId);
-        dragRef.current = { pointerId: event.pointerId, startX: event.clientX, startWidth: measuredWidthRef.current ?? boundsRef.current.min, rtl: getComputedStyle(event.currentTarget).direction === 'rtl' };
+        dragRef.current = { pointerId: event.pointerId, startX: event.clientX, startWidth: measuredWidthRef.current ?? boundsRef.current.min, startPreferred: preferredWidthRef.current, moved: false, rtl: getComputedStyle(event.currentTarget).direction === 'rtl' };
         setDragging(true);
       }}
       onPointerMove={event => {
         const drag = dragRef.current;
         if (!resizable || !drag || drag.pointerId !== event.pointerId) return;
+        drag.moved = true;
         changeWidth(drag.startWidth + (event.clientX - drag.startX) * (drag.rtl ? 1 : -1));
       }} onPointerUp={finishDrag} onPointerCancel={finishDrag} onLostPointerCapture={() => finishDrag()} />
     <aside id={sideId} className="cr-dialog-side-content" aria-label={sideContentLabel}>{sideContent}</aside>
@@ -508,9 +524,13 @@ function DialogSplit({ open, children, sideContent, contentLabel, sideContentLab
 }
 
 export interface DialogProps { open: boolean; onOpenChange: (open: boolean) => void; title: string; description?: string; children: ReactNode; footer?: ReactNode; className?: string; size?: 'sm' | 'md' | 'lg' | 'xl'; freezeHeight?: boolean; sideContent?: ReactNode; contentLabel?: string; sideContentLabel?: string; resizableSplit?: boolean; sideContentMinWidth?: number; sideContentMaxWidth?: number; maxWidth?: number;
+  /** The side pane's starting width in CSS pixels, kept within its bounds. Read when the dialog mounts; defaults to 38% of the body. */
+  defaultSideContentWidth?: number;
+  /** Called with the side pane's width in CSS pixels after the user resizes it: once a drag ends and after each resize key. */
+  onSideContentWidthChange?: (width: number) => void;
   /** Opens the dialog without a modal backdrop, covering this element's box. The rest of the page stays usable. `null` keeps it closed until the element is available. */
   container?: HTMLElement | null }
-export function Dialog({ open, onOpenChange, title, description, children, footer, className, size = 'md', freezeHeight = false, sideContent, contentLabel = 'Details', sideContentLabel = 'Related content', resizableSplit = false, sideContentMinWidth = 260, sideContentMaxWidth = 640, maxWidth, container }: DialogProps) {
+export function Dialog({ open, onOpenChange, title, description, children, footer, className, size = 'md', freezeHeight = false, sideContent, contentLabel = 'Details', sideContentLabel = 'Related content', resizableSplit = false, sideContentMinWidth = 260, sideContentMaxWidth = 640, defaultSideContentWidth, onSideContentWidthChange, maxWidth, container }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const id = useId();
   const contained = container !== undefined;
@@ -570,7 +590,7 @@ export function Dialog({ open, onOpenChange, title, description, children, foote
       event.currentTarget.close();
     } : undefined} aria-labelledby={`${id}-title`} aria-describedby={description ? `${id}-description` : undefined} onClose={() => onOpenChange(false)}>
     <header className="cr-dialog-header"><div><Text size="heading-2" id={`${id}-title`}>{title}</Text>{description && <Text size="body" id={`${id}-description`}>{description}</Text>}</div><IconButton icon={X} label="Close dialog" onClick={() => ref.current?.close()} /></header>
-    {sideContent ? <DialogSplit open={open} sideContent={sideContent} contentLabel={contentLabel} sideContentLabel={sideContentLabel} resizable={resizableSplit} minWidth={sideContentMinWidth} maxWidth={sideContentMaxWidth}>{children}</DialogSplit> : <div className="cr-dialog-body">{children}</div>}{footer && <footer className="cr-dialog-footer">{footer}</footer>}
+    {sideContent ? <DialogSplit open={open} sideContent={sideContent} contentLabel={contentLabel} sideContentLabel={sideContentLabel} resizable={resizableSplit} minWidth={sideContentMinWidth} maxWidth={sideContentMaxWidth} defaultWidth={defaultSideContentWidth} onWidthChange={onSideContentWidthChange}>{children}</DialogSplit> : <div className="cr-dialog-body">{children}</div>}{footer && <footer className="cr-dialog-footer">{footer}</footer>}
   </dialog>;
 }
 

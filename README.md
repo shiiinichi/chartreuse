@@ -327,11 +327,12 @@ For a split body, pass `sideContent` and its accessible `sideContentLabel`. Both
 
 Set `container` to an element, such as `WorkspaceContent`, to open the dialog over that element only. It opens with native `show()` instead of `showModal()`: there is no backdrop, and the rest of the page, such as the navbar and sidebars, stays usable. The dialog fills the element's box with square corners and no shadow, and follows it when it moves or resizes. Escape and the close button still dismiss it, and focus returns to the opener. `size`, `maxWidth`, and `freezeHeight` do not apply. Pass `null` while the element is not yet available; the dialog stays closed until it is.
 
-Split resizing is optional and off by default. Set `resizableSplit` to enable pointer dragging and a keyboard-operable divider: Arrow keys adjust the pane, and Home/End reach its available width limits. `sideContentMinWidth` defaults to 260px and `sideContentMaxWidth` defaults to 640px; the available modal space also limits the pane so the main content stays usable. `maxWidth` can override the modal size's maximum width while retaining viewport margins. The gallery provides controls outside the modal to compare resizable and static splits and set both maximum widths. Its demo starts with resizing enabled.
+Split resizing is optional and off by default. Set `resizableSplit` to enable pointer dragging and a keyboard-operable divider: Arrow keys adjust the pane, and Home/End reach its available width limits. `sideContentMinWidth` defaults to 260px and `sideContentMaxWidth` defaults to 640px; the available modal space also limits the pane so the main content stays usable. The side pane starts at 38% of the body; pass `defaultSideContentWidth` to start it elsewhere, such as at a width the user chose before. `onSideContentWidthChange` reports the width after the user resizes the pane, once a drag ends and after each resize key, so an app can save it. A pane that only shrinks to fit a smaller window is not reported. `maxWidth` can override the modal size's maximum width while retaining viewport margins. The gallery provides controls outside the modal to compare resizable and static splits and set both maximum widths. Its demo starts with resizing enabled.
 
 ```tsx
 <Dialog open={open} onOpenChange={setOpen} size="xl" maxWidth={1600}
   resizableSplit sideContentMaxWidth={640} title="Card details"
+  defaultSideContentWidth={savedWidth} onSideContentWidthChange={saveWidth}
   sideContent={<CommentsPanel />} sideContentLabel="Comments"
   footer={<SharedActions />}>
   <CardDetails />

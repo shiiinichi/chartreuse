@@ -599,6 +599,8 @@ export const coreReferences: ComponentReference[] = [
       { name: 'resizableSplit', type: 'boolean', defaultValue: 'false', description: 'Adds a 10px divider with a centered grip for pointer and keyboard resizing on wide layouts.' },
       { name: 'sideContentMinWidth', type: 'number', defaultValue: '260', description: 'The preferred minimum side-pane width in CSS pixels, bounded by the available body width.' },
       { name: 'sideContentMaxWidth', type: 'number', defaultValue: '640', description: 'The maximum side-pane width in CSS pixels. Also applies when resizing is off.' },
+      { name: 'defaultSideContentWidth', type: 'number', description: 'The side pane’s starting width in CSS pixels, kept within its bounds. Read when the dialog mounts. Without it the pane starts at 38% of the body.' },
+      { name: 'onSideContentWidthChange', type: '(width: number) => void', description: 'Called with the side pane’s width in CSS pixels after the user resizes it: once a drag ends and after each resize key. Not called when the pane only fits a resized window. Save the width and pass it back as defaultSideContentWidth to restore it.' },
       { name: 'container', type: 'HTMLElement | null', description: 'Opens the dialog without a modal backdrop and covers this element’s box, such as the workspace content. The rest of the page stays usable. `null` keeps it closed until the element is available. size, maxWidth, and freezeHeight do not apply.' },
       { name: 'className', type: 'string', description: 'Additional classes on the native dialog.' },
     ],
